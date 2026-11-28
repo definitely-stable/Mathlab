@@ -1,0 +1,1559 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\inc}{\mathrel{\mathrm I}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fro}[1]{\lVert #1\rVert_F}
+
+\title[Pair labellings of generalized quadrangles]{Pair labellings of generalized quadrangles\\ and unavoidable six-term even covers}
+\date{28 November 2026}
+\subjclass[2020]{05C35; 05B25, 51E12, 05D40}
+\keywords{generalized quadrangle, even cover, supersaturation, six-cycle, sparse parity-check matrix, Kikuchi graph}
+
+\begin{document}
+
+\begin{abstract}
+Let $Q$ be a thick generalized quadrangle of order $(s,t)$. Label its
+points injectively by $2$-subsets of one alphabet and its lines by
+$2$-subsets of another, both of the least possible size. Each flag then
+determines a $4$-set of symbols, and we obtain $(s+1)(t+1)(st+1)$
+vectors of weight four on $n$ coordinates. When $s$ and $t$ are of
+comparable size, their number is of order $n^{8/3}$, the order of the
+classical upper bound for weight-four families in which no six members
+sum to zero. We show that every such labelling produces many six-term
+even covers of two explicit kinds. One kind comes from six-cycles in
+the graph formed by the diagonals of the rectangles spanned by the
+labels of a flag. The other comes from three-edge paths in this graph,
+closed up by the projection axiom of the quadrangle. If
+$\max(s,t)\le b\min(s,t)$ and $r=\min(s,t)$ is large, every labelling
+gives at least $\delta_b r^6$ such covers, and this remains true after
+any $\rho_b r^4$ flags are deleted. Uniformly random labellings give
+$(40/3+o(1))(st)^3$ of them, so the order $r^6$ is best possible. As a
+consequence, the flag vectors contain $\Omega_b(r^4)$ pairwise disjoint
+six-term relations with coefficients $\pm1$. If the nonzero entries are
+replaced by independent uniformly random elements of $\F_q^\times$ for a
+fixed $q$, then $\Omega_b(r^4)$ of these relations survive with
+probability $1-\exp(-\Omega_b(r^4))$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Weight-four supports and even cycles}
+
+Let $\mathcal F$ be a family of $4$-subsets of an $n$-element set,
+viewed as vectors of weight four in $\F_2^n$. An \emph{even cover} of
+size $k$ in $\mathcal F$ is a set of $k$ members in which every element
+of the ground set is covered an even number of times, that is, a set of
+$k$ vectors with sum zero. If each member is split into two pairs, the
+members become the edges of a graph on the $\binom n2$ pairs, and a
+cycle of length $k$ in this graph yields an even cover of size $k$. By
+the theorem of Bondy and Simonovits~\cite{BS74}, a family without even
+covers of size six therefore has $O(n^{8/3})$ members. This is the
+weight-four case of the reduction of Naor and
+Verstra\"ete~\cite[Section~2]{NV08}; for sparse parity-check matrices
+over other fields see~\cite{Lef05}, and for even covers of logarithmic
+size and their algorithmic use see~\cite{Fei08,GKM22,HKMMS25}.
+
+This paper studies a family of this order of magnitude that is built
+from a generalized quadrangle. A \emph{generalized quadrangle of order
+$(s,t)$} is a point-line incidence structure $Q=(P,L,\inc)$ in which
+every line has $s+1$ points, every point lies on $t+1$ lines, two
+distinct points lie on at most one common line, and for every point $q$
+and line $\ell$ that are not incident there is a unique pair $(m,p)$
+with $q\inc m\inc p\inc \ell$. We call this the \emph{projection path}
+of $(q,\ell)$ and call $(q,m)$, $(p,m)$, $(p,\ell)$ its
+\emph{projection flags}. The quadrangle is \emph{thick} if $s,t\ge2$.
+We write $\cI$ for the set of flags (incident point-line pairs) and
+\[
+ v_P=|P|=(s+1)(st+1),\qquad v_L=|L|=(t+1)(st+1),\qquad
+ N=|\cI|=(s+1)(t+1)(st+1).
+\]
+
+Label the points by $2$-subsets of an alphabet $X$ and the lines by
+$2$-subsets of a disjoint alphabet $Y$, injectively and with $|X|$ and
+$|Y|$ as small as possible. A flag $(p,\ell)$ then gives the $4$-set
+$f(p)\cup g(\ell)$. This produces $N$ supports of weight four on
+$n=|X|+|Y|$ symbols, and $N$ is of order $n^{8/3}$ precisely when $s$
+and $t$ are of comparable size (Section~\ref{sec:unbalanced}).
+
+A $4$-set $\{x,x',y,y'\}$ with $x,x'\in X$ and $y,y'\in Y$ can be split
+into two pairs in three ways. The split $\{x,x'\}\mid\{y,y'\}$ recovers
+the incidence graph of $Q$, which has girth eight; so this split never
+produces a cycle of length at most six, whatever the labelling. The
+other two splits, $\{x,y\}\mid\{x',y'\}$ and $\{x,y'\}\mid\{x',y\}$,
+are the two diagonals of the rectangle $\{x,x'\}\times\{y,y'\}$ in
+$X\times Y$. Taken over all flags, they form a graph $\Gamma$ with
+vertex set $X\times Y$ and $2N$ edges, which we call the label graph.
+It is the restriction of the level-two Kikuchi graph of the support
+hypergraph~\cite[Section~3.1]{HKMMS25} to pairs that meet both
+alphabets. For every labelling and every thick quadrangle,
+\begin{equation}\label{eq:density}
+ \frac{e(\Gamma)}{v(\Gamma)^{4/3}}
+ =2^{-1/3}\Bigl(\frac{(s+1)(t+1)}{st+1}\Bigr)^{1/3}\bigl(1+O(r^{-3/2})\bigr)
+ \longrightarrow 2^{-1/3}
+ \qquad(r=\min(s,t)\to\infty),
+\end{equation}
+by Lemma~\ref{lem:envelope}. Thus $\Gamma$ lies on the scale of the
+even cycle theorem, with a fixed constant in front of $v^{4/3}$.
+
+\subsection{Main results}
+
+\begin{definition}\label{def:labelling}
+Let $Q=(P,L,\inc)$ be a thick generalized quadrangle of order $(s,t)$.
+Let $a_P$ and $a_L$ be the least integers with $\binom{a_P}2\ge v_P$
+and $\binom{a_L}2\ge v_L$, and let $X$ and $Y$ be disjoint sets with
+$|X|=a_P$ and $|Y|=a_L$. A \emph{pair labelling} of $Q$ is a pair of
+injective maps
+\[
+ f\colon P\to\tbinom X2,\qquad g\colon L\to\tbinom Y2 .
+\]
+For $S\subseteq\cI$ the \emph{label graph} $\Gamma_S$ has vertex set
+$X\times Y$, and each flag $(p,\ell)\in S$ with $f(p)=\{x,x'\}$ and
+$g(\ell)=\{y,y'\}$ contributes the two edges
+\[
+ (x,y)(x',y')\qquad\text{and}\qquad (x,y')(x',y).
+\]
+We say that $(p,\ell)$ \emph{carries} these edges. A walk
+$(v_0,\dots,v_k)$ with $v_i=(x_i,y_i)$ is \emph{separated} if
+$x_0,\dots,x_k$ are pairwise distinct and $y_0,\dots,y_k$ are pairwise
+distinct. A cycle $v_0v_1\cdots v_{k-1}v_0$ is separated if
+$x_0,\dots,x_{k-1}$ are pairwise distinct and $y_0,\dots,y_{k-1}$ are
+pairwise distinct.
+\end{definition}
+
+By Lemma~\ref{lem:simple}, $\Gamma_S$ is a simple graph with $2|S|$
+edges, and every edge is carried by exactly one flag.
+
+\begin{definition}\label{def:families}
+Let $A\subseteq\cI$.
+\begin{enumerate}
+\item[(a)] $\cC_A$ is the family of sets of six flags that carry the
+ edges of a separated six-cycle of $\Gamma_A$.
+\item[(b)] Let $(v_0,v_1,v_2,v_3)$ be a separated path in $\Gamma_A$
+ with $v_i=(x_i,y_i)$, whose three edges are carried by
+ $o_1,o_2,o_3$. Suppose that there are a point $q$ and a line $\ell$
+ with the following properties.
+ \begin{enumerate}
+ \item[(P1)] $f(q)=\{x_0,x_3\}$, $g(\ell)=\{y_0,y_3\}$, and $q$ is not
+  incident with $\ell$.
+ \item[(P2)] If $q\inc m\inc p\inc\ell$ is the projection path of
+  $(q,\ell)$, then $(q,m),(p,m),(p,\ell)\in A$.
+ \item[(P3)] $f(p)\cap\{x_0,x_1,x_2,x_3\}=\varnothing$ and
+  $g(m)\cap\{y_0,y_1,y_2,y_3\}=\varnothing$.
+ \end{enumerate}
+ Then $\{o_1,o_2,o_3,(q,m),(p,m),(p,\ell)\}$ is a member of $\cP_A$,
+ and $\cP_A$ consists of all sets obtained in this way.
+\end{enumerate}
+\end{definition}
+
+Members of both families have exactly six flags, and
+$\cC_A\cap\cP_A=\varnothing$ (Lemmas~\ref{lem:cycles}
+and~\ref{lem:paths}). In every member, each symbol that occurs in a
+label of one of its flags occurs in the labels of exactly two of its
+flags, so every member is an even cover of size six of the support
+hypergraph (Lemma~\ref{lem:evencover}). Both families are invariant
+under duality, which exchanges points with lines, $f$ with $g$, and $X$
+with $Y$. Figure~\ref{fig:types} shows the labels of the two kinds of
+members. The deletion of flags is modelled by passing from $\cI$ to a
+subset $A$. The geometry is never changed: projection paths are always
+taken in $Q$.
+
+\begin{theorem}\label{thm:main}
+For every $b\ge1$ there are $\rho_b>0$, $\delta_b>0$ and $r_0(b)$ with
+the following property. Let $Q$ be a thick generalized quadrangle of
+order $(s,t)$ with $r=\min(s,t)\ge r_0(b)$ and $\max(s,t)\le br$.
+\begin{enumerate}
+\item[(i)] For every pair labelling of $Q$ and every $Z\subseteq\cI$
+ with $|Z|\le\rho_b r^4$, the set $A=\cI\setminus Z$ satisfies
+ \[
+  |\cC_A|+|\cP_A|\ \ge\ \delta_b r^6 .
+ \]
+\item[(ii)] There is a pair labelling of $Q$ such that
+ $|\cC_A|+|\cP_A|\le 14(st)^3\le 14b^3r^6$ for every $A\subseteq\cI$.
+\end{enumerate}
+The constants $\rho_b$ and $\delta_b$ depend only on $b$ and on the
+absolute constants of the six-cycle supersaturation theorem
+(Theorem~\ref{thm:supersat}).
+\end{theorem}
+
+Part (ii) comes from the expected counts for random labellings, which
+can be computed exactly. For a positive integer $a$ write
+$(a)_k=a(a-1)\cdots(a-k+1)$ and
+\[
+ \varphi_6(a)=\frac{(a)_6}{\bigl(\binom a2\bigr)_6},\qquad
+ \varphi_4(a)=\frac{(a)_4\binom{a-4}2}{\bigl(\binom a2\bigr)_5}.
+\]
+
+\begin{proposition}\label{prop:random}
+Let $Q$ be a thick generalized quadrangle of order $(s,t)$, and let $f$
+and $g$ be independent uniformly random injections
+$P\to\binom X2$ and $L\to\binom Y2$. Then
+\[
+ \E|\cC_\cI|=\frac{T_6\,\varphi_6(a_P)\,\varphi_6(a_L)}{12},\qquad
+ \E|\cP_\cI|=\frac{T_3\,\varphi_4(a_P)\,\varphi_4(a_L)}{2},
+\]
+where $T_6$ and $T_3$ are the numbers of flag configurations defined in
+Section~\ref{sec:random}. As $r=\min(s,t)\to\infty$, with absolute
+implied constants and no restriction on $s/t$,
+\[
+ \E|\cC_\cI|=\tfrac{16}{3}\bigl((s+1)(t+1)\bigr)^3\bigl(1+O(r^{-3/2})\bigr),
+ \qquad
+ \E|\cP_\cI|=8(s+1)^2(t+1)^2(st+1)\bigl(1+O(r^{-3/2})\bigr).
+\]
+In particular $\E\bigl(|\cC_\cI|+|\cP_\cI|\bigr)=(40/3+O(r^{-1}))(st)^3$.
+\end{proposition}
+
+For a flag $o=(p,\ell)$ let $\chi_o\in\{0,1\}^{X\cup Y}$ be the
+indicator vector of $f(p)\cup g(\ell)$.
+
+\begin{corollary}\label{cor:relations}
+Assume the hypotheses of Theorem~\ref{thm:main}, fix a pair labelling,
+and put $n_*=\lfloor\rho_b r^4/6\rfloor+1$.
+\begin{enumerate}
+\item[(i)] There are pairwise disjoint sets
+ $B_1,\dots,B_{n_*}\in\cC_\cI\cup\cP_\cI$ and signs
+ $\varepsilon_j\colon B_j\to\{1,-1\}$ such that
+ $\sum_{o\in B_j}\varepsilon_j(o)\chi_o=0$ in $\mathbb Z^{X\cup Y}$
+ for every $j$.
+\item[(ii)] Let $q$ be a prime power. For each flag $o=(p,\ell)$ let
+ $u_o\in\F_q^{X\cup Y}$ be supported on $f(p)\cup g(\ell)$, with the
+ four nonzero entries of all vectors chosen independently and
+ uniformly from $\F_q^\times$. Then, with probability at least
+ $1-\exp\bigl(-n_*/(8(q-1)^{12})\bigr)$, at least
+ $n_*/(2(q-1)^{12})$ indices $j$ satisfy
+ $\sum_{o\in B_j}\varepsilon_j(o)u_o=0$.
+\end{enumerate}
+\end{corollary}
+
+In (ii) the relations live on disjoint sets of vectors, so at least
+$n_*/(2(q-1)^{12})$ vectors must be removed to destroy all of them.
+Section~\ref{sec:relations} also treats columns whose entries are
+constrained within a column, using the example of entries in
+$\F_5^\times$ with prescribed sum.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.86]
+\tikzset{vtx/.style={circle,fill,inner sep=1.1pt},lab/.style={font=\scriptsize}}
+\foreach \side/\sym/\xs in {point/x/0, line/y/3.9} {
+ \begin{scope}[xshift=\xs cm]
+  \foreach \a/\n in {90/0,30/1,-30/2,-90/3,-150/4,150/5}
+   {\node[vtx] (\sym\n) at (\a:1.25) {}; \node[lab] at (\a:1.58) {$\sym_{\n}$};}
+  \draw (\sym0)--(\sym1)--(\sym2)--(\sym3)--(\sym4)--(\sym5)--(\sym0);
+  \foreach \a/\i in {60/1,0/2,-60/3,-120/4,180/5,120/6}
+   {\node[lab] at (\a:0.78) {$o_{\i}$};}
+  \node[font=\small] at (0,-2.05) {$\cC$: \side\ labels};
+ \end{scope}}
+\begin{scope}[xshift=8.3cm]
+ \node[vtx] (p0) at (-0.8,0.8) {};  \node[lab] at (-1.05,1.05) {$x_0$};
+ \node[vtx] (p1) at (0.8,0.8) {};   \node[lab] at (1.05,1.05) {$x_1$};
+ \node[vtx] (p2) at (0.8,-0.8) {};  \node[lab] at (1.05,-1.05) {$x_2$};
+ \node[vtx] (p3) at (-0.8,-0.8) {}; \node[lab] at (-1.05,-1.05) {$x_3$};
+ \draw (p0)--(p1)--(p2)--(p3)--(p0);
+ \node[lab] at (0,0.55) {$o_1$}; \node[lab] at (0.52,0) {$o_2$};
+ \node[lab] at (0,-0.55) {$o_3$}; \node[lab] at (-0.52,0) {$a_0$};
+ \node[vtx] (z0) at (2.3,0.8) {}; \node[vtx] (z1) at (2.3,-0.8) {};
+ \draw (z0) to[bend right=40] (z1); \draw (z0) to[bend left=40] (z1);
+ \node[lab] at (1.75,0) {$a_1$}; \node[lab] at (2.85,0) {$a_2$};
+ \node[lab] at (2.3,1.12) {$f(p)$};
+ \node[font=\small] at (0.75,-2.05) {$\cP$: point labels};
+\end{scope}
+\begin{scope}[xshift=13.0cm]
+ \node[vtx] (q0) at (-0.8,0.8) {};  \node[lab] at (-1.05,1.05) {$y_0$};
+ \node[vtx] (q1) at (0.8,0.8) {};   \node[lab] at (1.05,1.05) {$y_1$};
+ \node[vtx] (q2) at (0.8,-0.8) {};  \node[lab] at (1.05,-1.05) {$y_2$};
+ \node[vtx] (q3) at (-0.8,-0.8) {}; \node[lab] at (-1.05,-1.05) {$y_3$};
+ \draw (q0)--(q1)--(q2)--(q3)--(q0);
+ \node[lab] at (0,0.55) {$o_1$}; \node[lab] at (0.52,0) {$o_2$};
+ \node[lab] at (0,-0.55) {$o_3$}; \node[lab] at (-0.52,0) {$a_2$};
+ \node[vtx] (w0) at (2.3,0.8) {}; \node[vtx] (w1) at (2.3,-0.8) {};
+ \draw (w0) to[bend right=40] (w1); \draw (w0) to[bend left=40] (w1);
+ \node[lab] at (1.75,0) {$a_0$}; \node[lab] at (2.85,0) {$a_1$};
+ \node[lab] at (2.3,1.12) {$g(m)$};
+ \node[font=\small] at (0.75,-2.05) {$\cP$: line labels};
+\end{scope}
+\end{tikzpicture}
+\caption{The point labels and line labels of the six flags of a member
+of $\cC_A$ (left) and of a member of $\cP_A$ (right). Each edge is the
+label of the point or line of the flag written next to it. For
+$\cP_A$, the projection flags are $a_0=(q,m)$, $a_1=(p,m)$ and
+$a_2=(p,\ell)$.}\label{fig:types}
+\end{figure}
+
+\subsection{Relation to known results}
+
+\emph{Supersaturation.} Erd\H{o}s and Simonovits~\cite{ES83} asked for
+the number of copies of a bipartite graph forced above its extremal
+number. For even cycles, Simonovits~\cite{Sim84} showed that a graph
+with $e\ge Cv^{1+1/k}$ edges contains at least $c(e/v)^{2k}$ copies of
+$C_{2k}$. Jiang and Yepremyan~\cite{JY20} gave a self-contained proof
+which also covers linear hypergraphs, and Morris and Saxton~\cite{MS16}
+proved a balanced version. These results require $C$ to be large. By
+\eqref{eq:density}, the label graph has a fixed density constant
+$2^{-1/3}$, so they do not apply to $\Gamma_\cI$ directly. The upper
+bound $\mathrm{ex}(v,C_6)\le 0.6272\,v^{4/3}$ of F\"uredi, Naor and
+Verstra\"ete~\cite{FNV06}, valid for large $v$, shows that
+$\Gamma_\cI$ contains a six-cycle, since $2^{-1/3}>0.63$. It gives no
+count, however, and a six-cycle of $\Gamma_\cI$ need not be separated.
+Our count $\Theta(r^6)$ agrees with the supersaturation count
+$(e/v)^6$ for $\Gamma_\cI$, and we obtain it by counting cycles and
+projectively closed paths together.
+
+\emph{Rainbow cycles.} Colouring each edge of $\Gamma_S$ by the flag
+that carries it gives a proper edge-colouring, since the two edges of
+a flag are disjoint. The flags of a separated six-cycle are distinct,
+so separated cycles are rainbow. The converse fails. Rainbow Tur\'an
+problems for even cycles were introduced by Keevash, Mubayi, Sudakov
+and Verstra\"ete~\cite{KMSV07} and settled for all even cycles by
+Janzer~\cite{Jan23}; see also~\cite{KLLT24}. In the additive
+difference graph of~\cite[Section~3, p.~117]{KMSV07}, a rainbow
+six-cycle yields two disjoint triples of colours with the same sum;
+Corollary~\ref{cor:relations} has the same form, with flags in place
+of colours. As before, those theorems need a large density constant
+and do not count cycles.
+
+\emph{Kikuchi graphs and even covers.} The Kikuchi matrix method of
+Guruswami, Kothari and Manohar~\cite{GKM22} relates even covers of a
+hypergraph to closed walks in its Kikuchi graphs, and Hsieh, Kothari, Mohanty, Munh\'a
+Correia and Sudakov~\cite{HKMMS25} study restricted subgraphs of
+edge-coloured Kikuchi graphs. Our separated cycles are closed walks in
+a restricted level-two Kikuchi graph that use each support once. The
+results here concern a fixed small cover size and a structured
+hypergraph whose size is close to the extremal order, rather than
+covers of logarithmic size.
+
+\emph{Deletion.} Part~(i) of Theorem~\ref{thm:main} for $Z=\varnothing$
+does not imply the general case. A set $Z$ of $\rho_b r^4$ flags is a
+positive proportion of all flags, chosen after the labelling is
+known, and it removes every member of either family that contains a
+flag of $Z$, including members whose path lies in $\Gamma_A$ but whose
+projection flags meet $Z$. The disjoint relations of
+Corollary~\ref{cor:relations} are obtained from the deletion version by
+a greedy argument.
+
+\emph{Flag schemes.} The flags of a generalized quadrangle carry an
+association scheme~\cite{CMS24}. Its relations are intrinsic to $Q$,
+whereas the families $\cC_A$ and $\cP_A$ depend on the external
+labelling.
+
+\subsection{Outline of the proof}
+
+Two flags \emph{conflict} if they share a point and their line labels
+meet, or share a line and their point labels meet. Spectral bounds for
+the collinearity graphs of $Q$ show that a pair labelling has $O_b(r^4)$
+conflicts (Section~\ref{sec:conflicts}). Together with random cuts,
+conflicts control short non-separated cycles: if a set of flags is
+conflict-free and
+both label sets cross a pair of random cuts of $X$ and $Y$, then every
+six-cycle in its label graph is separated (Lemma~\ref{lem:cut}).
+
+The proof of Theorem~\ref{thm:main}(i) splits according to the number
+of edges of $\Gamma_\cI$ at vertices of degree larger than $\tau r$,
+for a suitable constant $\tau=\tau(b)$. If many edges meet such
+vertices, a conflict-free cut subgraph contains a graph $F$ on
+$O(r^3/\tau)$ vertices with average degree $\Omega_b(r)$. For $\tau$
+large, $F$ is above the threshold of the supersaturation theorem, and
+its six-cycles give $\Omega_b(r^6)$ members of $\cC_A$
+(Section~\ref{sec:dense}).
+
+Otherwise we pass to a core of flags with bounded conflict degree whose
+label graph has maximum degree at most $\tau r$. The number of
+three-edge walks in the core is at least $w r^6$. If $\cC_A$ is small,
+a single random selection of flags shows that the sixth trace moment of
+the selected graph is $O_b(r^6)$. This yields
+$\fro{\Pi_3}^2=O_b(r^6)$ and $\fro{\Pi_2}^2=O_b(r^5)$ for the matrices
+$\Pi_k$ that count separated $k$-edge paths by their endpoints. Each
+way in which a separated three-edge path can fail to give a member of
+$\cP_A$ is then bounded by a Cauchy--Schwarz argument against these
+moments. The failures from missing labels, incidences, overlaps at the
+ends and interior overlaps contribute $o(r^6)$, and the deletion of
+projection flags contributes $O_b(\sqrt{\rho}\,r^6)$
+(Section~\ref{sec:sparse}).
+
+\subsection{Organization and notation}
+
+Section~\ref{sec:prelim} collects facts about generalized quadrangles
+and the probabilistic and extremal tools. Section~\ref{sec:config}
+proves the structural lemmas for the two families. Sections
+\ref{sec:conflicts}--\ref{sec:sparse} contain the proof of
+Theorem~\ref{thm:main}(i), which is completed in
+Section~\ref{sec:proof}. Section~\ref{sec:random} proves
+Proposition~\ref{prop:random} and Theorem~\ref{thm:main}(ii), and
+Section~\ref{sec:relations} proves Corollary~\ref{cor:relations}.
+Section~\ref{sec:remarks} discusses the hypotheses and open problems.
+Appendix~\ref{app:comp} describes the computations.
+
+For a graph $H$ we write $v(H)$, $e(H)$, $d_H(v)$ and $\Delta(H)$ for
+its numbers of vertices and edges, the degree of $v$, and the maximum
+degree. A $k$-path is a path with $k$ edges, and a path is directed
+when an order of its vertices is fixed. For a real symmetric matrix $M$
+we write $\tr M$ for the trace and $\fro M$ for the Frobenius norm, so
+that $\fro{M^k}^2=\tr M^{2k}$. The notation $O_b(\cdot)$ and
+$\Omega_b(\cdot)$ hides constants that depend only on $b$ and on the
+absolute constants $C_0,c_0$ of Theorem~\ref{thm:supersat}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Generalized quadrangles}
+
+The following facts are standard; see~\cite[Chapter~1]{PT09}. The
+counts $v_P$, $v_L$ and $N$ follow by fixing a point $q$: its $t+1$
+lines contain $s(t+1)$ further points, each of which lies on $t$
+further lines, and every line not through $q$ is reached exactly once
+by the projection axiom. The incidence graph of $Q$ has girth eight:
+a four-cycle would give two points on two common lines, and a six-cycle
+would give a point and a non-incident line with two projection paths.
+The dual structure, with the roles of points and lines exchanged, is a
+generalized quadrangle of order $(t,s)$.
+
+All known thick finite generalized quadrangles have order $(q,q)$,
+$(q,q^2)$, $(q^2,q)$, $(q^2,q^3)$, $(q^3,q^2)$, $(q-1,q+1)$ or
+$(q+1,q-1)$ for a prime power $q$~\cite{PT09}. The hypothesis
+$\max(s,t)\le b\min(s,t)$ holds with $b=2$ for the infinite families
+of orders $(q,q)$, such as the symplectic quadrangles $W(q)$, the
+orthogonal quadrangles $Q(4,q)$ and the quadrangles $T_2(O)$, and for
+the families of order $(q-1,q+1)$, such as $T_2^*(O)$, the
+Ahrens--Szekeres quadrangles and Payne derivatives, together with their
+duals~\cite[Chapter~3]{PT09}. For the other known orders the ratio
+$\max(s,t)/\min(s,t)$ equals $q$, so a fixed $b$ allows only finitely
+many of them.
+The incidence graphs of order-$(q,q)$ quadrangles are the classical
+examples of $(q+1)$-regular graphs of girth eight with the least
+possible number of vertices~\cite{Ben66}.
+
+Let $M_P$ be the adjacency matrix of the collinearity graph on $P$, in
+which distinct points are adjacent if they lie on a common line, and
+let $M_L$ be the analogous matrix on $L$.
+
+\begin{lemma}\label{lem:srg}
+The collinearity graph is strongly regular with parameters
+$(v_P,\,s(t+1),\,s-1,\,t+1)$, so
+\begin{equation}\label{eq:srg}
+ M_P^2=(s-1)(t+1)I+(s-t-2)M_P+(t+1)\one\one^{\top}.
+\end{equation}
+On the orthogonal complement of $\one$, the eigenvalues of $M_P$ are
+$s-1$ and $-(t+1)$. The same holds for $M_L$ with $s$ and $t$
+exchanged.
+\end{lemma}
+
+\begin{proof}
+A point is collinear with $s$ points on each of its $t+1$ lines. Two
+collinear points have as common neighbours the $s-1$ other points of
+their common line; a common neighbour off this line would give a
+triangle, which contradicts the uniqueness of projection paths. If $p$
+and $p'$ are not collinear, each line through $p'$ contains exactly one
+point collinear with $p$, and these points are distinct, so there are
+$t+1$ common neighbours. The identity \eqref{eq:srg} is the usual
+matrix form of these parameters, and the eigenvalues on $\one^\perp$
+are the roots of $z^2-(s-t-2)z-(s-1)(t+1)=(z-s+1)(z+t+1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:projections}
+Fix a flag $F$. For each of the three positions in
+$((q,m),(p,m),(p,\ell))$ there are exactly $st$ non-incident pairs
+$(q,\ell)$ whose projection flags contain $F$ in that position. Hence
+$F$ is a projection flag of exactly $3st$ non-incident pairs.
+\end{lemma}
+
+\begin{proof}
+Write $F=(u,n)$. If $F=(q,m)$, then $q=u$ and $m=n$; choose $p$ among
+the $s$ points of $n$ other than $u$ and then $\ell$ among the $t$
+lines through $p$ other than $n$. If $F=(p,m)$, choose $q$ among the
+$s$ points of $n$ other than $u$ and $\ell$ among the $t$ lines through
+$u$ other than $n$. If $F=(p,\ell)$, choose $m$ among the $t$ lines
+through $u$ other than $n$ and $q$ among the $s$ points of $m$ other
+than $u$. In each case $q\ne p$, $q\inc m$, $p\inc m$, $p\inc\ell$ and
+$\ell\ne m$, so $q$ is not on $\ell$, since otherwise $q$ and $p$ would
+lie on two common lines. Thus each choice gives a non-incident pair
+with the stated projection path, and different choices give different
+pairs because a pair determines its projection path. Every pair with
+$F$ in the given position arises in this way. The three projection
+flags of a pair are distinct, so $F$ occupies at most one position for
+each pair, and the total is $3st$.
+\end{proof}
+
+The next lemma records the size estimates used throughout. Let
+$\omega_P=\binom{a_P}2-v_P$ and $\omega_L=\binom{a_L}2-v_L$ be the
+numbers of unused pairs.
+
+\begin{lemma}\label{lem:envelope}
+Let $2\le r\le s,t\le br$. Then $st\le br^2$,
+\[
+ r^4\le N\le c_1r^4,\qquad r^3\le v_P,v_L\le 2b^3r^3,\qquad
+ \sqrt2\,r^{3/2}\le a_P,a_L\le 3b^{3/2}r^{3/2},\qquad
+ a_Pa_L\le c_2r^3,
+\]
+with $c_1=3b^4$ and $c_2=9b^3$, and $0\le\omega_P<a_P$,
+$0\le\omega_L<a_L$. Moreover $a_P^2=2v_P(1+O(r^{-3/2}))$ and
+$a_L^2=2v_L(1+O(r^{-3/2}))$ with absolute implied constants, for all
+$s,t\ge2$.
+\end{lemma}
+
+\begin{proof}
+The lower bounds are immediate. Since $r\ge2$ we have $s+1\le\frac32br$
+and $st+1\le\frac54b^2r^2$, which give $N\le\frac{45}{16}b^4r^4$ and
+$v_P,v_L\le\frac{15}8b^3r^3$. Minimality gives
+$\binom{a_P-1}2<v_P\le\binom{a_P}2$, so $\omega_P<a_P-1$ and
+$\sqrt{2v_P}<a_P<2+\sqrt{2v_P}\le 2+2b^{3/2}r^{3/2}\le3b^{3/2}r^{3/2}$.
+The same applies to $a_L$. Finally, $0\le\binom{a_P}2-v_P<a_P$ gives
+$a_P(a_P-1)=2v_P(1+O(a_P/v_P))$, and $a_P\ge\sqrt{2v_P}$ with
+$v_P\ge r^3$ gives the last claim.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:density}]
+We have $e(\Gamma_\cI)=2N$ and $v(\Gamma_\cI)=a_Pa_L$. By
+Lemma~\ref{lem:envelope},
+\[
+ (a_Pa_L)^{4/3}=(4v_Pv_L)^{2/3}\bigl(1+O(r^{-3/2})\bigr),\qquad
+ \frac{2N}{(4v_Pv_L)^{2/3}}=2^{-1/3}\Bigl(\frac{(s+1)(t+1)}{st+1}\Bigr)^{1/3}.
+\]
+The limit follows from $(s+1)(t+1)/(st+1)=1+(s+t)/(st+1)$ and
+$(s+t)/(st)\le 2/r$.
+\end{proof}
+
+\subsection{Extremal and probabilistic tools}
+
+\begin{theorem}[Simonovits~\cite{Sim84}; see~{\cite[Theorem~1.1]{JY20}}]\label{thm:supersat}
+There are absolute constants $C_0\ge1$ and $c_0\in(0,1]$ such that every
+graph $F$ with $v(F)\ge1$ and $e(F)\ge C_0v(F)^{4/3}$ contains at least
+$c_0\bigl(e(F)/v(F)\bigr)^6$ cycles of length six.
+\end{theorem}
+
+In~\cite{JY20} this is the case $k=3$ of Theorem~1.1 for uniformity two,
+that is, for graphs. Cycles are counted as subgraphs; any fixed change
+of normalization is absorbed into $c_0$.
+
+\begin{lemma}\label{lem:walks}
+Let $H$ be a graph on $n$ vertices with average degree $\bar d$, and let
+$W_3(H)$ be the number of walks $(v_0,v_1,v_2,v_3)$ in $H$. Then
+$W_3(H)\ge n\bar d^3$.
+\end{lemma}
+
+\begin{proof}
+Put $D=\sum_vd_H(v)=n\bar d$, and assume $D>0$. Counting by the middle
+edge gives $W_3(H)=\sum_{(u,v)}d_H(u)d_H(v)$ over the $D$ directed
+edges. If $(u,v)$ is a uniformly random directed edge, then $u$ and $v$
+both have distribution $d_H(w)/D$, and Jensen's inequality for the
+exponential gives
+\[
+ \frac{W_3(H)}{D}=\E\bigl[d_H(u)d_H(v)\bigr]
+ \ge\exp\Bigl(2\sum_w\frac{d_H(w)}D\log d_H(w)\Bigr),
+\]
+where vertices of degree zero contribute nothing. By convexity of
+$z\log z$ on $[0,\infty)$, the sum $\sum_wd_H(w)\log d_H(w)$ is at
+least $D\log(D/n)$. Hence $W_3(H)\ge D(D/n)^2=n\bar d^3$.
+\end{proof}
+
+The following selection lemma is used twice. For a single vertex it is
+the Caro--Wei bound~\cite{AS16}.
+
+\begin{lemma}\label{lem:selection}
+Let $H$ be a finite graph, give its vertices independent uniform
+priorities $\xi_v\in[0,1]$, and let $I$ be the set of vertices whose
+priority is smaller than the priorities of all their neighbours. Then
+$I$ is independent, and every independent set $S$ of $H$ satisfies
+\[
+ \Pr[S\subseteq I]\ \ge\ \prod_{v\in S}\frac1{1+d_H(v)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Independence of $I$ is clear. Condition on the priorities
+$(\xi_v)_{v\in S}$. Since $S$ is independent, every neighbour of a
+vertex of $S$ lies outside $S$, and $S\subseteq I$ holds if and only if
+each vertex $u\notin S$ with a neighbour in $S$ satisfies
+$\xi_u>\max\{\xi_v:v\in S\cap N(u)\}$. These events are conditionally
+independent, and the conditional probability of $S\subseteq I$ equals
+\[
+ \prod_u\min_{v\in S\cap N(u)}(1-\xi_v)\ \ge\
+ \prod_u\prod_{v\in S\cap N(u)}(1-\xi_v)
+ =\prod_{v\in S}(1-\xi_v)^{d_H(v)},
+\]
+because all factors lie in $[0,1]$. Integrating over the independent
+priorities of $S$ gives
+$\prod_{v\in S}\int_0^1(1-z)^{d_H(v)}\,dz=\prod_{v\in S}(1+d_H(v))^{-1}$.
+\end{proof}
+
+\section{The label graph and the two families}\label{sec:config}
+
+Fix a pair labelling $(f,g)$ of $Q$.
+
+\begin{lemma}\label{lem:simple}
+For every $S\subseteq\cI$, the graph $\Gamma_S$ is simple, each of its
+edges is carried by exactly one flag of $S$, and the two edges carried
+by a flag are vertex-disjoint. Each edge $(x,y)(x',y')$ has $x\ne x'$
+and $y\ne y'$. The degree of $(x,y)$ in $\Gamma_S$ is the number of
+flags $(p,\ell)\in S$ with $x\in f(p)$ and $y\in g(\ell)$.
+\end{lemma}
+
+\begin{proof}
+An edge $(x,y)(x',y')$ carried by $(p,\ell)$ has $\{x,x'\}=f(p)$ and
+$\{y,y'\}=g(\ell)$, so it determines $p$ and $\ell$ by injectivity. The
+two diagonals of a rectangle are disjoint. A flag $(p,\ell)$ with
+$x\in f(p)$ and $y\in g(\ell)$ carries exactly one edge at $(x,y)$, and
+no other flag carries an edge at $(x,y)$.
+\end{proof}
+
+\begin{lemma}\label{lem:cycles}
+Let $A\subseteq\cI$. The six flags carrying a separated six-cycle of
+$\Gamma_A$ have pairwise distinct points and pairwise distinct lines.
+The map sending an unoriented separated six-cycle to its set of flags is
+a bijection onto $\cC_A$.
+\end{lemma}
+
+\begin{proof}
+Let $v_i=(x_i,y_i)$, $i\in\mathbb Z/6$, be the vertices of the cycle
+and let $o_i=(p_i,\ell_i)$ carry $v_{i-1}v_i$. Then
+$f(p_i)=\{x_{i-1},x_i\}$, so the six point labels are the edges of a
+six-cycle on the distinct symbols $x_0,\dots,x_5$. They are distinct,
+and so are the points. The same holds for the lines. Conversely, the
+point labels of a member of $\cC_A$ form a six-cycle on six symbols,
+which determines the cyclic order of the six flags up to rotation and
+reflection. Consecutive flags $o_{i}$, $o_{i+1}$ share the vertex
+$v_i=\bigl(f(p_i)\cap f(p_{i+1}),\,g(\ell_i)\cap g(\ell_{i+1})\bigr)$,
+so the member determines the unoriented cycle.
+\end{proof}
+
+\begin{lemma}\label{lem:paths}
+Let $A\subseteq\cI$ and $B\in\cP_A$. Then $B$ consists of six distinct
+flags. Exactly one point $p$ and exactly one line $m$ occur twice among
+the flags of $B$, and $(p,m)\in B$. There are exactly two directed
+separated $3$-paths in $\Gamma_A$ that give $B$ as in
+Definition~\ref{def:families}(b), namely a path and its reverse. In
+particular $\cC_A\cap\cP_A=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+Let $B$ arise from $(v_0,v_1,v_2,v_3)$ with flags
+$o_i=(p_i,\ell_i)$ and projection flags $a_0=(q,m)$, $a_1=(p,m)$,
+$a_2=(p,\ell)$. The point labels $\{x_0,x_1\}$, $\{x_1,x_2\}$,
+$\{x_2,x_3\}$ of $p_1,p_2,p_3$ and the label $\{x_0,x_3\}$ of $q$ are
+four distinct pairs, and $f(p)$ is disjoint from all four by (P3).
+Hence $p_1,p_2,p_3,q,p$ are distinct, and dually $\ell_1,\ell_2,\ell_3,
+\ell,m$ are distinct. Therefore the six flags are distinct, the point
+$p$ occurs exactly in $a_1,a_2$, the line $m$ occurs exactly in
+$a_0,a_1$, and every other point and line occurs once. A member of
+$\cC_A$ has six distinct points, so $B\notin\cC_A$.
+
+Conversely, $B$ determines $p$ and $m$ as its repeated point and line,
+hence $a_1=(p,m)$, the flag $a_2$ as the other flag through $p$, and
+$a_0$ as the other flag on $m$. The point labels of the remaining three
+flags form a $3$-path whose middle edge is the label that meets both
+others. This fixes the order of $o_1,o_2,o_3$ up to reversal. Once the
+order is fixed, $v_1$ and $v_2$ are the intersections of consecutive
+point and line labels, and $v_0$, $v_3$ are the remaining symbols of
+the labels of $o_1$ and $o_3$. The reversed path satisfies (P1)--(P3)
+with the same $q$ and $\ell$.
+\end{proof}
+
+\begin{lemma}\label{lem:evencover}
+Let $B\in\cC_A\cup\cP_A$. Exactly six symbols of $X$ occur in the point
+labels of the flags of $B$, each in exactly two of them, and the same
+holds for $Y$ and the line labels. There are signs
+$\varepsilon\colon B\to\{1,-1\}$ such that the two flags containing any
+given symbol have opposite signs, so that
+$\sum_{o\in B}\varepsilon(o)\chi_o=0$.
+\end{lemma}
+
+\begin{proof}
+For $B\in\cC_A$ this follows from the proof of Lemma~\ref{lem:cycles}:
+on each side the labels are the edges of a six-cycle, in the same
+cyclic order $o_1,\dots,o_6$, and alternating signs
+$\varepsilon(o_i)=(-1)^i$ work. For $B\in\cP_A$, the point labels are
+the four-cycle $x_0x_1x_2x_3$ formed by $o_1,o_2,o_3,a_0$ together with
+two copies of the pair $f(p)$, carried by $a_1$ and $a_2$, and these two
+parts are disjoint by (P3). The line labels are the four-cycle
+$y_0y_1y_2y_3$ formed by $o_1,o_2,o_3,a_2$ and two copies of $g(m)$,
+carried by $a_0$ and $a_1$. The signs
+\[
+ \varepsilon(a_0)=\varepsilon(a_2)=\varepsilon(o_2)=1,\qquad
+ \varepsilon(a_1)=\varepsilon(o_1)=\varepsilon(o_3)=-1
+\]
+are opposite on every one of these twelve pairs of occurrences.
+\end{proof}
+
+\begin{lemma}\label{lem:monotone}
+If $A\subseteq A'\subseteq\cI$, then $\cC_A\subseteq\cC_{A'}$ and
+$\cP_A\subseteq\cP_{A'}$.
+\end{lemma}
+
+\begin{proof}
+$\Gamma_A$ is a subgraph of $\Gamma_{A'}$, condition (P2) for $A$
+implies it for $A'$, and (P1), (P3) do not depend on $A$.
+\end{proof}
+
+\begin{remark}\label{rem:types}
+Condition (P3) makes every symbol occur exactly twice. Without
+it a set produced by a path could contain fewer than six distinct
+flags; for instance $f(p)=\{x_1,x_2\}$ and $g(m)=\{y_1,y_2\}$ would
+give $(p,m)=o_2$. Other six-flag even covers exist. On each side, the
+six labels of such a cover with every symbol used twice form a
+$2$-regular multigraph with six edges, namely $C_6$, $C_4\cup C_2$,
+$C_3\cup C_3$ or $C_2\cup C_2\cup C_2$, where $C_2$ is a doubled edge.
+The family $\cC_A$ is the type $C_6\mid C_6$ with equal cyclic orders,
+and $\cP_A$ is a particular type $C_4\cup C_2\mid C_4\cup C_2$. These
+are the types produced by six-cycles and three-paths of the label
+graph, and we do not count the others.
+\end{remark}
+
+\section{Conflicts and cuts}\label{sec:conflicts}
+
+\begin{definition}\label{def:conflict}
+The \emph{conflict graph} $J$ has vertex set $\cI$. Two distinct flags
+are adjacent if they share a point and their line labels intersect, or
+share a line and their point labels intersect. Let $e_P$ be the number
+of unordered pairs of collinear points whose labels intersect, and $e_L$
+the number of unordered pairs of concurrent lines whose labels
+intersect.
+\end{definition}
+
+\begin{lemma}\label{lem:conflicts}
+We have $e(J)=e_P+e_L$,
+\begin{equation}\label{eq:fibres}
+ e_P\le(st+1)(a_P-1)+(s-1)v_P,\qquad
+ e_L\le(st+1)(a_L-1)+(t-1)v_L,
+\end{equation}
+and, under the hypotheses of Lemma~\ref{lem:envelope},
+$e(J)\le c_3r^4$ with $c_3=10b^4$.
+\end{lemma}
+
+\begin{proof}
+Two flags sharing a line $n$ and having intersecting point labels
+correspond to a pair of collinear points with intersecting labels whose
+common line is $n$, and conversely; the dual statement holds for
+flags sharing a point. Two distinct flags cannot share both their point
+and their line, so the two kinds of adjacency are disjoint and
+$e(J)=e_P+e_L$.
+
+For $x\in X$ let $F_x=\{p:x\in f(p)\}$, $d_x=|F_x|$, and let $h_x$ be
+the indicator vector of $F_x$. Writing
+$h_x=(d_x/v_P)\one+h_x^\perp$ and using Lemma~\ref{lem:srg},
+\[
+ h_x^\top M_Ph_x\le s(t+1)\frac{d_x^2}{v_P}
+ +(s-1)\Bigl(d_x-\frac{d_x^2}{v_P}\Bigr)
+ =(st+1)\frac{d_x^2}{v_P}+(s-1)d_x .
+\]
+Two distinct pairs meet in at most one symbol, so every pair counted by
+$e_P$ lies in exactly one $F_x$, and $2e_P=\sum_xh_x^\top M_Ph_x$.
+Injectivity of $f$ gives $\sum_xd_x=2v_P$ and $d_x\le a_P-1$, hence
+$\sum_xd_x^2\le2v_P(a_P-1)$ and the first bound in \eqref{eq:fibres}
+follows. The second is dual. With Lemma~\ref{lem:envelope},
+$(st+1)(a_P+a_L)\le\frac{15}2b^{7/2}r^{7/2}\le 6b^4r^4$ and
+$(s-1)v_P+(t-1)v_L\le4b^4r^4$.
+\end{proof}
+
+A \emph{cut} is a pair of maps $\beta\colon X\to\{0,1\}$ and
+$\gamma\colon Y\to\{0,1\}$. A flag $(p,\ell)$ \emph{crosses} the cut if
+$\beta$ takes both values on $f(p)$ and $\gamma$ takes both values on
+$g(\ell)$.
+
+\begin{lemma}\label{lem:cut}
+Let $(\beta,\gamma)$ be a cut and let $S\subseteq\cI$ be a set of flags
+that cross it.
+\begin{enumerate}
+\item[(a)] $\Gamma_S$ is bipartite, with parts
+ $\{(x,y):\beta(x)=0\}$ and $\{(x,y):\beta(x)=1\}$.
+\item[(b)] If $S$ is independent in $J$, then every six-cycle of
+ $\Gamma_S$ is separated.
+\end{enumerate}
+Moreover, for every separated $k$-path of $\Gamma_\cI$ the $k$ flags
+carrying it are distinct and pairwise non-adjacent in $J$, and for a
+uniformly random cut all of them cross it with probability exactly
+$4^{-k}$. For a separated six-cycle the corresponding probability is
+$2^{-10}$.
+\end{lemma}
+
+\begin{proof}
+Part (a) holds because every edge $(x,y)(x',y')$ of $\Gamma_S$ has
+$\beta(x)\ne\beta(x')$. For (b), let $v_0\cdots v_5v_0$ be a
+six-cycle with $v_i=(x_i,y_i)$. Adjacent vertices differ in both
+coordinates. If $x_i=x_{i+2}$, the edges $v_iv_{i+1}$ and
+$v_{i+1}v_{i+2}$ are carried by flags with the same point label, hence
+the same point, and with line labels meeting in $y_{i+1}$. These flags
+are distinct, because two edges of one flag are disjoint and the cycle
+does not repeat an edge, so they are adjacent in $J$, which is
+excluded. Since $\beta$ alternates along the cycle,
+$\beta(x_{i+3})\ne\beta(x_i)$, so $x_{i+3}\ne x_i$. This covers all
+cyclic distances, and the second coordinates are treated in the same
+way.
+
+For a separated $k$-path, two flags carrying consecutive edges have
+different point labels and different line labels, and two flags
+carrying non-consecutive edges have disjoint labels on both sides.
+Hence they have pairwise distinct points and pairwise distinct lines,
+and no two of them are adjacent in $J$. All $k$ flags cross the cut if
+and only if $\beta$ alternates along the $k+1$ distinct symbols
+$x_0,\dots,x_k$ and $\gamma$ alternates along $y_0,\dots,y_k$, which
+happens with probability $(2/2^{k+1})^2=4^{-k}$. For a separated
+six-cycle the same argument gives $(2/2^6)^2=2^{-10}$.
+\end{proof}
+
+\begin{remark}\label{rem:balance}
+The hypothesis $\max(s,t)\le br$ enters the proof only through
+Lemmas~\ref{lem:envelope} and~\ref{lem:conflicts}. The term $(t-1)v_L$
+in \eqref{eq:fibres} is of order $st^3$, which is of the order of
+$N\asymp s^2t^2$ only when $t=O(s)$. Proposition~\ref{prop:conflictdense}
+shows that this term cannot be improved in general: if $t/s$ is large,
+some labellings have $e(J)\ge tN/(100s)$.
+\end{remark}
+
+\section{Constants and the dense case}\label{sec:dense}
+
+From now on $b\ge1$ is fixed, $Q$ is a thick generalized quadrangle of
+order $(s,t)$ with $2\le r=\min(s,t)$ and $\max(s,t)\le br$, and
+$(f,g)$ is a pair labelling. Let $c_1,c_2,c_3$ be as in
+Lemmas~\ref{lem:envelope} and~\ref{lem:conflicts}, let $C_0,c_0$ be as
+in Theorem~\ref{thm:supersat}, and set
+\begin{equation}\label{eq:constants}
+ R=512\,c_2(1+64c_3),\qquad
+ \tau=\bigl\lceil 8c_1R^3C_0^3\bigr\rceil,\qquad
+ k_0=16c_3+1,\qquad \Delta=\tau r .
+\end{equation}
+Let $V^+$ be the set of vertices of $\Gamma_\cI$ of degree larger than
+$\Delta$. Since $\sum_vd_{\Gamma_\cI}(v)=4N$, we have
+\begin{equation}\label{eq:largeset}
+ |V^+|<\frac{4N}{\Delta}\le\frac{4c_1r^3}{\tau}.
+\end{equation}
+
+\begin{lemma}\label{lem:dense}
+Suppose that at least $r^4/8$ edges of $\Gamma_\cI$ have an endpoint in
+$V^+$. Then $|\cC_A|\ge c_0R^{-6}r^6$ for every $A=\cI\setminus Z$ with
+$|Z|\le r^4/32$.
+\end{lemma}
+
+\begin{proof}
+Each flag carries two edges, so at least $r^4/16$ flags carry an edge
+meeting $V^+$, and at least $r^4/32$ of them lie in $A$. Let $U_0$ be
+the set of these flags in $A$. Lemma~\ref{lem:selection} for single
+vertices of $J[U_0]$, followed by the inequality between arithmetic
+and harmonic means, gives an independent set $U_1$ of $J[U_0]$ with
+\[
+ |U_1|\ \ge\ \sum_{o\in U_0}\frac1{1+d_{J[U_0]}(o)}
+ \ \ge\ \frac{|U_0|^2}{|U_0|+2e(J)}
+ \ \ge\ \frac{r^4}{32(1+64c_3)},
+\]
+where we used $e(J)\le c_3r^4$ and the fact that $z^2/(z+c)$ increases
+in $z$. A uniformly random cut is crossed by a given flag with
+probability $1/4$, so some cut is crossed by a set $U_2\subseteq U_1$
+with $|U_2|\ge|U_1|/4$. The set $U_2$ is independent in $J$, so by
+Lemma~\ref{lem:cut} the graph $\Gamma_{U_2}$ is bipartite and all its
+six-cycles are separated.
+
+For each $o\in U_2$ choose an edge carried by $o$ with an endpoint in
+$V^+$, and choose such an endpoint. These $|U_2|$ edges are distinct.
+For at least half of them the chosen endpoint lies in the same part of
+$\Gamma_{U_2}$; let $U$ be the set of those chosen endpoints and let
+$Y'$ be the set of neighbours of $U$ in $\Gamma_{U_2}$, which lies in
+the other part. There are at least $|U_2|/2\ge|U_1|/8$ edges between
+$U$ and $Y'$. Let $Y''\subseteq Y'$ consist of the $\min(|U|,|Y'|)$
+vertices with the largest numbers of neighbours in $U$, and let $F$ be
+the bipartite subgraph of $\Gamma_{U_2}$ between $U$ and $Y''$. Then
+$e(F)\ge e(U,Y')\min(1,|U|/|Y'|)$ and $v(F)\le2|U|\le2|V^+|$, so
+\[
+ \frac{e(F)}{v(F)}\ \ge\ \frac{e(U,Y')}{2\max(|U|,|Y'|)}
+ \ \ge\ \frac{|U_1|}{16a_Pa_L}\ \ge\ \frac rR,
+ \qquad
+ v(F)\le 2|V^+|\le\frac{8c_1r^3}{\tau}\le\Bigl(\frac r{RC_0}\Bigr)^3,
+\]
+using $a_Pa_L\le c_2r^3$, \eqref{eq:constants} and
+\eqref{eq:largeset}. Hence $e(F)/v(F)\ge r/R\ge C_0v(F)^{1/3}$, and
+Theorem~\ref{thm:supersat} gives at least $c_0(r/R)^6$ six-cycles in
+$F$. They are six-cycles of $\Gamma_{U_2}$, hence separated, and by
+Lemmas~\ref{lem:cycles} and~\ref{lem:monotone} they give distinct
+members of $\cC_{U_2}\subseteq\cC_A$.
+\end{proof}
+
+\section{The sparse case}\label{sec:sparse}
+
+In this section we assume that fewer than $r^4/8$ edges of $\Gamma_\cI$
+meet $V^+$, that $A=\cI\setminus Z$ with $|Z|\le\rho r^4$ for some
+$\rho\le1/32$, and that
+\begin{equation}\label{eq:fewcycles}
+ |\cC_A|<r^6 .
+\end{equation}
+
+\subsection{The core}
+
+Let $\cI_0$ be obtained from $\cI$ by removing the flags of $Z$, the
+flags carrying an edge that meets $V^+$, and the flags of degree larger
+than $k_0$ in $J$. Put $J_0=J[\cI_0]$, let $M$ be the adjacency matrix
+of $\Gamma_{\cI_0}$, and write $W_3=\one^\top M^3\one$ for the number
+of walks with three edges in $\Gamma_{\cI_0}$.
+
+\begin{lemma}\label{lem:core}
+We have $\cI_0\subseteq A$, $|\cI_0|>r^4/2$,
+$\Delta(\Gamma_{\cI_0})\le\Delta$, $\Delta(J_0)\le k_0$, and
+\[
+ W_3\ >\ w\,r^6,\qquad w=8/c_2^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+At most $r^4/8$ flags carry an edge meeting $V^+$, and at most
+$2e(J)/(k_0+1)\le 2c_3r^4/(16c_3+2)<r^4/8$ flags have degree larger
+than $k_0$ in $J$. Hence
+$|\cI_0|\ge N-r^4/32-r^4/4>r^4/2$. Vertices of $V^+$ are isolated in
+$\Gamma_{\cI_0}$ and all other vertices have degree at most $\Delta$
+already in $\Gamma_\cI$. Lemma~\ref{lem:walks} with $n=a_Pa_L$ and
+$n\bar d=4|\cI_0|$ gives
+$W_3\ge(4|\cI_0|)^3/(a_Pa_L)^2>(2r^4)^3/(c_2r^3)^2$.
+\end{proof}
+
+\subsection{A shared selection and two moment bounds}
+
+For $k=2,3$ let $\Pi_k$ be the matrix indexed by $(X\times Y)^2$ whose
+$(u,v)$ entry is the number of directed separated $k$-paths in
+$\Gamma_{\cI_0}$ from $u$ to $v$. Give the flags of $\cI_0$ independent
+uniform priorities, let $I$ be the set of flags of smaller priority
+than all their neighbours in $J_0$, choose an independent uniformly
+random cut $(\beta,\gamma)$, and let $S_*$ be the set of flags of $I$
+that cross it. Let $G=\Gamma_{S_*}$ and let $M_G$ be its adjacency
+matrix. All moments below refer to this one random graph.
+
+\begin{lemma}\label{lem:moments}
+Put $\beta_k=(4(k_0+1))^k$ and
+$\kappa=\frac{24}{1024}+144c_1\tau^2$. Then
+\[
+ \fro{\Pi_3}^2\le\beta_3^2\,\kappa\,r^6,\qquad
+ \fro{\Pi_2}^2\le\beta_2^2\,(4c_1\kappa)^{1/2}\,r^5 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\pi$ be a directed separated $k$-path in $\Gamma_{\cI_0}$. By
+Lemma~\ref{lem:cut} its $k$ flags are independent in $J_0$, so by
+Lemma~\ref{lem:selection} they all lie in $I$ with probability at least
+$(k_0+1)^{-k}$. Independently, they all cross the cut with probability
+$4^{-k}$. Hence $\Pr[\pi\subseteq G]\ge\beta_k^{-1}$ and
+$(\Pi_k)_{uv}\le\beta_k\,\E(M_G^k)_{uv}$. By Jensen's inequality,
+\begin{equation}\label{eq:transfer}
+ \fro{\Pi_k}^2\le\beta_k^2\sum_{u,v}\E\bigl[(M_G^k)_{uv}^2\bigr]
+ =\beta_k^2\,\E\tr M_G^{2k}.
+\end{equation}
+
+Let $C_6(G)$ be the number of six-cycles of $G$. The set $S_*$ is
+independent in $J$ and crosses the cut, so by Lemma~\ref{lem:cut}
+every six-cycle of $G$ is a separated six-cycle of $\Gamma_{\cI_0}$,
+and it survives in $G$ only if all its flags cross the cut. With
+Lemmas~\ref{lem:cycles} and~\ref{lem:monotone} this gives
+$\E C_6(G)\le 2^{-10}|\cC_{\cI_0}|\le2^{-10}|\cC_A|$.
+
+Since $G$ is bipartite and simple, a closed walk
+$(v_0,\dots,v_5,v_0)$ that does not trace a six-cycle has $v_i=v_{i+2}$
+for some $i\in\mathbb Z/6$; a repetition at cyclic distance three is
+impossible in a bipartite graph, and distance one is impossible in a
+simple graph. For a fixed $i$, such walks consist of a backtrack at
+$v_i$ followed by a closed four-walk from $v_i$, so there are at most
+$\Delta\tr M_G^4$ of them. Each six-cycle gives twelve closed walks,
+hence
+\[
+ \tr M_G^6\le 12\,C_6(G)+6\Delta\tr M_G^4 .
+\]
+By the Cauchy--Schwarz inequality, first for the eigenvalues of $M_G$
+and then for the expectation, $\E\tr M_G^4\le(\mathsf X\mathsf Y)^{1/2}$
+with $\mathsf X=\E\tr M_G^6$ and
+$\mathsf Y=\E\tr M_G^2\le4|\cI_0|\le4c_1r^4$. Therefore
+\[
+ \mathsf X\le\frac{12}{1024}|\cC_A|+6\Delta(\mathsf X\mathsf Y)^{1/2}
+ \le\frac{12}{1024}|\cC_A|+\frac{\mathsf X}2+18\Delta^2\mathsf Y,
+\]
+so $\mathsf X\le\frac{24}{1024}|\cC_A|+36\Delta^2\mathsf Y\le\kappa r^6$
+by \eqref{eq:fewcycles}. Now \eqref{eq:transfer} with $k=3$ gives the
+first bound, and with $k=2$ and
+$\E\tr M_G^4\le(\kappa r^6\cdot4c_1r^4)^{1/2}$ the second.
+\end{proof}
+
+\subsection{Coordinate returns}
+
+Let $\theta_1$ and $\theta_2$ be the numbers of walks $(v_0,v_1,v_2)$ in
+$\Gamma_{\cI_0}$ whose first coordinates, respectively second
+coordinates, satisfy $x_0=x_2$, respectively $y_0=y_2$.
+
+\begin{lemma}\label{lem:returns}
+We have $\theta_1+\theta_2=8|\cI_0|+4e(J_0)\le(8c_1+4c_3)r^4$. The
+number of walks with three edges in $\Gamma_{\cI_0}$ that are not
+separated paths is at most $3\Delta(\theta_1+\theta_2)$, and
+\[
+ \tr M^4\le 2\fro{\Pi_2}^2+2\Delta(\theta_1+\theta_2)\le\kappa_4r^5,
+ \qquad \kappa_4=2\beta_2^2(4c_1\kappa)^{1/2}+2\tau(8c_1+4c_3).
+\]
+\end{lemma}
+
+\begin{proof}
+Walks with $v_0=v_2$ contribute $\sum_vd(v)=4|\cI_0|$ to each of
+$\theta_1,\theta_2$. A walk with $x_0=x_2$ and $v_0\ne v_2$ uses two
+distinct flags with the same point label, hence the same point, whose
+line labels $\{y_0,y_1\}$ and $\{y_1,y_2\}$ meet; this is an edge of
+$J_0$ of the first kind in Definition~\ref{def:conflict}. Conversely, two
+flags $(p,\ell)$, $(p,\ell')$ with $f(p)=\{x,x'\}$, $g(\ell)=\{y,z\}$
+and $g(\ell')=\{y,z'\}$ give exactly four such walks: the middle vertex
+is $(x,y)$ or $(x',y)$, and the walk can be traversed in two
+directions. The dual count holds for $\theta_2$, which proves the
+identity. The bound uses Lemmas~\ref{lem:envelope}
+and~\ref{lem:conflicts}.
+
+The entries of $M^2-\Pi_2$ are non-negative, have sum at most
+$\theta_1+\theta_2$, and are at most $\Delta$, so
+$\fro{M^2-\Pi_2}^2\le\Delta(\theta_1+\theta_2)$ and the bound for
+$\tr M^4=\fro{M^2}^2$ follows from Lemma~\ref{lem:moments}.
+
+A walk $(v_0,v_1,v_2,v_3)$ is a separated path unless a coordinate
+repeats at distance two or three, since adjacent vertices differ in
+both coordinates. Repetitions at positions $(0,2)$ or $(1,3)$ give at
+most $2\Delta(\theta_1+\theta_2)$ walks. For $x\in X$ let $h_x$ be the
+indicator of $\{x\}\times Y$; the walks with $x_0=x_3=x$ number
+$h_x^\top M^3h_x$. The eigenvalues of $M$ lie in $[-\Delta,\Delta]$,
+so $M^2(\Delta I-M)$ is positive semidefinite and
+$h_x^\top M^3h_x\le\Delta h_x^\top M^2h_x$. Summing over $x$, and
+treating the second coordinate in the same way, bounds the repetitions
+at distance three by $\Delta(\theta_1+\theta_2)$.
+\end{proof}
+
+\subsection{Failures at the ends}
+
+Let $\pi=(v_0,v_1,v_2,v_3)$ be a directed separated $3$-path of
+$\Gamma_{\cI_0}$, with $v_i=(x_i,y_i)$. We say that $\pi$ is
+\emph{good at the ends} if there are a point $q$ and a line $\ell$
+satisfying (P1) and (P2) and, with the notation of (P2),
+$f(p)\cap f(q)=\varnothing$ and $g(m)\cap g(\ell)=\varnothing$.
+
+\begin{lemma}\label{lem:ends}
+The number of directed separated $3$-paths of $\Gamma_{\cI_0}$ that are
+not good at the ends is at most
+\[
+ \beta_3\kappa^{1/2}\Bigl(\kappa_E^{1/2}\,r^{11/2}+(12b\rho)^{1/2}\,r^6\Bigr),
+ \qquad \kappa_E=129\,b^5 .
+\]
+\end{lemma}
+
+\begin{proof}
+Whether $\pi$ is good at the ends depends only on $(v_0,v_3)$. Let
+$\mathcal E$ be the set of ordered pairs $(v_0,v_3)$ with $x_0\ne x_3$
+and $y_0\ne y_3$ for which the test fails. Each pair of unordered pairs
+$(\{x_0,x_3\},\{y_0,y_3\})$ corresponds to four ordered pairs of
+vertices, and the test fails for one of the following reasons.
+\begin{enumerate}
+\item[(a)] $\{x_0,x_3\}\notin f(P)$ or $\{y_0,y_3\}\notin g(L)$. There
+ are at most $\omega_P\binom{a_L}2+v_P\omega_L
+ =\omega_Pv_L+\omega_Lv_P+\omega_P\omega_L$ such pairs of pairs.
+\item[(b)] The labels belong to an incident pair $(q,\ell)$; there are
+ $N$ of these.
+\item[(c)] The pair $(q,\ell)$ is non-incident and
+ $f(q)\cap f(p)\ne\varnothing$. Then $(q,p)$ is an ordered pair of
+ collinear points with intersecting labels, and $\ell$ is one of the $t$
+ lines through $p$ other than $qp$. There are at most $2te_P$ such
+ pairs $(q,\ell)$, and dually at most $2se_L$ with
+ $g(m)\cap g(\ell)\ne\varnothing$.
+\item[(d)] The pair $(q,\ell)$ is non-incident and one of its
+ projection flags lies in $Z$. By Lemma~\ref{lem:projections} there are
+ at most $3st|Z|$ such pairs.
+\end{enumerate}
+Hence $|\mathcal E|\le E_0+12st|Z|$ with
+$E_0=4(\omega_Pv_L+\omega_Lv_P+\omega_P\omega_L)+4N+8te_P+8se_L$. By
+Lemmas~\ref{lem:envelope} and~\ref{lem:conflicts}, and since $r\ge2$,
+\[
+ E_0\le 48b^{9/2}r^{9/2}+36b^3r^3+4c_1r^4+8bc_3r^5\le\kappa_Er^5,
+\]
+and $12st|Z|\le12b\rho r^6$. The number of failing paths is
+$\sum_{(u,v)\in\mathcal E}(\Pi_3)_{uv}\le|\mathcal E|^{1/2}\fro{\Pi_3}$,
+and Lemma~\ref{lem:moments} completes the proof.
+\end{proof}
+
+\subsection{Failures in the interior}
+
+A path that is good at the ends determines $q,m,p,\ell$, and it gives a
+member of $\cP_A$ unless $x_1\in f(p)$, $x_2\in f(p)$, $y_1\in g(m)$ or
+$y_2\in g(m)$. Let $I_1,\dots,I_4$ be the numbers of paths good at the
+ends that fail in these four ways.
+
+For a point $p$ and $x\in X$, let $\nu_x(p)$ be the number of points
+collinear with $p$, other than $p$, whose label contains $x$. For a
+point $p$ and $y\in Y$, let $\mu(p,y)$ be the number of lines $\ell$
+through $p$ with $y\in g(\ell)$, and let $\mu_0(p,y)$ be the number of
+flags $(p,\ell)\in\cI_0$ with $y\in g(\ell)$. Put
+\[
+ \Phi(p,j)=\sum_{y\in Y}\mu(p,y)\,\mu_0(j,y),\qquad
+ \Lambda=\sum_{p\in P}\sum_{x\in X}\nu_x(p)^2,
+\]
+and let
+\begin{equation}\label{eq:mixed}
+ \Sigma_1=\sum_{j\in P}\ \sum_{\substack{(x_0,x_1)\\ \{x_0,x_1\}=f(j)}}
+ \ \sum_{\substack{p\in P\\ x_1\in f(p)}}\nu_{x_0}(p)\,\Phi(p,j).
+\end{equation}
+By definition, $\Sigma_1$ is the number of tuples
+$(j,x_0,x_1,p,q,y,\ell,\ell')$ such that $f(j)=\{x_0,x_1\}$,
+$x_1\in f(p)$, $q$ is collinear with $p$ and different from $p$ with
+$x_0\in f(q)$, $\ell$ is a line through $p$ with $y\in g(\ell)$, and
+$(j,\ell')\in\cI_0$ with $y\in g(\ell')$.
+
+\begin{lemma}\label{lem:interior}
+We have $I_1^2\le\Sigma_1\Delta\tr M^4$,
+\[
+ \Sigma_1^2\le16(t+1)(k_0+1)N\Delta\Lambda,\qquad
+ \Lambda\le2(s-1)(t+1)v_P+2|s-t-2|\,e_P+2(t+1)(a_P-1)v_P .
+\]
+Consequently $\Lambda=O_b(r^{11/2})$, $\Sigma_1=O_b(r^{23/4})$ and
+$I_1+I_2+I_3+I_4=O_b(r^{47/8})$.
+\end{lemma}
+
+\begin{proof}
+Let $\pi=(v_0,v_1,v_2,v_3)$ be counted by $I_1$, let $o_1=(j,\ell')$
+carry $v_0v_1$, and let $q,m,p,\ell$ be as in (P1)--(P2). Then
+$f(j)=\{x_0,x_1\}$, $x_1\in f(p)$, $q$ is collinear with $p$ and
+$q\ne p$, $x_0\in f(q)$, the line $\ell$ passes through $p$ and
+contains $y_0$ in its label, and $(j,\ell')\in\cI_0$ has
+$y_0\in g(\ell')$. Thus $(j,x_0,x_1,p,q,y_0,\ell,\ell')$ is one of the
+tuples counted by $\Sigma_1$. The tuple determines the triple
+$(v_0,v_1,v_3)$: $v_0=(x_0,y_0)$, the second coordinate of $v_1$ is
+the other symbol of $g(\ell')$, and $v_3$ consists of the other symbols
+of $f(q)$ and $g(\ell)$. Hence at most $\Sigma_1$ triples occur. For a
+given triple there are at most $(M^2)_{v_1v_3}$ choices of $v_2$, and
+for given $(v_1,v_3)$ at most $\Delta$ choices of $v_0$. By the
+Cauchy--Schwarz inequality,
+\[
+ I_1\le\Sigma_1^{1/2}\Bigl(\Delta\sum_{v_1,v_3}(M^2)_{v_1v_3}^2\Bigr)^{1/2}
+ =\bigl(\Sigma_1\Delta\tr M^4\bigr)^{1/2}.
+\]
+
+To bound $\Sigma_1$, we apply the Cauchy--Schwarz inequality to the
+sum \eqref{eq:mixed} over its index triples $(j,(x_0,x_1),p)$. For fixed
+$p$ and $x_0$ there are at most two choices of $x_1\in f(p)$, and then
+at most one $j$; hence the sum of $\nu_{x_0}(p)^2$ is at most
+$2\Lambda$. The flags of $\cI_0$ through $j$ whose line labels contain
+$y$ form a clique in $J_0$, so $\mu_0(j,y)\le k_0+1$, while
+$\sum_y\mu(p,y)=2(t+1)$. Therefore $\Phi(p,j)\le2(t+1)(k_0+1)$, and the
+sum of the squares $\Phi(p,j)^2$ is at most $2(t+1)(k_0+1)$ times the
+sum of the values $\Phi(p,j)$. Grouping the latter sum by $x_1$ and
+$y$, and using Lemma~\ref{lem:simple},
+\[
+ \sum_{j,(x_0,x_1),p}\Phi(p,j)
+ =\sum_{(x_1,y)\in X\times Y}d_{\Gamma_\cI}(x_1,y)\,d_{\Gamma_{\cI_0}}(x_1,y)
+ \le\Delta\sum_vd_{\Gamma_\cI}(v)=4N\Delta .
+\]
+This gives the bound for $\Sigma_1^2$.
+
+Since $\nu_x(p)=(M_Ph_x)_p$ with $h_x$ as in the proof of
+Lemma~\ref{lem:conflicts}, \eqref{eq:srg} gives
+\[
+ \sum_p\nu_x(p)^2=h_x^\top M_P^2h_x
+ =(s-1)(t+1)d_x+(s-t-2)h_x^\top M_Ph_x+(t+1)d_x^2 .
+\]
+Summing over $x$ and using $\sum_xd_x=2v_P$,
+$\sum_xh_x^\top M_Ph_x=2e_P$ and $\sum_xd_x^2\le2v_P(a_P-1)$ gives the
+bound for $\Lambda$. The coefficient $s-t-2$ may have either sign,
+which is why its absolute value appears.
+
+By Lemmas~\ref{lem:envelope} and~\ref{lem:conflicts} the three terms of
+$\Lambda$ are $O_b(r^5)$, $O_b(r^5)$ and $O_b(r^{11/2})$. With
+$N=O_b(r^4)$, $\Delta=\tau r$ and Lemma~\ref{lem:returns} we get
+$\Sigma_1=O_b(r^{23/4})$ and $I_1=O_b(r^{47/8})$. Reversing the
+direction of the path exchanges $x_1$ and $x_2$, so the same bound holds
+for $I_2$. The definitions of $\cP_A$ and of goodness at the ends are
+invariant under duality, which exchanges the conditions on $f(p)$ with
+those on $g(m)$ and $s$ with $t$; hence the same bounds hold for $I_3$
+and $I_4$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}(i)}\label{sec:proof}
+
+Fix $b$ and the constants \eqref{eq:constants}, and let $w$, $\beta_3$,
+$\kappa$, $\kappa_4$ and $\kappa_E$ be as in Section~\ref{sec:sparse}.
+Set
+\[
+ \delta_b=\min\Bigl\{1,\ \frac{c_0}{R^6},\ \frac w4\Bigr\},\qquad
+ \rho_b=\min\Bigl\{\frac1{32},\ \frac{w^2}{768\,b\,\beta_3^2\,\kappa}\Bigr\},
+\]
+so that $\beta_3\kappa^{1/2}(12b\rho_b)^{1/2}\le w/8$. Choose
+$r_0(b)\ge2$ such that for all $r\ge r_0(b)$ the three quantities
+\[
+ 3\tau(8c_1+4c_3)r^5,\qquad
+ \beta_3\kappa^{1/2}\kappa_E^{1/2}r^{11/2},\qquad
+ I_1+I_2+I_3+I_4
+\]
+are each at most $(w/8)r^6$; this is possible because the bound in
+Lemma~\ref{lem:interior} is $O_b(r^{47/8})$ uniformly in the geometry,
+the labelling and $Z$. All these choices depend only on $b$, $C_0$ and
+$c_0$, and they are made before $Q$, $(f,g)$ and $Z$ are given.
+
+Now let $Q$, $(f,g)$ and $Z$ satisfy the hypotheses, with
+$|Z|\le\rho_br^4$, and put $A=\cI\setminus Z$. If at least $r^4/8$
+edges of $\Gamma_\cI$ meet $V^+$, Lemma~\ref{lem:dense} gives
+$|\cC_A|\ge c_0R^{-6}r^6\ge\delta_br^6$. Otherwise, if
+$|\cC_A|\ge\delta_br^6$ there is nothing to prove, so we may assume
+$|\cC_A|<\delta_br^6\le r^6$, which is \eqref{eq:fewcycles}. By
+Lemmas~\ref{lem:core} and~\ref{lem:returns}, at least
+$wr^6-(w/8)r^6$ of the walks with three edges in $\Gamma_{\cI_0}$ are
+directed separated $3$-paths. By Lemma~\ref{lem:ends} at most
+$(w/4)r^6$ of these are not good at the ends, and by
+Lemma~\ref{lem:interior} at most $(w/8)r^6$ of the remaining ones fail
+in the interior. At least $(w/2)r^6$ paths are left. Their flags lie in
+$\cI_0\subseteq A$, their projection flags lie in $A$, and they satisfy
+(P1)--(P3), so each of them gives a member of $\cP_A$. By
+Lemma~\ref{lem:paths} each member arises from at most two of them,
+hence $|\cP_A|\ge(w/4)r^6\ge\delta_br^6$. \qed
+
+\section{Random labellings}\label{sec:random}
+
+Let $T_6$ be the number of sequences $(o_1,\dots,o_6)$ of flags with
+pairwise distinct points and pairwise distinct lines. Let $T_3$ be the
+number of tuples $(o_1,o_2,o_3,q,\ell)$ in which $o_1,o_2,o_3$ are
+flags, $q$ is a point and $\ell$ a line not through $q$ with projection
+path $q\inc m\inc p\inc\ell$, the points of $o_1,o_2,o_3$ together with
+$q$ and $p$ are pairwise distinct, and the lines of $o_1,o_2,o_3$
+together with $\ell$ and $m$ are pairwise distinct.
+
+\begin{proof}[Proof of Proposition~\ref{prop:random}]
+Let $(o_1,\dots,o_6)$ be counted by $T_6$, with $o_i=(p_i,\ell_i)$.
+Consider the event that there are distinct $x_0,\dots,x_5\in X$ with
+$f(p_i)=\{x_{i-1},x_i\}$ for all $i$, indices modulo six. The
+restriction of $f$ to the six distinct points $p_i$ is a uniformly
+random sequence of six distinct pairs, and the favourable sequences
+correspond bijectively to the $(a_P)_6$ sequences of distinct symbols,
+via $x_i=f(p_i)\cap f(p_{i+1})$. So the event has probability
+$\varphi_6(a_P)$. The analogous event for $g$ is independent and has
+probability $\varphi_6(a_L)$. If both occur, the vertices $(x_i,y_i)$
+form a separated six-cycle in $\Gamma_\cI$ whose edge $v_{i-1}v_i$ is
+carried by $o_i$. Conversely, by Lemma~\ref{lem:cycles}, every separated
+six-cycle arises from exactly twelve sequences, one for each starting
+edge and direction, and these lie in $T_6$. This gives the formula for
+$\E|\cC_\cI|$.
+
+Similarly, let $(o_1,o_2,o_3,q,\ell)$ be counted by $T_3$. The labels of
+the five distinct points $p_1,p_2,p_3,q$ and $p$ form a uniformly random
+sequence of five distinct pairs. The favourable sequences are those of
+the form
+\[
+ \{x_0,x_1\},\ \{x_1,x_2\},\ \{x_2,x_3\},\ \{x_0,x_3\},\ e
+\]
+with distinct symbols $x_i$ and a pair $e$ disjoint from them. There are
+$(a_P)_4\binom{a_P-4}2$ of them, so the probability is
+$\varphi_4(a_P)$, and the line side is independent with probability
+$\varphi_4(a_L)$. If both events occur, the vertices $(x_i,y_i)$ form a
+directed separated $3$-path carried by $o_1,o_2,o_3$ that satisfies
+(P1)--(P3) with $A=\cI$. Conversely, every directed path counted in the
+definition of $\cP_\cI$ arises from exactly one tuple, and by
+Lemma~\ref{lem:paths} every member of $\cP_\cI$ arises from exactly two
+directed paths. This gives the formula for $\E|\cP_\cI|$.
+
+For the asymptotics, two uniformly random flags share their point with
+probability $1/v_P$ and their line with probability $1/v_L$, and a
+uniformly random flag contains a given point with probability $1/v_P$.
+Hence $T_6=N^6(1+O(r^{-3}))$, and since the number of non-incident
+pairs $(q,\ell)$ is $v_Pv_L-N=v_Pv_L(1-1/(st+1))$, also
+$T_3=N^3v_Pv_L(1+O(r^{-2}))$. Expanding the falling factorials,
+\[
+ \varphi_6(a)=8\tbinom a2^{-3}\bigl(1+O(a^{-1})\bigr),\qquad
+ \varphi_4(a)=4\tbinom a2^{-2}\bigl(1+O(a^{-1})\bigr),
+\]
+and $\binom{a_P}2=v_P(1+O(r^{-3/2}))$ by Lemma~\ref{lem:envelope}. Using
+$N^2=(s+1)(t+1)v_Pv_L$ we obtain
+$\E|\cC_\cI|=\frac{64}{12}N^6(v_Pv_L)^{-3}(1+O(r^{-3/2}))
+=\frac{16}3((s+1)(t+1))^3(1+O(r^{-3/2}))$ and
+$\E|\cP_\cI|=8N^3(v_Pv_L)^{-1}(1+O(r^{-3/2}))
+=8(s+1)^2(t+1)^2(st+1)(1+O(r^{-3/2}))$. The final statement follows
+from $(s+1)(t+1)=st(1+O(r^{-1}))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii)]
+By Proposition~\ref{prop:random} there is an absolute $r_1$ such that
+$\E(|\cC_\cI|+|\cP_\cI|)\le14(st)^3$ whenever $r\ge r_1$; we take
+$r_0(b)\ge r_1$. Some pair labelling attains at most the expectation,
+and Lemma~\ref{lem:monotone} gives the bound for every
+$A\subseteq\cI$. Finally $st\le br^2$.
+\end{proof}
+
+\section{Disjoint relations}\label{sec:relations}
+
+\begin{proof}[Proof of Corollary~\ref{cor:relations}]
+For (i), choose $B_1,B_2,\dots$ greedily. If $B_1,\dots,B_k$ have been
+chosen and $6k\le\rho_br^4$, let $Z=B_1\cup\cdots\cup B_k$; by
+Theorem~\ref{thm:main}(i) there is a member of
+$\cC_{\cI\setminus Z}\cup\cP_{\cI\setminus Z}$, which by
+Lemma~\ref{lem:monotone} is a member of $\cC_\cI\cup\cP_\cI$ disjoint
+from $Z$. This continues for $k=0,1,\dots,\lfloor\rho_br^4/6\rfloor$,
+which gives $n_*$ sets. The signs come from
+Lemma~\ref{lem:evencover}.
+
+For (ii), fix $j$. By Lemma~\ref{lem:evencover}, each of the twelve
+symbols $c$ used by $B_j$ lies in the supports of exactly two vectors
+$u_o,u_{o'}$ with $o,o'\in B_j$, and the relation
+$\sum_{o\in B_j}\varepsilon_j(o)u_o=0$ holds if and only if
+$u_{o'}(c)=-\varepsilon_j(o)\varepsilon_j(o')u_o(c)$ for each such $c$.
+These twelve events involve disjoint sets of independent uniform
+entries, and each has probability $1/(q-1)$, so the relation holds with
+probability exactly $(q-1)^{-12}$. The sets $B_j$ are disjoint, so the
+$n_*$ events are independent, and their number $X$ is binomial with
+mean $n_*(q-1)^{-12}$. The Chernoff bound
+$\Pr[X\le\E X/2]\le\exp(-\E X/8)$~\cite[Theorem~2.1]{JLR00} completes
+the proof.
+\end{proof}
+
+The argument for (ii) only uses that different vectors are independent
+and that the relevant events have probability bounded below. As an
+example in which the four entries of a vector are dependent, let
+\[
+ \Theta=\bigl\{(\theta_1,\theta_2,\theta_3,\theta_4)\in(\F_5^\times)^4:
+ \theta_1+\theta_2+\theta_3+\theta_4=4\bigr\}.
+\]
+By inclusion--exclusion over the zero coordinates,
+$|\Theta|=5^3-4\cdot5^2+6\cdot5-4=51$. Since $\Theta$ is invariant under
+permutations of the coordinates, it does not matter how the four
+entries of a vector are matched with the four symbols of its support.
+
+\begin{proposition}\label{prop:palette}
+Let the vectors $u_o$ have independent entry tuples, each uniform on
+$\Theta$, and let $B\in\cC_\cI\cup\cP_\cI$ and
+$\varepsilon\colon B\to\{1,-1\}$.
+\begin{enumerate}
+\item[(a)] If $\sum_{o\in B}\varepsilon(o)\ne0$, then
+ $\sum_{o\in B}\varepsilon(o)u_o\ne0$.
+\item[(b)] If $B\in\cC_\cI$ and $\varepsilon$ alternates along the
+ cyclic order of Lemma~\ref{lem:cycles}, then
+ $\Pr\bigl[\sum_{o\in B}\varepsilon(o)u_o=0\bigr]=5643/51^6$.
+\item[(c)] If $B\in\cP_\cI$ and $\varepsilon$ takes each value three
+ times, then $\Pr\bigl[\sum_{o\in B}\varepsilon(o)u_o=0\bigr]\ge
+ 5175/51^6$.
+\end{enumerate}
+Consequently, under the hypotheses of Corollary~\ref{cor:relations} and
+with $p_*=5175/51^6$, at least $p_*n_*/2$ of the sets $B_j$ support a
+relation $\sum_{o\in B_j}\varepsilon(o)u_o=0$ with three coefficients
+$1$ and three coefficients $-1$, with probability at least
+$1-\exp(-p_*n_*/8)$.
+\end{proposition}
+
+\begin{proof}
+For (a), the sum of all coordinates of $\sum\varepsilon(o)u_o$ equals
+$4\sum\varepsilon(o)$ in $\F_5$. Here $\sum\varepsilon(o)$ is an even
+integer of absolute value at most six, so it is divisible by five only
+if it is zero.
+
+For (b) and (c), form the multigraph $H_B$ on the six flags of
+$B$ that has one edge for each of the twelve symbols used by $B$,
+joining the two flags whose supports contain it. As in the proof of
+Corollary~\ref{cor:relations}, the relation is equivalent to
+$u_{o'}(c)=-\varepsilon(o)\varepsilon(o')u_o(c)$ for every edge
+$c=oo'$. Orient each edge, assign to it the entry at its tail, and
+determine the entry at its head by this equation. The relation then
+holds exactly for those assignments of values in $\F_5^\times$ to the
+twelve edges for which all six vectors have coordinate sum $4$. The
+probability is the number of such assignments divided by $51^6$, and
+the number depends only on $H_B$ and $\varepsilon$. For
+$B\in\cC_\cI$, $H_B$ is a six-cycle with every edge doubled. For
+$B\in\cP_\cI$, with the notation of Lemma~\ref{lem:evencover},
+$H_B$ consists of the double edges $a_1a_2$ and $a_0a_1$ and the
+two four-cycles $a_0o_1o_2o_3$ and $a_2o_1o_2o_3$. A finite enumeration,
+described in Appendix~\ref{app:comp}, gives $5643$ assignments in case
+(b). In case (c) it gives at least $5175$ assignments for each of the
+ten choices of $\varepsilon$ with three positive values and
+$\varepsilon(a_0)=1$; changing all signs does not change the relation.
+The signs $\varepsilon_j$ of Corollary~\ref{cor:relations}(i) come from
+Lemma~\ref{lem:evencover}: they alternate on members of $\cC_\cI$ and
+take each value three times on members of $\cP_\cI$. Each relation
+therefore has probability at least $p_*$, the relations for different
+$j$ are independent, and the final statement follows as in the proof of
+Corollary~\ref{cor:relations} after coupling each indicator with an
+independent Bernoulli variable of mean $p_*$ that it dominates.
+\end{proof}
+
+\section{Concluding remarks and open problems}\label{sec:remarks}
+
+\subsection{Unbalanced quadrangles}\label{sec:unbalanced}
+
+By Lemma~\ref{lem:envelope}, $n=a_P+a_L\asymp s\sqrt t+t\sqrt s$ and
+$N\asymp(st)^2$, so $N/n^{8/3}\asymp(\min(s,t)/\max(s,t))^{2/3}$. Hence
+the flag supports are of the order of the even cycle bound only when
+$s$ and $t$ are comparable. The label graph, however, satisfies
+\eqref{eq:density} for all thick quadrangles, and
+Proposition~\ref{prop:random} holds without any balance condition. The
+natural target in general is therefore $(st)^3$. The proof above does
+not reach it, because the conflict graph can be denser than the set of
+flags.
+
+\begin{proposition}\label{prop:conflictdense}
+There is an absolute $s_0$ such that every generalized quadrangle of
+order $(s,t)$ with $s_0\le s\le t$ has an injection
+$g\colon L\to\binom Y2$, $|Y|=a_L$, with $e_L\ge st^3/50$. In
+particular, for every $f$ the conflict graph satisfies
+$e(J)\ge tN/(100s)$.
+\end{proposition}
+
+\begin{proof}
+Put $\pi_0=1/(16(s+1))$. Choose a random set $S_0$ of points, each
+point independently with probability $\pi_0$, and order $S_0$
+uniformly at random. Assign each line that meets $S_0$ to the first
+point of $S_0$ on it, and let $R_p$ be the set of lines assigned to
+$p\in S_0$. The sets $R_p$ are disjoint and consist of lines through
+$p$. Given $p\in S_0$, the number $K$ of other points of $S_0$ on a
+fixed line through $p$ is binomial with parameters $s$ and $\pi_0$, and
+the line is assigned to $p$ with probability
+$\E[1/(1+K)]\ge1/(1+s\pi_0)\ge16/17$ by Jensen's inequality. Hence
+$\E[|R_p|\mid p\in S_0]\ge16(t+1)/17$ and, by convexity,
+\[
+ \E\sum_{p\in S_0}\binom{|R_p|}2\ \ge\ \pi_0v_P\binom{16(t+1)/17}2
+ =\frac{st+1}{16}\binom{16(t+1)/17}2\ \ge\ 0.027\,st^3
+\]
+for $s\ge s_0$.
+
+Split $Y$ into sets $Y_1,Y_2$ of sizes $\lceil a_L/2\rceil$ and
+$\lfloor a_L/2\rfloor$, and split $Y_2$ into
+$\lfloor|Y_2|/(t+1)\rfloor$ disjoint blocks of size $t+1$. A slot is a
+pair consisting of an element $h\in Y_1$ and a block $D$, and the pairs
+$\{h,z\}$ with $z\in D$ are distinct for distinct slots. By
+Lemma~\ref{lem:envelope} the number of slots is at least
+$\frac{a_L(a_L-1)}{4(t+1)}-\frac{a_L}2\ge\frac{st+1}4$ for $s\ge s_0$.
+Give distinct slots $(h_p,D_p)$ to the first
+$\min\{|S_0|,\lfloor(st+1)/4\rfloor\}$ points of $S_0$, label the lines of $R_p$ by distinct pairs $\{h_p,z\}$
+with $z\in D_p$, and label the remaining lines injectively by the
+remaining pairs. Lines in $R_p$ meet at $p$ and share the symbol $h_p$,
+so $e_L\ge\sum\binom{|R_p|}2$ over the points that received a slot.
+
+The variable $|S_0|$ is binomial with mean $\lambda=(st+1)/16$, so
+$\Pr[|S_0|>(st+1)/4]\le\exp(-\lambda/3)$ by the Chernoff
+bound~\cite[Theorem~2.1]{JLR00}. On this event we lose at most
+$v_P\binom{t+1}2\le s^2t^3$ pairs, so
+$\E e_L\ge0.027\,st^3-s^2t^3e^{-st/48}\ge st^3/50$ for $s\ge s_0$. Fix
+an outcome with $e_L\ge st^3/50$. Since $N\le2s^2t^2$ for $s\ge3$, we
+get $e(J)\ge e_L\ge tN/(100s)$.
+\end{proof}
+
+By \eqref{eq:fibres}, $e_L=O(st^3)$ for $s\le t$, so the proposition is
+sharp up to the constant. When $t/s\to\infty$ the average conflict
+degree is unbounded, and the steps of Sections~\ref{sec:dense}
+and~\ref{sec:sparse} that rely on $e(J)=O(N)$ fail.
+
+\begin{question}
+Is there an absolute $\delta>0$ such that, for every thick generalized
+quadrangle of order $(s,t)$ with $\min(s,t)$ sufficiently large and
+every pair labelling, $|\cC_\cI|+|\cP_\cI|\ge\delta(st)^3$?
+\end{question}
+
+\subsection{Alphabet sizes}
+
+If the alphabets have sizes $\lambda a_P$ and $\lambda a_L$ for a fixed
+$\lambda\ge1$, the computation in Section~\ref{sec:random} gives
+\[
+ \E\bigl(|\cC_\cI|+|\cP_\cI|\bigr)
+ =\bigl(\tfrac{16}3\lambda^{-12}+8\lambda^{-8}+o(1)\bigr)(st)^3 .
+\]
+In the proof of Theorem~\ref{thm:main}(i), minimality is used in two
+places: in the bound $a_Pa_L\le c_2r^3$, and in Lemma~\ref{lem:ends}(a),
+where $\omega_P<a_P$ makes the endpoint loss from unused pairs
+negligible. The first bound only changes by a constant factor when the
+alphabets are enlarged. The second needs $\omega_Pv_L+\omega_Lv_P$ to
+be at most a small multiple of $r^6$, so the proof extends to alphabets
+whose sizes exceed the minimum by a factor $1+\eta_b$ for a small
+$\eta_b>0$, but it does not cover a fixed $\lambda>1+\eta_b$. We do not
+know whether part~(i) holds for every fixed $\lambda$.
+
+\subsection{The two families separately}
+
+The theorem bounds the sum $|\cC_A|+|\cP_A|$. The proof produces
+members of $\cC_A$ when the label graph has many edges at vertices of
+large degree, or when the sixth trace moment is large, and members of
+$\cP_A$ otherwise. Random labellings have $\Theta(r^6)$ members of each
+kind.
+
+\begin{question}
+For balanced quadrangles, can a pair labelling make $|\cC_\cI|=o(r^6)$?
+Can it make $|\cP_\cI|=o(r^6)$?
+\end{question}
+
+\subsection{Coefficients}
+
+Over $\F_2$, and more generally for the signed relations of
+Corollary~\ref{cor:relations}(i), no randomness is needed. The random
+model in Corollary~\ref{cor:relations}(ii) gives each relation
+probability $(q-1)^{-12}$, the same for every sign pattern, because each
+member uses exactly twelve coordinates, each twice. For adversarially
+chosen nonzero entries in odd characteristic we do not know whether
+$\Omega_b(r^4)$, or even any, of the configurations must support a
+relation.
+
+\subsection{Constants}
+
+The constants in the proof are far from optimal. The constant
+$\delta_b$ is of order $c_0R^{-6}$ with $R$ polynomial in $b$, and the
+interior estimate saves only a factor $r^{1/8}$, which makes $r_0(b)$
+very large. The constant $40/3$ of Proposition~\ref{prop:random} is the
+correct one for random labellings, and it would be interesting to know
+whether some labelling does better.
+
+\subsection{Other incidence structures}
+
+The proof uses the projection axiom in three ways: in the definition of
+$\cP_A$, in the count of Lemma~\ref{lem:projections}, and in the
+strongly regular identity \eqref{eq:srg}, which controls the conflicts
+and the quantity $\Lambda$. For bipartite graphs of girth eight that are
+not incidence graphs of generalized quadrangles, an extension would need
+control of missing projections, of the conflict graph and of the mixed
+counts of Lemma~\ref{lem:interior}.
+
+\appendix
+
+\section{Computations}\label{app:comp}
+
+The only numerical inputs to the proofs are the integers $5643$ and
+$5175$ in Proposition~\ref{prop:palette}. They were obtained as
+follows. Number the six flags of a member of $\cC_\cI$ cyclically and
+those of a member of $\cP_\cI$ as $a_0,a_1,a_2,o_1,o_2,o_3$. Each edge
+$c$ of $H_B$ is given an orientation, which does not affect the count,
+and a value $\theta_c\in\F_5^\times$ at the tail determines the value
+$-\varepsilon(\mathrm{tail})\varepsilon(\mathrm{head})\theta_c$ at the
+head. An assignment is counted if all six vertex sums equal $4$.
+The program splits the twelve edges into two halves of six, tabulates
+the partial vertex sums of each half over all $4^6$ assignments, and
+matches the two tables. For the doubled six-cycle with alternating
+signs it returns $5643$. For the multigraph of a member of $\cP_\cI$ it
+returns, over the ten sign patterns with three positive values and
+$\varepsilon(a_0)=1$, a minimum of $5175$ and a sum of $53838$. The
+program also confirms $|\Theta|=51$. It is included as the ancillary
+file \nolinkurl{anc/f5_flow_counts.py} and runs in under a second.
+
+The definitions were also checked on small quadrangles. The ancillary
+file \nolinkurl{anc/small_gq_checks.py} builds the symplectic
+quadrangles $W(2)$ and $W(3)$, the elliptic quadric $Q^-(5,2)$ of order
+$(2,4)$ and its dual of order $(4,2)$, and verifies the axioms, the
+identity \eqref{eq:srg} for points and for lines, and
+Lemma~\ref{lem:projections}. For random pair labellings, with $A=\cI$
+and with a random $A$ that omits a tenth of the flags, it computes
+$\cC_A$ and $\cP_A$ from the label graph and, separately, from the
+sequences and tuples counted by $T_6$ and $T_3$ in
+Section~\ref{sec:random}. It checks Lemmas~\ref{lem:simple}
+to~\ref{lem:monotone}, the factors $12$ and $2$ in the proof of
+Proposition~\ref{prop:random}, and that $\cC_A$ and $\cP_A$ consist of
+the members of $\cC_\cI$ and $\cP_\cI$ contained in $A$. The
+quadrangles of unequal order distinguish the coefficient $s-t-2$ in
+\eqref{eq:srg} from its value $-2$ for $s=t$. An earlier implementation,
+which also treats part of a quadrangle of order $(4,4)$, is available
+at
+\url{https://github.com/definitely-stable/Mathlab/tree/f42aa108a2f9e15dadebf5c45fa4923cc435742b/research}.
+Both ancillary files use only the Python standard library. These checks
+test the definitions, not the asymptotic estimates, and they are not
+used in the proofs.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,645 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\trace}{\operatorname{tr}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+
+\title{Resilient supersaturation of flag configurations\\
+under pair labellings of generalized quadrangles}
+\author{}
+\date{25 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Label the points and lines of a thick generalized quadrangle of order
+$(s,t)$ injectively by unordered pairs from two separately minimal
+alphabets. Every flag defines two diagonals of a rectangle in the
+product of these alphabets. We prove a lower bound on the number of
+distinct six-flag sets of two types: those lifting a cycle with
+distinct symbols in both coordinates, and those formed from a
+three-edge path and its original geometric projection. For each fixed
+balance bound on $s/t$ and $t/s$, and all sufficiently large
+$r=\min(s,t)$, the combined count is $\Omega(r^6)$ under every such
+labelling, even after adversarial deletion of a sufficiently small
+constant times $r^4$ original flags. The proof uses ordinary graph
+$C_6$ supersaturation in a high-degree subgraph. For bounded physical
+degrees it uses one shared random selection and counts path
+completions against the intact geometry. The resulting six-flag sets
+admit a packing of order $r^4$, which yields a collision lower tail
+bound for independent coefficients from a specified $\F_5$ palette.
+\end{abstract}
+
+\section{Statement and configurations}\label{sec:setup}
+
+A finite generalized quadrangle of order $(s,t)$ is a point-line
+incidence geometry in which each line has $s+1$ points, each point
+lies on $t+1$ lines, and any two distinct points lie on at most one
+common line. For each nonincident point $q$ and line $\ell$ there
+is a unique incidence path $q-m-p-\ell$ of length three. We consider
+thick geometries, with $s,t\ge 2$. The incidence graph has no
+four-cycle by the unique-line axiom and no six-cycle by the unique
+projection axiom. It follows also that the dual is a generalized
+quadrangle of order $(t,s)$ \cite{payne-thas,colangelo}.
+
+Write $P,L$ for the point and line sets and $\mathcal I$ for the flag
+set. Their cardinalities are
+\[
+ v_P=(s+1)(st+1),\qquad v_L=(t+1)(st+1),\qquad
+ N=|\mathcal I|=(s+1)(t+1)(st+1).
+\]
+Indeed, relative to one point, there are $t+1$ incident lines and
+$s(t+1)$ collinear neighbours. Each neighbour lies on exactly $t$
+other lines, and the projection axiom assigns each nonincident line
+to exactly one such neighbour. This yields $v_L$, and incidence
+counting gives the other two formulas.
+
+Let $a_P=\min\{a:\binom{a}{2}\ge v_P\}$, with $a_L$ defined using
+$v_L$. Fix separately injective maps
+\[
+ f:P\longrightarrow\binom{[a_P]}2,\qquad
+ g:L\longrightarrow\binom{[a_L]}2.
+\]
+The maps are deterministic throughout, and either can be chosen
+using full knowledge of the other. For $S\subseteq\mathcal I$, let
+$H_S$ be the graph on $[a_P]\times[a_L]$ having the two opposite
+diagonals of the rectangle $f(p)\times g(\ell)$ for each
+$(p,\ell)\in S$. The graph is simple because the two unordered
+coordinate pairs of an edge determine its flag, called its owner.
+We write $H=H_{\mathcal I}$. A walk is \emph{proper} if its first
+coordinates are all distinct and its second coordinates are all
+distinct. For a cycle, count only the vertices before the repeated
+starting vertex when checking properness.
+
+We use the following two families of unordered sets of six distinct
+flags in $A\subseteq\mathcal I$.
+\begin{enumerate}
+\item $\D_A$ consists of the owner sets of proper simple six-cycles
+  in $H_A$. The six pair labels on each side form a six-cycle, so
+  the owners, points and lines are distinct. The first-coordinate
+  pairs determine the cycle order of the owners up to reversal and
+  cyclic shift. Each corner is recovered from the intersections of
+  consecutive pairs on both sides. Hence the map from unoriented
+  proper six-cycles to $\D_A$ is bijective.
+\item For a proper directed three-edge path in $H_A$, let $q,\ell$
+  be the point and line determined by the unordered endpoint pairs.
+  Require both labels to exist, and require $q,\ell$ to be
+  nonincident. Take the unique original projection
+  $q-m-p-\ell$. Require all three anchor flags
+  $(q,m),(p,m),(p,\ell)$ to survive in $A$. Require $f(p)$ to be
+  disjoint from the four first symbols of the path and $g(m)$ to
+  be disjoint from the four second symbols. The union of the three
+  path owners and the three anchors is an element of $\B_A$.
+  We use all such sets, independent of the auxiliary graphs in the
+  proof.
+\end{enumerate}
+
+Each set in $\B_A$ has exactly one repeated point $p$ and exactly
+one repeated line $m$, which share the middle anchor $(p,m)$.
+To see this, the path edges are distinct on each side and the
+endpoint pair is distinct from each of its three path pairs. The
+disjointness tests keep both repeated factors away from these
+four pairs on their respective sides. The two coordinate
+projections of the six columns each have the form of a four-cycle
+and a doubled pair. In particular, $\D_A$ and $\B_A$ are disjoint.
+The repeated factors recover all three anchors from a set in
+$\B_A$. The remaining three owners form a three-edge path on each
+side, with the relevant endpoint pair fixed. Each coordinate
+path has two possible orientations, and the orders of owners must
+coincide. Thus the only two directed physical paths realizing a
+given set in $\B_A$ are a path and its reverse. This remains true
+if the path owners are required to lie in a smaller subset of $A$.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $b\ge 1$ there exist positive rational
+$\rho_b,\delta_b$ and an integer $r_0(b)$ with the following
+property. Let $(P,L,\mathcal I)$ be any existing finite thick
+generalized quadrangle of order $(s,t)$ with
+$r=\min(s,t)\ge r_0(b)$ and $\max(s,t)\le br$. For every pair of
+labellings above and every $Z\subseteq\mathcal I$ with
+$|Z|\le \rho_b r^4$, setting $A=\mathcal I\setminus Z$ gives
+\[
+ |\D_A|+|\B_A|\ \ge\ \delta_b r^6.
+\]
+\end{theorem}
+
+The result includes all existing sufficiently large equal-order
+generalized quadrangles by taking $b=1$. The theorem concerns
+six-element sets of original incidences. It uses the classical
+point and line collinearity spectra and an ordinary graph
+supersaturation input due to Simonovits in the form proved by
+Jiang and Yepremyan \cite[Theorem~1.1, $k=3$ and uniformity $2$]{jiang}.
+Rainbow cycle results in properly edge-coloured graphs
+\cite{keevash,janzer,kim} provide a nearby context for the cycle
+part. In particular, Keevash et al.\ already relate rainbow
+six-cycles to equal sums of disjoint triples. Colouring the edges
+of our physical graph by flag owner is proper, since the two
+diagonals of a flag have disjoint endpoints. In the present model,
+the two separate coordinate projections
+and the intact incidence anchors constrain which six flags can
+be counted. The flag association scheme for generalized
+quadrangles \cite{colangelo} describes intrinsic relations among
+flags, whereas the two classes here depend on the external
+pair labellings.
+
+\section{Source conflicts and the cut}\label{sec:conflicts}
+
+Define a conflict graph $J$ on $\mathcal I$. Two distinct flags
+conflict if they share a point and their line labels intersect,
+or if they share a line and their point labels intersect.
+Let $e_P(f)$ count unordered collinear point pairs whose $f$-labels
+intersect, with $e_L(g)$ defined dually. Each pair of collinear
+points has a unique common line, and each pair of intersecting
+lines has a unique common point. The two types of conflicts are
+disjoint, so
+\[
+ e(J)=e_P(f)+e_L(g).
+\]
+
+For the point collinearity matrix $M_P$, the parameters are
+$v_P$, $k=s(t+1)$, $\lambda=s-1$ and $\mu=t+1$. The neighbours
+common to a collinear pair lie on their line. For a noncollinear
+pair, each line through the second point contributes one common
+neighbour by projection. It follows that, with $\mathbf1$ the
+all-ones vector,
+\begin{equation}\label{eq:srg}
+ M_P^2=(s-1)(t+1)I+(s-t-2)M_P+(t+1)\mathbf1\mathbf1^\top.
+\end{equation}
+In particular, on the orthogonal complement of $\mathbf1$ the
+eigenvalues are among $s-1$ and $-(t+1)$. The dual calculation
+interchanges $s,t$. If $F_x=\{p:x\in f(p)\}$ and $d_x=|F_x|$,
+decomposing the fibre indicator along $\mathbf1$ gives
+\[
+ 2e(M_P[F_x])\le (st+1)d_x^2/v_P+(s-1)d_x.
+\]
+The injective pair map gives $\sum_xd_x=2v_P$ and
+$d_x\le a_P-1$. Distinct pairs meet in at most one symbol, hence
+\begin{equation}\label{eq:fibres}
+ e_P(f)\le (st+1)(a_P-1)+(s-1)v_P,\qquad
+ e_L(g)\le (st+1)(a_L-1)+(t-1)v_L.
+\end{equation}
+
+We use constants that are uniform once $b$ is fixed. There are
+positive integers $n_0,A_0,J_0$ depending only on $b$ such that
+\begin{equation}\label{eq:envelope}
+ r^4\le N\le n_0r^4,\qquad
+ a_Pa_L\le A_0r^3,\qquad e(J)\le J_0r^4.
+\end{equation}
+Indeed $v_P,v_L=O_b(r^3)$ and minimality gives
+$a_P<\sqrt{2v_P}+2$ and the dual inequality. Equation
+\eqref{eq:fibres} then gives the conflict bound.
+
+Give each first symbol a bit and each second symbol a bit. Retain a
+flag if both of its pair labels cross their respective cuts. This
+retains both diagonals. If the retained owners are independent in
+$J$, every simple six-cycle in the resulting graph is proper.
+Consecutive corners differ in both symbols. A repeated first
+symbol at distance two would make the two edge owners share a
+point and their line labels meet at the middle corner, a conflict.
+The two owners are distinct because the two diagonals of one
+flag share no corner. The analogous argument excludes repeated
+second symbols at distance two. At distance three, each cut
+forces opposite bits. This covers all cyclic distances in a
+six-cycle. The same reasoning shows that the owners on any proper
+three-edge path are pairwise nonadjacent in $J$: adjacent edges
+have different pairs on both sides and the first and third edges
+of a proper path have disjoint coordinate pairs.
+
+\section{High physical degrees}\label{sec:heavy}
+
+Let $C_0\ge1$ and $0<c_0\le1$ be rational constants such that every
+simple graph $F$ with $e(F)\ge C_0v(F)^{4/3}$ has at least
+$c_0(e(F)/v(F))^6$ unoriented simple six-cycles. Such constants
+exist by ordinary graph supersaturation \cite{jiang}. A fixed
+normalization of copies is absorbed in $c_0$. Set
+\[
+ R=512A_0(1+64J_0),\qquad
+ T=\bigl\lceil 8n_0 R^3 C_0^3\bigr\rceil,\qquad
+ K=16J_0+1.
+\]
+Let $Q$ consist of the corners of full degree $>Tr$. Suppose at
+least $r^4/8$ edges of $H$ meet $Q$. For
+$|Z|\le r^4/32$, the set $U_0$ of surviving owners with an edge
+meeting $Q$ has size at least $r^4/32$. Each owner accounts for at
+most two such edges and each deleted flag removes at most one
+owner. Local minima in one uniformly random ordering of
+$J[U_0]$ form an independent set. The probability for an owner of
+degree $d$ is $1/(1+d)$, so Cauchy--Schwarz and
+\eqref{eq:envelope} give an independent set of size at least
+\[
+ \frac{|U_0|^2}{|U_0|+2e(J[U_0])}
+ \ \ge\ \frac{r^4}{32(1+64J_0)}.
+\]
+Call this set $U_1$. A pair of coherent cuts, with independent fair
+bits on all symbols on each side, keeps each owner with
+probability $1/4$. Some realization keeps at least $|U_1|/4$.
+From each kept owner choose a heavy-touching edge and one heavy
+endpoint. At least $|U_1|/8$ distinct edges have their chosen
+endpoints in the same first-bit class. Let $U$ be those
+endpoints and let $Y$ be their opposite-bit neighbours in the
+retained graph. At least $|U_1|/8$ edges join $U$ to $Y$.
+
+Keep the $\min(|U|,|Y|)$ vertices of $Y$ with largest degree into
+$U$ and take the actual edges between them and $U$. This gives a
+simple graph $F$ with $v(F)\le2|U|\le2|Q|$. If $|Y|>|U|$, the
+average-degree ordering keeps at least a $|U|/|Y|$ fraction of
+the $U$--$Y$ edges. If $|Y|\le |U|$, all of them are kept. In
+either case
+\[
+ \frac{e(F)}{v(F)}\ge
+ \frac{|U_1|}{16a_Pa_L}\ge\frac rR,\qquad
+ v(F)\le 2|Q|\le\frac{8N}{Tr}
+ \le \left(\frac{r}{RC_0}\right)^3.
+\]
+Thus $F$ meets the supersaturation threshold. Each resulting cycle
+is proper by the cut and independence argument in
+Section~\ref{sec:conflicts}. The owner-set bijection gives
+\begin{equation}\label{eq:heavy}
+ |\D_A|\ge c_0 r^6/R^6 .
+\end{equation}
+
+\section{Bounded physical degrees}\label{sec:low}
+
+Suppose fewer than $r^4/8$ full edges meet $Q$. Remove the deleted
+owners, all owners of edges touching $Q$, and all owners with
+degree greater than $K$ in $J$. Let $C$ be the remaining set of
+flags and $J_C=J[C]$. For $|Z|\le r^4/32$,
+\[
+ |C|\ge N-\frac{r^4}{32}-\frac{r^4}{8}
+                -\frac{2J_0r^4}{K+1}>\frac{r^4}{2}.
+\]
+The maximum degree of $H_C$ is at most $\Delta=Tr$, and $J_C$
+has maximum degree at most $K$. Write $M$ for the adjacency
+matrix of $H_C$, $W_3$ for the number of ordered three-edge
+walks of any kind, and $P_i$ for the matrix of counts of proper
+directed $i$-edge paths by ordered endpoints, for $i=2,3$.
+With $d(v)$ the core physical degrees, $W_3=\sum_{(u,v)}d(u)d(v)$
+over directed edges. Jensen's inequality for $\log$ applied to
+the edge average in the form
+$\E[d(u)d(v)]\ge\exp(\E[\log d(u)+\log d(v)])$, followed by
+convexity of $z\log z$ over corners, yields
+\begin{equation}\label{eq:walkfloor}
+ W_3\ge\frac{(4|C|)^3}{(a_Pa_L)^2}>w r^6,
+ \qquad w=8/A_0^2 .
+\end{equation}
+In the second step, the endpoint law of a uniform directed edge is
+$d(v)/\sum_u d(u)$, so its average of $\log d(v)$ is at least
+the logarithm of the average degree. Zero degrees contribute zero
+to $\sum_v d(v)\log d(v)$.
+
+\subsection{One shared selector and two moment bounds}
+
+\begin{lemma}\label{lem:priority}
+Give the vertices of a finite graph $J'$ independent uniform
+priorities in $[0,1]$. If $S$ is an independent set, the probability
+that all vertices of $S$ are strict local minima is at least
+$\prod_{i\in S}(1+d_{J'}(i))^{-1}$.
+\end{lemma}
+\begin{proof}
+Condition on the entire vector $(u_i)_{i\in S}$ of target
+priorities. For each outside competitor $j$ with neighbours in
+$S$, exactly one independent uniform variable must exceed
+$\max\{u_i:i\in S\cap N(j)\}$. The conditional probability is
+the product over such competitors of one minus this maximum.
+Since $0\le 1-u_i\le 1$, the minimum of these factors over
+$S\cap N(j)$ is at least their product. Multiplying over $j$
+gives the lower bound $\prod_{i\in S}(1-u_i)^{d_{J'}(i)}$.
+Integration over the independent target priorities gives the
+claim. The independence of $S$ ensures that every neighbour of
+a target is an outside competitor.
+\end{proof}
+
+Choose one independent priority per owner in $C$. Keep local
+minima in $J_C$, then apply one pair of independent global fair
+cuts as in Section~\ref{sec:conflicts}. Denote the resulting
+paired graph by $G$ and its adjacency matrix by $M_G$. All the
+paths and moments below use this same random graph. A proper
+$i$-path has independent owners in $J_C$. On each side the path
+has $i+1$ distinct symbols, with exactly two alternating bit
+assignments. The two cuts, independent of the priorities, therefore
+preserve it with probability at least $q_i^{-1}$, where
+$q_i=4^i(K+1)^i$. Jensen's inequality for the squared endpoint
+counts and the Frobenius identity for a symmetric matrix give
+\begin{equation}\label{eq:moment-transfer}
+ \|P_i\|_F^2\le q_i^2\E[\trace(M_G^{2i})].
+\end{equation}
+
+Every simple six-cycle of $G$ has its unique owner set in $\D_A$.
+In the full physical graph there is at most one unoriented
+proper cycle per such set. Both cuts alternate on its six
+symbols per side with probability $(2/2^6)^2=1/1024$.
+Consequently $\E[C_6(G)]\le |\D_A|/1024$. Because $G$ is simple
+and bipartite, every non-simple closed six-walk contains a
+distance-two return, including cyclic distance two across the
+starting vertex. For each of six possible returns, the number of
+walks is at most $\Delta\trace(M_G^4)$. Indeed, fixing the return
+vertex gives one two-edge backtrack and one rooted closed
+four-walk. Simple unoriented cycles contribute twelve ordered
+walks each. Thus
+$\trace(M_G^6)\le12C_6(G)+6\Delta\trace(M_G^4)$.
+To control the fourth trace, apply Cauchy--Schwarz first to
+the eigenvalues of each $M_G$ and then to the expectation. With
+$X=\E[\trace(M_G^6)]$ and $Y=\E[\trace(M_G^2)]\le4n_0r^4$,
+\[
+ \E[\trace(M_G^4)]\le\sqrt{XY},\qquad
+ X\le \frac{12}{1024}|\D_A|+6\Delta\sqrt{XY}.
+\]
+By $6\Delta\sqrt{XY}\le X/2+18\Delta^2Y$, this gives
+\begin{equation}\label{eq:traces}
+ X\le\frac{24}{1024}|\D_A|+36\Delta^2Y .
+\end{equation}
+In the low-degree analysis we may assume $|\D_A|< r^6$.
+Equations \eqref{eq:moment-transfer} and \eqref{eq:traces}
+then imply uniform bounds
+\begin{equation}\label{eq:two-moments}
+ \|P_3\|_F^2=O(r^6),\qquad \|P_2\|_F^2=O(r^5).
+\end{equation}
+Here and below the constants may depend on $b,C_0,c_0$.
+
+\subsection{Coordinate returns in the uncut core}
+
+Let $Q_x$ and $Q_y$ count ordered two-edge walks in $H_C$ whose
+first and second coordinates, respectively, return to their
+starting symbol. A backtrack contributes to both counts, with
+$4|C|$ backtracks in each count. A non-backtracking first-symbol
+return uses two owners sharing their original point and
+intersecting in their line pairs. Their common line symbol and
+either first symbol give two possible middle corners, each with
+two orientations. The second-symbol return is dual. This yields
+\begin{equation}\label{eq:returns}
+ Q_x+Q_y=8|C|+4e(J_C)=O(r^4).
+\end{equation}
+The entrywise nonnegative matrix $M^2-P_2$ counts improper
+two-walks. The sum of its entries is at most $Q_x+Q_y$ and
+its entries are at most $\Delta$. Hence
+\[
+ \trace(M^4)=\|M^2\|_F^2
+ \le 2\|P_2\|_F^2+2\Delta(Q_x+Q_y)=O(r^5).
+\]
+An improper three-walk repeats a symbol at distance two or
+three. The two distance-two positions together contribute at
+most $2\Delta(Q_x+Q_y)$. For a first-symbol fibre of physical
+corners with indicator $h$, the equality of the first and last
+symbol contributes $h^\top M^3h$ such walks. The matrix
+$M^2(\Delta I-M)$ is positive semidefinite because the eigenvalues
+of $M$ are at most $\Delta$. Thus $h^\top M^3h\le
+\Delta h^\top M^2h$. Summing on both sides bounds all distance-three
+returns by $\Delta(Q_x+Q_y)$. The total improper count is
+therefore $O(r^5)$.
+
+\subsection{Endpoint masks and deleted anchors}
+
+For the ordered endpoints $(x,y),(x',y')$ of a proper three-edge
+path, the pairs $\{x,x'\}$ and $\{y,y'\}$ specify at most one
+original $q$ and at most one original $\ell$. Every pair of
+unordered labels gives four ordered endpoint combinations.
+Let $m_P=\binom{a_P}{2}-v_P<a_P$ and define $m_L$ dually. Missing
+labels account for at most $4(m_Pv_L+m_Lv_P+m_Pm_L)$ combinations.
+Incident pairs $q,\ell$ account for $4N$.
+
+For a nonincident pair, let $q-m-p-\ell$ be its full projection.
+If $f(q)\cap f(p)\ne\varnothing$, the ordered collinear pair
+$(q,p)$ is counted by $2e_P(f)$ and has at most $t$ permissible
+choices for $\ell$ through $p$ other than $m$. Thus these
+overlaps account for at most $8te_P(f)$ combinations. Dually
+$g(m)\cap g(\ell)\ne\varnothing$ accounts for at most
+$8se_L(g)$. These four kinds of invalid endpoint combinations
+together have cardinality $O(r^5)$ by \eqref{eq:fibres} and
+\eqref{eq:envelope}.
+
+A fixed original flag occurs in exactly $st$ projections in
+each of the three anchor positions. At an outer position, choose
+the other point on the given line and then a different line
+through it, or use the dual rule. At the middle position, choose
+one of the other points on the given line and one of the other
+lines through the given point. The choices give nonincident
+pairs because the incidence graph has girth at least eight.
+They give distinct ordered $(q,\ell)$ by uniqueness of
+projection, and the position classes are disjoint because one
+flag occupies at most one position of a projection. For a
+deletion set $Z$ this adds at most $12st|Z|$ ordered physical
+endpoint combinations.
+
+Apply Cauchy--Schwarz to the sum of entries of $P_3$ over the
+union of these masks. By \eqref{eq:two-moments}, for any
+$\rho\le1/32$ with $|Z|\le \rho r^4$, the number of excluded
+proper paths is at most
+\begin{equation}\label{eq:endpoint}
+ O(r^{11/2})+O(\sqrt{\rho}\,r^6),
+\end{equation}
+uniformly in $\rho$. An available anchor belongs to $A$.
+Projection is always computed in the intact quadrangle.
+
+\subsection{Interior overlaps and mixed counts}
+
+For a path passing the endpoint tests, it remains to rule out
+the two interior first symbols in $f(p)$ and the two interior
+second symbols in $g(m)$. We count the first interior
+first-symbol obstruction. Reversal and duality cover the other
+three cases.
+
+For a point $p$ let $c_x(p)$ be the number of neighbours of $p$
+in the point graph with $f$-label containing $x$. For a
+flag set $S$, write
+\[
+ R_S(p,y)=|\{(p,\ell)\in S:y\in g(\ell)\}|,\qquad
+ K_{AC}(p,j)=\sum_y R_A(p,y)R_C(j,y).
+\]
+Define the mixed count
+\begin{equation}\label{eq:mixed}
+ B_x=\sum_j\ \sum_{(x,k)\text{ orienting }f(j)}
+            \ \sum_{p:\,k\in f(p)} c_x(p)K_{AC}(p,j).
+\end{equation}
+This expression counts actual choices of two flags sharing a
+second symbol, and a point adjacent to $p$. To relate it to
+paths, let the start, first interior and end corners be
+$v_0=(x,y)$, $v_1=(k,z)$ and $v_3=(x',y')$, with $k\in f(p)$.
+The first edge determines its owner $(j,m')\in C$ with
+$f(j)=\{x,k\}$ and $g(m')=\{y,z\}$. The endpoints and projection
+determine $q,\ell,p$ and hence an anchor $(p,\ell)\in A$ with
+$g(\ell)=\{y,y'\}$. Then $q$ contributes to $c_x(p)$, and these
+two flags contribute to the term of $K_{AC}(p,j)$ indexed by
+$y$. This data recovers all three corners. Thus the corner
+triples inject into the choices counted by $B_x$.
+
+For each triple there are at most $(M^2)_{v_1v_3}$ continuing
+two-walks. For fixed $v_1,v_3$ there are at most $\Delta$
+choices of $v_0$. Therefore the number $I_x$ of paths in this
+obstruction satisfies
+\begin{equation}\label{eq:interior}
+ I_x^2\le B_x\,\Delta\,\trace(M^4).
+\end{equation}
+The distinction between a corner triple and a full path is
+accounted for by this two-walk multiplicity.
+
+To estimate \eqref{eq:mixed} use Cauchy--Schwarz over its index
+triples $(j,(x,k),p)$. For fixed $(x,p)$ there are at most two
+choices of $k$ and then at most one $j$, by injectivity.
+Thus the sum of squared first factors is at most
+$2G_f$ where $G_f=\sum_{p,x}c_x(p)^2$. In the core the flags
+counted by $R_C(j,y)$ form a clique of $J_C$, so
+$R_C(j,y)\le K+1$. Also $\sum_yR_A(p,y)\le2(t+1)$.
+The sum of squared second factors is at most $2(t+1)(K+1)$
+times the sum of the $K_{AC}$ factors. Replacing $A$ by all
+flags only increases this last sum. Expanding it first over
+$k,y$ bounds it by
+\[
+ \sum_{k,y}d_H(k,y)d_{H_C}(k,y)\le 4N\Delta .
+\]
+Indeed, fixing $k,y$ and a flag containing the two symbols
+specifies its unique edge incident with that corner. This gives
+\begin{equation}\label{eq:mixed-b}
+ B_x^2\le16(t+1)(K+1)N\Delta G_f.
+\end{equation}
+
+By \eqref{eq:srg}, applying $M_P^2$ to each fibre indicator
+gives the exact identity
+\[
+ G_f=2v_P(s-1)(t+1)
+        +2(s-t-2)e_P(f)
+        +(t+1)\sum_xd_x^2 .
+\]
+The middle coefficient has either sign, and its absolute
+contribution is $O(r^5)$. The other two contributions and the
+bound $\sum_x d_x^2\le 2v_P(a_P-1)$ yield $G_f=O(r^{11/2})$.
+The line-side calculation interchanges $s,t$ and uses its own
+fibres. Thus \eqref{eq:mixed-b} gives $B_x,B_y=O(r^{23/4})$.
+By \eqref{eq:interior}, each of the four excluded path counts
+is $O(r^{47/8})$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:closure}
+
+Fix $b,C_0,c_0$ and the constants of the two degree regimes.
+Choose a rational $\delta_b$ satisfying
+\[
+ 0<\delta_b\le\min\{1,c_0/R^6,w/4\}.
+\]
+The high-degree case works by \eqref{eq:heavy}. In the bounded-degree case, assume
+$|\D_A|<\delta_b r^6$ so that all moment estimates apply.
+Choose a rational $0<\rho_b\le 1/32$ small enough that the
+$O(\sqrt{\rho_b}\,r^6)$ term of \eqref{eq:endpoint} is at
+most $(w/8)r^6$. All implied constants are fixed before the input
+geometry, labellings and deletions. Choose $r_0(b)$ so that for
+$r\ge r_0(b)$ each of the remaining error bounds, of orders
+$r^5,r^{11/2}$ and $r^{47/8}$, is at most $(w/8)r^6$.
+
+By \eqref{eq:walkfloor}, at least $(w/2)r^6$ proper paths
+now pass all the tests. Their three path owners lie in $C$ and
+their three anchors lie in $A$. They yield sets in $\B_A$.
+The two-orientation inverse of Section~\ref{sec:setup} gives
+$|\B_A|\ge (w/4)r^6$. All choices of constants precede
+$(s,t)$, the geometry, both maps and $Z$.
+
+\section{Packing and coefficient collisions}\label{sec:gf5}
+
+\begin{corollary}\label{cor:packing}
+Under the hypotheses of Theorem~\ref{thm:main}, with the
+same labellings on the full quadrangle, there is a packing of
+at least $\lfloor\rho_b r^4/6\rfloor+1$ flag-disjoint sets in
+$\D_{\mathcal I}\cup\B_{\mathcal I}$.
+\end{corollary}
+\begin{proof}
+Greedily remove the six flags of each chosen set. At each step
+with at most $\rho_b r^4$ flags already removed, the theorem
+supplies another set with all flags surviving. A configuration
+in the surviving graph uses only those flags, and the full
+graph has the same labels and same original projections.
+\end{proof}
+
+Associate to each original flag a column supported on its two
+first and two second symbols in the disjoint union of the two
+alphabets. Independently for each flag, choose a uniformly
+random tuple from
+\[
+ \{(u_1,u_2,u_3,u_4)\in(\F_5^\times)^4:
+                     u_1+u_2+u_3+u_4=4\}.
+\]
+This set has $5^3-4\cdot5^2+6\cdot5-4=51$ elements by
+inclusion--exclusion on the zero coordinates. A balanced sign assignment on a
+six-flag set specifies three positive and three negative columns.
+Its collision event is that the signed sum is zero. For the
+sets under consideration, each used coordinate occurs in two
+columns. Form a multigraph on the six columns, joining the
+two occurrences of each coordinate by an edge. Orient each
+edge and denote its nonzero field value by $x_e$.
+Cancellation at the coordinate requires opposite signed
+contributions from the endpoints. The demands at the columns
+are then $4$ for a positive column and $-4$ for a negative
+column. Conversely such a flow defines one allowed tuple at
+each column, so the flow count equals the number of successful
+coefficient assignments for this sign event.
+
+In a set of type $\D$ the multigraph is a doubled six-cycle.
+Alternating signs have 5643 admissible flows. For a set of type
+$\B$ index the anchors as $0,1,2$ in projection order and
+the residual path owners as $3,4,5$ in path order. The first
+coordinate contributes a doubled edge $12$ and a cycle
+$0,3,4,5,0$. The second contributes a doubled edge $01$ and
+a cycle $2,3,4,5,2$. These descriptions follow from the two
+coordinate four-cycles and the shared middle anchor. Every one
+of the ten balanced sign choices with column $0$ positive
+has at least 5175 flows.
+
+For reproducibility, these integers can be obtained by the
+following finite enumeration. Orient edges by their numbered
+endpoints, choose a spanning tree and loop over the $4^7$
+assignments to the seven edges outside the tree. Subtract their
+signed incidence contributions from the vertex demands.
+Process tree leaves from the outside toward a fixed root.
+At each leaf the remaining demand fixes its one tree edge
+uniquely. Discard a zero value and subtract the other endpoint's
+signed contribution before removing the leaf. Count each
+assignment that passes every leaf test and the final root demand.
+Total demand is zero, which also verifies the root equation.
+In type $\B$, iterating over the balanced signs gives the
+sum 53838. The independent finite implementation for the
+counts and genuine geometric fixtures is described below.
+
+For a deterministic packing of $m$ sets, fix one such sign
+assignment on each set before sampling coefficients. The
+corresponding events are mutually independent because each
+uses its own six coefficient columns. With
+$p_*=5175/51^6$ the number $X$ of realized chosen events has
+$\E X\ge p_*m$ and the usual multiplicative Chernoff bound
+gives
+\[
+ \Pr[X<p_*m/2]\ \le\ \exp(-p_*m/8)
+                  \ =\ \exp[-\Omega_b(r^4)]
+\]
+for the packing in Corollary~\ref{cor:packing}. At least
+$X$ original flags must be removed to hit every realized
+chosen collision. This conclusion concerns independent
+uniform choices from the stated palette.
+
+\section{Computational checks and scope}
+
+The \href{https://github.com/definitely-stable/Mathlab/blob/f42aa108a2f9e15dadebf5c45fa4923cc435742b/research/gio_generalized_gq.py}
+{companion implementation} constructs generalized quadrangles
+of orders $(2,2)$, $(3,3)$, $(2,4)$ and $(4,2)$, and tests a
+bounded subset of an example of order $(4,4)$. The
+\href{https://github.com/definitely-stable/Mathlab/blob/f42aa108a2f9e15dadebf5c45fa4923cc435742b/research/test_gio_generalized_gq.py}
+{test suite} compares enumerations of the six-flag sets based
+on original incidences and on physical paths and cycles. It
+also checks which projection anchors are lost under deletion
+and reproduces the finite-field flow counts. The unequal
+examples distinguish the coefficient $s-t-2$ in
+\eqref{eq:srg} from its equal-order value.
+
+The theorem uses the intact projection axiom on an existing
+quadrangle and the two minimal pair alphabets. Extending the
+statement to partial incidence projections requires control
+of missing projections, conflicts among flags and the mixed
+counts used in the bounded-degree argument.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

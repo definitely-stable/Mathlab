@@ -1,0 +1,102 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AS16}
+Noga Alon and Joel~H. Spencer, \emph{The probabilistic method}, fourth ed.,
+  John Wiley \& Sons, Hoboken, NJ, 2016.
+
+\bibitem{Ben66}
+Clark~T. Benson, \emph{Minimal regular graphs of girths eight and twelve},
+  Canadian Journal of Mathematics \textbf{18} (1966), 1091--1094.
+
+\bibitem{BS74}
+J.~Adrian Bondy and Mikl{\'o}s Simonovits, \emph{Cycles of even length in
+  graphs}, Journal of Combinatorial Theory, Series B \textbf{16} (1974), no.~2,
+  97--105.
+
+\bibitem{CMS24}
+Francesco Colangelo, Giusy Monzillo, and Alessandro Siciliano, \emph{The
+  association scheme on the set of flags of a finite generalized quadrangle},
+  Discrete Mathematics \textbf{347} (2024), no.~7, 114054.
+
+\bibitem{ES83}
+Paul Erd{\H o}s and Mikl{\'o}s Simonovits, \emph{Supersaturated graphs and
+  hypergraphs}, Combinatorica \textbf{3} (1983), no.~2, 181--192.
+
+\bibitem{Fei08}
+Uriel Feige, \emph{Small linear dependencies for binary vectors of low weight},
+  Building Bridges, Bolyai Society Mathematical Studies, vol.~19, Springer,
+  Berlin, 2008, pp.~283--307.
+
+\bibitem{FNV06}
+Zolt{\'a}n F{\"u}redi, Assaf Naor, and Jacques Verstra{\"e}te, \emph{On the
+  {T}ur{\'a}n number for the hexagon}, Advances in Mathematics \textbf{203}
+  (2006), no.~2, 476--496.
+
+\bibitem{GKM22}
+Venkatesan Guruswami, Pravesh~K. Kothari, and Peter Manohar, \emph{Algorithms
+  and certificates for {B}oolean {CSP} refutation: smoothed is no harder than
+  random}, Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of
+  Computing (STOC '22), ACM, New York, 2022, pp.~678--689.
+
+\bibitem{HKMMS25}
+Jun-Ting Hsieh, Pravesh~K. Kothari, Sidhanth Mohanty, David Munh{\'a}~Correia,
+  and Benny Sudakov, \emph{Small even covers, locally decodable codes and
+  restricted subgraphs of edge-colored {K}ikuchi graphs}, International
+  Mathematics Research Notices \textbf{2025} (2025), no.~5, rnaf045.
+
+\bibitem{JLR00}
+Svante Janson, Tomasz {\L}uczak, and Andrzej Ruci{\'n}ski, \emph{Random
+  graphs}, Wiley-Interscience, New York, 2000.
+
+\bibitem{Jan23}
+Oliver Janzer, \emph{Rainbow {T}ur{\'a}n number of even cycles, repeated
+  patterns and blow-ups of cycles}, Israel Journal of Mathematics \textbf{253}
+  (2023), no.~2, 813--840.
+
+\bibitem{JY20}
+Tao Jiang and Liana Yepremyan, \emph{Supersaturation of even linear cycles in
+  linear hypergraphs}, Combinatorics, Probability and Computing \textbf{29}
+  (2020), no.~5, 698--721.
+
+\bibitem{KMSV07}
+Peter Keevash, Dhruv Mubayi, Benny Sudakov, and Jacques Verstra{\"e}te,
+  \emph{Rainbow {T}ur{\'a}n problems}, Combinatorics, Probability and Computing
+  \textbf{16} (2007), no.~1, 109--126.
+
+\bibitem{KLLT24}
+Jaehoon Kim, Joonkyung Lee, Hong Liu, and Tuan Tran, \emph{Rainbow cycles in
+  properly edge-colored graphs}, Combinatorica \textbf{44} (2024), no.~4,
+  909--919.
+
+\bibitem{Lef05}
+Hanno Lefmann, \emph{Sparse parity-check matrices over {${GF}(q)$}},
+  Combinatorics, Probability and Computing \textbf{14} (2005), no.~1-2,
+  147--169.
+
+\bibitem{MS16}
+Robert Morris and David Saxton, \emph{The number of {$C_{2\ell}$}-free graphs},
+  Advances in Mathematics \textbf{298} (2016), 534--580.
+
+\bibitem{NV08}
+Assaf Naor and Jacques Verstra{\"e}te, \emph{Parity check matrices and product
+  representations of squares}, Combinatorica \textbf{28} (2008), no.~2,
+  163--185.
+
+\bibitem{PT09}
+Stanley~E. Payne and Joseph~A. Thas, \emph{Finite generalized quadrangles},
+  second ed., EMS Series of Lectures in Mathematics, European Mathematical
+  Society, Z\"urich, 2009.
+
+\bibitem{Sim84}
+Mikl{\'o}s Simonovits, \emph{Extremal graph problems, degenerate extremal
+  problems, and supersaturated graphs}, Progress in Graph Theory ({W}aterloo,
+  {O}nt., 1982), Academic Press, Toronto, ON, 1984, pp.~419--437.
+
+\end{thebibliography}
