@@ -9,12 +9,16 @@ The manuscript restates and proves the internally accepted GQ-B theorem from [#7
 From this directory, run:
 
 ~~~sh
-tectonic --untrusted paper.tex
+pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper
 python anc/f5_flow_counts.py
 python anc/small_gq_checks.py
 ~~~
 
-The TeX uses `amsart`, `geometry`, standard AMS packages, TikZ, `hyperref` and BibTeX with `amsplain`. The PDF in this directory was built with Tectonic 0.17.0, whose bundle corresponds to TeX Live 2022 and whose engine is XeTeX. The log has no undefined or multiply defined references, no overfull boxes and no warnings. All 18 pages were rendered and checked visually. A `pdflatex` build on TeX Live 2025, the arXiv default, has not been run yet; [the submission sheet](ARXIV-SUBMISSION.md) gives the commands.
+The TeX uses `amsart`, `geometry`, standard AMS packages, TikZ, `hyperref` and BibTeX with `amsplain`.
+
+The PDF in this directory was built with `pdflatex` from TeX Live 2025, the release arXiv uses by default. The installation is the final state of 1 March 2026, with LaTeX 2025-11-01, pgf 3.1.11a and hyperref 7.01p. Built from the unpacked archive with the supplied `paper.bbl`, as arXiv does, it gives 18 pages and a log without warnings, overfull or underfull boxes or undefined references. Running `bibtex` instead reproduces `paper.bbl` byte for byte.
+
+`tectonic --untrusted paper.tex` also works. Tectonic 0.17.0 uses a TeX Live 2022 bundle and a XeTeX engine, and it gives the same numbering, the same page for all 50 labels and the same line breaks. The arXiv TeX Live 2025 tree, frozen on 3 August 2025, lies between these two states. All 18 pages were rendered and checked visually.
 
 Both ancillary scripts use only the Python standard library and assert their results. With Python 3.13.17, `f5_flow_counts.py` prints the palette size `51`, the cyclic count `5643` and, over the ten balanced sign patterns, `min=5175` and `sum=53838`. `small_gq_checks.py` builds $W(2)$, $W(3)$, $Q^-(5,2)$ and its dual. It checks the axioms, identity (2.1), Lemma 2.2 and Lemmas 3.1–3.5, computing $\mathcal C_A$ and $\mathcal P_A$ both from the label graph and from the flag sequences of §8 for random labellings and deletion sets. It runs in about 15 seconds. Two deliberate mutations of the script, dropping condition (P3) and swapping $s,t$ in the line-side check of (2.1), make it fail. Appendix A of the paper describes both computations.
 
