@@ -28,11 +28,11 @@ Reviewed sources (SHA-256):
 
 | File | SHA-256 |
 | --- | --- |
-| `paper.tex` | `98e4178b85f550611b6d8a27a112dfdbf856317309a6ea0e752ddfbda3e85514` |
+| `paper.tex` | `85199325956c8666f3a9e8510e97ea823848228b764b7ee9b8a2a0858f67dd56` |
 | `references.bib` | `d0704f473b1e6650183d38ee5ebf87bde6b0b977e11c46bed07aa4cfc0201d2a` |
 | `anc/f5_flow_counts.py` | `44b94d2a3c6f9a20f5aa0c7b63cdf593811e0be7221154b724fbb96f4cd2e249` |
 | `anc/small_gq_checks.py` | `7d0e185c65f13ac0645003be300dd2c0bb8b178679bc0ffa1e2b05dde884ee71` |
-| `arxiv-source.tar.gz` | `0f6ce6f2d31a15ff0872edd41ec94ae9783301cc36ba9754d3664ee647417749` |
+| `arxiv-source.tar.gz` | `15fff0649348f76e5d834e8238078d8c854ff4b22457b10028339790c70b294a` |
 
 Run the following from a checkout or archive of the **scientific base**. These commands operate on the companion evidence, which is already retained in Git.
 
