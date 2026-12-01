@@ -22,12 +22,33 @@ theorem split_preserves_global_law (S : Finset V) :
     MeasurePreserving (splitEquiv S)
       (Mathlab.GIO003.G6F7.globalOwnerPriorities V)
       (Mathlab.GIO003.G6F8.splitGlobalLaw S (Outside S)) := by
-  simpa only [splitEquiv, Mathlab.GIO003.G6F7.globalOwnerPriorities,
+  -- Mathlib's subtype splitting lemma uses Subtype.fintype, whereas
+  -- the target finset coercion uses Finset.Subtype.fintype. These
+  -- enumerate the very same finite type; Fintype is a subsingleton.
+  have hF : Subtype.fintype (fun v : V => v ∈ S) =
+      Finset.Subtype.fintype S := Subsingleton.elim _ _
+  have hpi :
+      @Measure.pi (↥S) (fun _ => ℝ)
+        (Subtype.fintype (fun v : V => v ∈ S))
+        (fun _ => Real.measurableSpace)
+        (fun _ => Mathlab.GIO003.G6F8.uniformPriority) =
+      @Measure.pi (↥S) (fun _ => ℝ)
+        (Finset.Subtype.fintype S)
+        (fun _ => Real.measurableSpace)
+        (fun _ => Mathlab.GIO003.G6F8.uniformPriority) :=
+    congrArg (fun F : Fintype (↥S) =>
+      @Measure.pi (↥S) (fun _ => ℝ) F
+        (fun _ => Real.measurableSpace)
+        (fun _ => Mathlab.GIO003.G6F8.uniformPriority)) hF
+  have hp := measurePreserving_piEquivPiSubtypeProd
+    (fun _ : V => Mathlab.GIO003.G6F8.uniformPriority) (fun v => v ∈ S)
+  simp only [Mathlab.GIO003.G6F8.uniformPriority] at hpi
+  simp only [splitEquiv, Mathlab.GIO003.G6F7.globalOwnerPriorities,
     Mathlab.GIO003.G6F7.unitPriority, Mathlab.GIO003.G6F8.splitGlobalLaw,
     Mathlab.GIO003.G6F8.targetLaw, Mathlab.GIO003.G6F8.competitorLaw,
-    Mathlab.GIO003.G6F8.uniformPriority] using
-    (measurePreserving_piEquivPiSubtypeProd
-      (fun _ : V => Mathlab.GIO003.G6F8.uniformPriority) (fun v => v ∈ S))
+    Mathlab.GIO003.G6F8.uniformPriority] at hp ⊢
+  rw [hpi] at hp
+  exact hp
 
 theorem assemble_after_split (S : Finset V) (u : V → ℝ) :
     assemble S (splitEquiv S u) = u := by
