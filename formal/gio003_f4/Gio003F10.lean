@@ -22,8 +22,12 @@ theorem split_preserves_global_law (S : Finset V) :
     MeasurePreserving (splitEquiv S)
       (Mathlab.GIO003.G6F7.globalOwnerPriorities V)
       (Mathlab.GIO003.G6F8.splitGlobalLaw S (Outside S)) := by
-  exact measurePreserving_piEquivPiSubtypeProd
-    (fun _ : V => Mathlab.GIO003.G6F8.uniformPriority) (fun v => v ∈ S)
+  simpa only [splitEquiv, Mathlab.GIO003.G6F7.globalOwnerPriorities,
+    Mathlab.GIO003.G6F7.unitPriority, Mathlab.GIO003.G6F8.splitGlobalLaw,
+    Mathlab.GIO003.G6F8.targetLaw, Mathlab.GIO003.G6F8.competitorLaw,
+    Mathlab.GIO003.G6F8.uniformPriority] using
+    (measurePreserving_piEquivPiSubtypeProd
+      (fun _ : V => Mathlab.GIO003.G6F8.uniformPriority) (fun v => v ∈ S))
 
 theorem assemble_after_split (S : Finset V) (u : V → ℝ) :
     assemble S (splitEquiv S u) = u := by
@@ -69,7 +73,7 @@ theorem minima_no_conflict (u : V → ℝ) {v w : V}
     (hv : ∀ z, G.Adj v z → u v < u z)
     (hw : ∀ z, G.Adj w z → u w < u z) : ¬ G.Adj v w := by
   intro h
-  exact (not_lt_of_ge (le_of_lt (hw v (G.symm h)))) (hv w h)
+  exact (not_lt_of_ge (le_of_lt (hw v h.symm))) (hv w h)
 
 end Global
 
@@ -88,11 +92,13 @@ def ownerGraph (C : Finset (P × L))
     ((a.val.1 = b.val.1 ∧ ∃ y, y ∈ g a.val.2 ∧ y ∈ g b.val.2) ∨
      (a.val.2 = b.val.2 ∧ ∃ x, x ∈ f a.val.1 ∧ x ∈ f b.val.1))
   symm := by
+    constructor
     intro a b h
     rcases h with ⟨hne, ⟨hp, y, hy, hy'⟩ | ⟨hl, x, hx, hx'⟩⟩
     · exact ⟨Ne.symm hne, Or.inl ⟨hp.symm, y, hy', hy⟩⟩
     · exact ⟨Ne.symm hne, Or.inr ⟨hl.symm, x, hx', hx⟩⟩
   loopless := by
+    constructor
     intro a h
     exact h.1 rfl
 
@@ -102,6 +108,7 @@ theorem consecutive_pair_injective {A : Type*} [DecidableEq A] {n : ℕ}
     (z : Fin (n+1) → A) (hz : Function.Injective z) :
     Function.Injective (fun i : Fin n => ({z i.castSucc, z i.succ} : Finset A)) := by
   intro i j h
+  change ({z i.castSucc, z i.succ} : Finset A) = {z j.castSucc, z j.succ} at h
   have h0 : z i.castSucc ∈ ({z j.castSucc, z j.succ} : Finset A) := by
     rw [← h]
     simp
@@ -147,10 +154,14 @@ theorem proper_path_factor_injective (C : Finset (P × L))
     Function.Injective (fun i => (o i).val.2) := by
   constructor
   · intro i j h
+    change (o i).val.1 = (o j).val.1 at h
     apply consecutive_pair_injective x hx
+    change ({x i.castSucc, x i.succ} : Finset X) = {x j.castSucc, x j.succ}
     rw [← hfx i, ← hfx j, h]
   · intro i j h
+    change (o i).val.2 = (o j).val.2 at h
     apply consecutive_pair_injective y hy
+    change ({y i.castSucc, y i.succ} : Finset Y) = {y j.castSucc, y j.succ}
     rw [← hgy i, ← hgy j, h]
 
 /-- Source owner set uses actual original flag IDs, never a physical
