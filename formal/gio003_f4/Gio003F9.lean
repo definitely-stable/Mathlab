@@ -91,8 +91,16 @@ theorem one_competitor_lower (t : ι → ℝ) (j : κ)
     apply ENNReal.ofReal_le_ofReal
     have hp := Mathlab.GIO003.G6F5.product_bounded_by_any_factor
       (Finset.univ : Finset ι) (fun k => if adj j k then 1 - t k else 1)
-      (by intro k _; split_ifs; · exact sub_nonneg.mpr (ht1 k); · norm_num)
-      (by intro k _; split_ifs; · linarith [ht0 k]; · norm_num)
+      (by
+        intro k _
+        split_ifs
+        · exact sub_nonneg.mpr (ht1 k)
+        · norm_num)
+      (by
+        intro k _
+        split_ifs
+        · linarith [ht0 k]
+        · norm_num)
       i (Finset.mem_univ i)
     simpa [ha] using hp
   · have hnone : ∀ i : ι, ¬ adj j i := by
@@ -169,7 +177,7 @@ theorem integrated_degree_lower :
     filter_upwards [hcube, hnon] with t ht hn
     rw [Real.norm_eq_abs, abs_of_nonneg hn]
     unfold lowerProduct
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro i _
       exact pow_nonneg (sub_nonneg.mpr (ht i).2) _
     · intro i _
@@ -230,11 +238,11 @@ theorem external_degree_eq_graph_degree (hind : IndependentTargets G S) (i : S) 
   rw [← G.card_neighborFinset_eq_degree]
   apply Finset.card_bij (fun j _ => j.val)
   · intro j hj
-    exact G.mem_neighborFinset.mpr ((Finset.mem_filter.mp hj).2)
+    exact (G.mem_neighborFinset i.val j.val).mpr ((Finset.mem_filter.mp hj).2)
   · intro j hj k hk heq
     exact Subtype.ext heq
   · intro w hw
-    have ha : G.Adj i.val w := G.mem_neighborFinset.mp hw
+    have ha : G.Adj i.val w := (G.mem_neighborFinset i.val w).mp hw
     have hn : w ∉ S := fun hm => hind i.val i.property w hm ha
     exact ⟨⟨w, hn⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ha⟩, rfl⟩
 
