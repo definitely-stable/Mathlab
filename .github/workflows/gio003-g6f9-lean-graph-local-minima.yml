@@ -1,0 +1,85 @@
+name: gio003-g6f9-lean-graph-local-minima
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f9-lean-graph-local-minima
+    paths:
+      - 'formal/gio003_f4/Gio003F9.lean'
+      - 'docs/research/GIO-003-G6F9-LEAN-GRAPH-LOCAL-MINIMA.md'
+      - '.github/workflows/gio003-g6f9-lean-graph-local-minima.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F9.lean'
+      - 'docs/research/GIO-003-G6F9-LEAN-GRAPH-LOCAL-MINIMA.md'
+      - '.github/workflows/gio003-g6f9-lean-graph-local-minima.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-graph-local-minima:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F9.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F9 theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f9-elan-init.sh
+          sh /tmp/gio003-f9-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual graph simultaneous minima
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F9.lean | tee gio003-f9-axioms.log
+          for theorem in \
+            joint_event_measurable \
+            joint_event_fiber \
+            joint_event_probability \
+            one_competitor_lower \
+            conditional_degree_lower \
+            target_cube_ae \
+            integrated_degree_lower \
+            graph_event_eq \
+            external_degree_eq_graph_degree \
+            simultaneous_graph_local_minima; do
+            grep -q "$theorem' depends on axioms:" gio003-f9-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f9-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f9-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          PY
+          echo PASS_GIO003_G6F9_GRAPH_SIMULTANEOUS_LOCAL_MINIMA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f9-graph-local-minima-kernel-axioms
+          path: formal/gio003_f4/gio003-f9-axioms.log
+          retention-days: 90
