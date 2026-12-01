@@ -44,7 +44,9 @@ theorem half_cell_mass (b : Bool) : unitPriority (halfCell b) = half := by
         exact ⟨h0, hu⟩
       · rintro ⟨h0, hu⟩
         exact ⟨hu, h0, by linarith⟩
-    simp [unitPriority, Measure.restrict_apply, heq, Real.volume_Ioc, half]
+    unfold unitPriority
+    rw [Measure.restrict_apply measurableSet_Iic, heq, Real.volume_Ioc]
+    simp only [sub_zero, half]
   · change unitPriority (Set.Ioi (1 / 2 : ℝ)) = half
     rw [uniform_one_priority_tail _ (by norm_num) (by norm_num)]
     congr 1
@@ -137,11 +139,20 @@ theorem cut_event_two_phases (z : Fin (n+1) → A) :
       · intro j ih
         have hs := (bool_neq_iff_not _ _).mp (h j)
         change bit (u (z j.succ)) = parityBit b (j.val+1)
-        rw [parity_bit_next, ← ih]
-        exact hs
+        change bit (u (z j.castSucc)) = parityBit b j.val at ih
+        calc
+          bit (u (z j.succ)) = !(bit (u (z j.castSucc))) := hs
+          _ = !(parityBit b j.val) := congrArg Bool.not ih
+          _ = parityBit b (j.val+1) := (parity_bit_next b j.val).symm
     cases hb : b
-    · exact Or.inl (by simpa [hb] using hh)
-    · exact Or.inr (by simpa [hb] using hh)
+    · apply Or.inl
+      change ∀ i : Fin (n+1), bit (u (z i)) = parityBit false i.val
+      rw [hb] at hh
+      exact hh
+    · apply Or.inr
+      change ∀ i : Fin (n+1), bit (u (z i)) = parityBit true i.val
+      rw [hb] at hh
+      exact hh
   · intro h i
     rcases h with h | h <;>
       apply (bool_neq_iff_not _ _).mpr
@@ -290,8 +301,8 @@ theorem proper_path_survival (C : Finset (P × L))
         (half ^ n * half ^ n) ≤
       selectorLaw C (survivalEvent C f g x y o) := by
   rw [survival_probability_factor C f g x y o hx hy]
-  exact mul_le_mul_right'
-    (proper_path_global_owner_probability C f g x y hx hy o hfx hgy) _
+  have h := proper_path_global_owner_probability C f g x y hx hy o hfx hgy
+  exact mul_le_mul_of_nonneg_right h (zero_le _)
 
 /-- Uniform degree bound, with exact n distinct source owner factors. -/
 theorem proper_path_survival_degree_bound (C : Finset (P × L))
@@ -308,8 +319,7 @@ theorem proper_path_survival_degree_bound (C : Finset (P × L))
       selectorLaw C (survivalEvent C f g x y o) := by
   classical
   obtain ⟨hp, _⟩ := proper_path_factor_injective C f g x y hx hy o hfx hgy
-  have hc : Fintype.card (pathOwners C o) = n := by
-    simpa using proper_path_owner_card C o hp
+  have hc : (pathOwners C o).card = n := proper_path_owner_card C o hp
   have hprod :
       (1 / ((K : ℝ)+1)) ^ n ≤
       ∏ i : pathOwners C o, (1 / (((ownerGraph C f g).degree i.val : ℝ)+1)) := by
@@ -322,9 +332,11 @@ theorem proper_path_survival_degree_bound (C : Finset (P × L))
           positivity
         · intro i _
           apply one_div_le_one_div_of_le (by positivity)
-          exact add_le_add_right (by exact_mod_cast hK i.val) 1
+          have hd : ((ownerGraph C f g).degree i.val : ℝ) ≤ (K : ℝ) := by
+            exact_mod_cast hK i.val
+          linarith
   exact le_trans
-    (mul_le_mul_right' (ENNReal.ofReal_le_ofReal hprod) _)
+    (mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hprod) (zero_le _))
     (proper_path_survival C f g x y hx hy o hfx hgy)
 
 end Selector
