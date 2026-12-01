@@ -1,0 +1,92 @@
+name: gio003-g6f10-original-owner-global-law
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f10-original-owner-global-law
+    paths:
+      - 'formal/gio003_f4/Gio003F10.lean'
+      - 'docs/research/GIO-003-G6F10-LEAN-ORIGINAL-OWNER-GLOBAL-LAW.md'
+      - '.github/workflows/gio003-g6f10-original-owner-global-law.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F10.lean'
+      - 'docs/research/GIO-003-G6F10-LEAN-ORIGINAL-OWNER-GLOBAL-LAW.md'
+      - '.github/workflows/gio003-g6f10-original-owner-global-law.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-original-owner-global-law:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F10.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F10 theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f10-elan-init.sh
+          sh /tmp/gio003-f10-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check one global law and proper original owners
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F10.lean | tee gio003-f10-axioms.log
+          for theorem in \
+            split_preserves_global_law \
+            assemble_after_split \
+            graph_event_preimage \
+            graph_probability_same_global \
+            simultaneous_minima_one_global_law \
+            minima_no_conflict \
+            consecutive_pair_injective \
+            physical_owner_unique \
+            proper_path_factor_injective \
+            proper_path_owner_card \
+            proper_path_owner_independent \
+            proper_path_global_owner_probability; do
+            grep -q "$theorem' depends on axioms:" gio003-f10-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f10-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f10-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["split_preserves_global_law","assemble_after_split","graph_event_preimage","graph_probability_same_global","simultaneous_minima_one_global_law","minima_no_conflict","consecutive_pair_injective","physical_owner_unique","proper_path_factor_injective","proper_path_owner_card","proper_path_owner_independent","proper_path_global_owner_probability"])
+          found = set()
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F10_ORIGINAL_OWNER_GLOBAL_LAW
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f10-original-owner-global-law-kernel-axioms
+          path: formal/gio003_f4/gio003-f10-axioms.log
+          retention-days: 90
