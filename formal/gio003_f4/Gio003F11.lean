@@ -302,7 +302,7 @@ theorem proper_path_survival (C : Finset (P × L))
       selectorLaw C (survivalEvent C f g x y o) := by
   rw [survival_probability_factor C f g x y o hx hy]
   have h := proper_path_global_owner_probability C f g x y hx hy o hfx hgy
-  exact mul_le_mul_of_nonneg_right h (zero_le _)
+  exact mul_le_mul_of_nonneg_right h (by positivity)
 
 /-- Uniform degree bound, with exact n distinct source owner factors. -/
 theorem proper_path_survival_degree_bound (C : Finset (P × L))
@@ -336,7 +336,7 @@ theorem proper_path_survival_degree_bound (C : Finset (P × L))
             exact_mod_cast hK i.val
           linarith
   exact le_trans
-    (mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hprod) (zero_le _))
+    (mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hprod) (by positivity))
     (proper_path_survival C f g x y hx hy o hfx hgy)
 
 end Selector
