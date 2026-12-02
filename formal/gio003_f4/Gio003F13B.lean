@@ -67,8 +67,7 @@ theorem event_count_square_integrable (μ : Measure Ω) [IsProbabilityMeasure μ
   filter_upwards [] with ω
   have hb := event_count_bounds E ω
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-  nlinarith [sq_nonneg ((Fintype.card ι : ℝ) - eventCount E ω),
-    mul_nonneg hb.1 (sub_nonneg.mpr hb.2)]
+  exact pow_le_pow_left₀ hb.1 hb.2 2
 
 theorem event_count_integral (μ : Measure Ω) [IsProbabilityMeasure μ]
     (E : ι → Set Ω) (hm : ∀ j, MeasurableSet (E j)) :
@@ -119,7 +118,7 @@ theorem finite_survival_second (μ : Measure Ω) [IsProbabilityMeasure μ]
     unfold eligibleCount
     exact Finset.sum_nonneg (fun j _ => by split_ifs <;> norm_num)
   have hs : eligibleCount ok ^ 2 ≤ (q * (∫ ω, eventCount E ω ∂μ))^2 := by
-    nlinarith [mul_nonneg h0 (sub_nonneg.mpr h)]
+    exact pow_le_pow_left₀ h0 h 2
   calc
     _ ≤ _ := hs
     _ = q^2 * (∫ ω, eventCount E ω ∂μ)^2 := by ring
@@ -220,12 +219,14 @@ theorem proper_host_path_probability (C : Finset (P × L)) (f : P → Finset X)
       ((1/2:ℝ)^n * (1/2:ℝ)^n)) = 1 := by
     unfold pathPenalty
     rw [← mul_pow, ← mul_pow, ← mul_pow]
-    have hbase : 4 * ((K:ℝ)+1) * (1/((K:ℝ)+1)) * (1/2) * (1/2) = 1 := by
+    have hbase : (4 * ((K:ℝ)+1)) * ((1/((K:ℝ)+1)) * ((1/2)*(1/2))) = 1 := by
       have hd : (0:ℝ) < (K:ℝ)+1 := by positivity
       field_simp [ne_of_gt hd] <;> ring
     rw [hbase, one_pow]
-  rw [← heq]
-  exact mul_le_mul_of_nonneg_left hr (path_penalty_pos K n).le
+  calc
+    1 = pathPenalty K n * ((1/((K:ℝ)+1))^n *
+        ((1/2:ℝ)^n * (1/2:ℝ)^n)) := heq.symm
+    _ ≤ _ := mul_le_mul_of_nonneg_left hr (path_penalty_pos K n).le
 
 def seq2 (u a v : X × Y) : Fin 3 → X × Y := ![u,a,v]
 def seq3 (u v : X × Y) (ab : (X × Y) × (X × Y)) : Fin 4 → X × Y :=
@@ -239,7 +240,8 @@ noncomputable def sampledAdj (C : Finset (P × L)) (f : P → Finset X)
 
 theorem sampled_adj_apply (C : Finset (P × L)) (f : P → Finset X)
     (g : L → Finset Y) (ω : Sample (X := X) (Y := Y) C) (u v : X × Y) :
-    sampledAdj C f g ω u v = if (physicalGraph C f g ω).Adj u v then 1 else 0 := by
+    sampledAdj C f g ω u v =
+      @ite ℝ ((physicalGraph C f g ω).Adj u v) (Classical.propDecidable _) 1 0 := by
   classical
   unfold sampledAdj
   rfl
@@ -352,7 +354,7 @@ theorem proper_two_walk_moment (C : Finset (P × L)) (f : P → Finset X)
       (eligibleCount (fun a : X × Y => properHost C f g (seq2 u a v)))^2) ≤
       (16*((K:ℝ)+1)^2)^2 *
         (∫ ω, Matrix.trace (sampledAdj C f g ω ^ 4) ∂selectorLaw C) := by
-  simpa only [path_penalty_two, Nat.reduceMul] using
+  simpa [path_penalty_two] using
     endpoint_moment_transfer C f g 2 K (fun u v a => seq2 u a v)
       hf hg hfi hgi hK (path2_count_matrix C f g)
 
@@ -370,7 +372,7 @@ theorem proper_three_walk_moment (C : Finset (P × L)) (f : P → Finset X)
         properHost C f g (seq3 u v ab)))^2) ≤
       (64*((K:ℝ)+1)^3)^2 *
         (∫ ω, Matrix.trace (sampledAdj C f g ω ^ 6) ∂selectorLaw C) := by
-  simpa only [path_penalty_three, Nat.reduceMul] using
+  simpa [path_penalty_three] using
     endpoint_moment_transfer C f g 3 K seq3 hf hg hfi hgi hK
       (path3_count_matrix C f g)
 
