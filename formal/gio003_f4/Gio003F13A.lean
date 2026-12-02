@@ -14,31 +14,25 @@ open Mathlab.GIO003.G6F12A Mathlab.GIO003.G6F12B
 
 /-- A fixed classical finite degree, independent of presentation of the
 decidability instance. -/
-noncomputable def degreeN {V : Type*} [Fintype V] (G : SimpleGraph V) (v : V) : ℕ := by
-  classical
-  exact G.degree v
+noncomputable def degreeN {V : Type*} [Fintype V] (G : SimpleGraph V) (v : V) : ℕ :=
+  (G.neighborSet v).ncard
 
 /-- Bridge to any explicit neighborhood Fintype, without requiring
 definitional equality of two distinct enumeration instances. -/
 theorem degreeN_eq_degree {V : Type*} [Fintype V] (G : SimpleGraph V) (v : V)
     [Fintype (G.neighborSet v)] : degreeN G v = G.degree v := by
-  have hn : degreeN G v = (G.neighborSet v).ncard := by
-    classical
-    unfold degreeN
-    exact (G.ncard_neighborSet v).symm
-  exact hn.trans (G.ncard_neighborSet v)
+  exact G.ncard_neighborSet v
 
 theorem degree_mono {V : Type*} [Fintype V] (G H : SimpleGraph V)
     (h : G ≤ H) (v : V) : degreeN G v ≤ degreeN H v := by
   classical
-  unfold degreeN
+  simp only [degreeN_eq_degree]
   exact SimpleGraph.degree_le_of_le h
 
 theorem degree_zero_of_no_neighbor {V : Type*} [Fintype V]
     (G : SimpleGraph V) (v : V) (h : ∀ w, ¬ G.Adj v w) : degreeN G v = 0 := by
   classical
-  unfold degreeN
-  rw [← G.card_neighborFinset_eq_degree]
+  rw [degreeN_eq_degree, ← G.card_neighborFinset_eq_degree]
   have he : G.neighborFinset v = ∅ := by
     ext w
     simp [G.mem_neighborFinset, h w]
@@ -103,7 +97,7 @@ theorem owner_degree_mono {C A : Finset (P × L)} (hCA : C ⊆ A)
     degreeN (ownerGraph C f g) a ≤
       degreeN (ownerGraph A f g) (ownerLift hCA a) := by
   classical
-  unfold degreeN
+  simp only [degreeN_eq_degree]
   rw [← (ownerGraph C f g).card_neighborFinset_eq_degree,
     ← (ownerGraph A f g).card_neighborFinset_eq_degree]
   apply Finset.card_le_card_of_injOn (ownerLift hCA)
