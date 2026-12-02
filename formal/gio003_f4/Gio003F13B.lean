@@ -72,9 +72,12 @@ theorem event_count_square_integrable (μ : Measure Ω) [IsProbabilityMeasure μ
 theorem event_count_integral (μ : Measure Ω) [IsProbabilityMeasure μ]
     (E : ι → Set Ω) (hm : ∀ j, MeasurableSet (E j)) :
     (∫ ω, eventCount E ω ∂μ) = ∑ j : ι, μ.real (E j) := by
+  have hi (j : ι) : Integrable (eventIndicator (E j)) μ := by
+    unfold eventIndicator
+    exact (integrable_const (1 : ℝ)).indicator (hm j)
   unfold eventCount
-  rw [integral_finsetSum _ (fun j _ =>
-    (integrable_const (1 : ℝ)).indicator (hm j))]
+  rw [integral_finsetSum (μ := μ) (f := fun j => eventIndicator (E j))
+    Finset.univ (fun j _ => hi j)]
   apply Finset.sum_congr rfl
   intro j _
   unfold eventIndicator
@@ -294,7 +297,11 @@ theorem path3_count_matrix (C : Finset (P × L)) (f : P → Finset X)
     (g : L → Finset Y) (ω : Sample (X := X) (Y := Y) C) (u v : X × Y) :
     eventCount (fun ab : (X × Y) × (X × Y) => pathEvent C f g (seq3 u v ab)) ω =
       (sampledAdj C f g ω ^ 3) u v := by
-  rw [show (3:ℕ) = 2+1 by decide, pow_succ, pow_two]
+  -- Expand only the matrix power, not the dependent Fin length of seq3.
+  have hpow : sampledAdj C f g ω ^ 3 =
+      (sampledAdj C f g ω * sampledAdj C f g ω) * sampledAdj C f g ω := by
+    rw [show (3:ℕ) = 2+1 by decide, pow_succ, pow_two]
+  rw [hpow]
   simp only [eventCount,path3_indicator_product,Matrix.mul_apply,Fintype.sum_prod_type,
     Finset.sum_mul]
   exact Finset.sum_comm
@@ -327,13 +334,31 @@ theorem endpoint_moment_transfer {ι : Type*} [Fintype ι]
       Matrix.trace (sampledAdj C f g ω ^ (2*n)) =
         ∑ u : X × Y, ∑ v : X × Y, eventCount (E u v) ω ^ 2 := by
     rw [symmetric_trace_even _ (sampled_adj_symm C f g ω) n]
-    simp_rw [hmat]
-  simp_rw [htrace]
-  rw [integral_finsetSum _ (fun u _ => integrable_finsetSum _ (fun v _ => hi u v)),
-    Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro u _
+    apply Finset.sum_congr rfl
+    intro v _
+    exact congrArg (fun t : ℝ => t^2) (hmat ω u v).symm
+  have hsum (u : X × Y) : Integrable
+      (fun ω => ∑ v : X × Y, eventCount (E u v) ω ^ 2) (selectorLaw C) :=
+    integrable_finsetSum _ (fun v _ => hi u v)
+  have hInt : (∫ ω, Matrix.trace (sampledAdj C f g ω ^ (2*n)) ∂selectorLaw C) =
+      ∑ u : X × Y, ∑ v : X × Y, ∫ ω, eventCount (E u v) ω ^ 2 ∂selectorLaw C := by
+    calc
+      _ = ∫ ω, ∑ u : X × Y, ∑ v : X × Y,
+          eventCount (E u v) ω ^ 2 ∂selectorLaw C :=
+        integral_congr_ae (ae_of_all _ htrace)
+      _ = ∑ u : X × Y, ∫ ω, ∑ v : X × Y,
+          eventCount (E u v) ω ^ 2 ∂selectorLaw C :=
+        integral_finsetSum _ (fun u _ => hsum u)
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro u _
+        exact integral_finsetSum _ (fun v _ => hi u v)
+  rw [hInt, Finset.mul_sum]
   apply Finset.sum_le_sum
   intro u _
-  rw [integral_finsetSum _ (fun v _ => hi u v), Finset.mul_sum]
+  rw [Finset.mul_sum]
   apply Finset.sum_le_sum
   intro v _
   exact finite_survival_second (selectorLaw C) (E u v)
