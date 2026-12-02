@@ -1,0 +1,105 @@
+name: gio003-g6f13a-physical-core-geometry
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f13a-physical-core-geometry
+    paths:
+      - 'formal/gio003_f4/Gio003F13A.lean'
+      - 'docs/research/GIO-003-G6F13A-LEAN-PHYSICAL-CORE-GEOMETRY.md'
+      - '.github/workflows/gio003-g6f13a-physical-core-geometry.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F13A.lean'
+      - 'docs/research/GIO-003-G6F13A-LEAN-PHYSICAL-CORE-GEOMETRY.md'
+      - '.github/workflows/gio003-g6f13a-physical-core-geometry.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-physical-core-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F13A.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F13-A theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f13a-elan-init.sh
+          sh /tmp/gio003-f13a-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check frozen CORE geometry and actual path probability
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F13A.lean | tee gio003-f13a-axioms.log
+          for theorem in \
+            degreeN_eq_degree \
+            degree_mono \
+            degree_zero_of_no_neighbor \
+            owner_lift_injective \
+            host_mono \
+            selected_subgraph_host \
+            owner_lift_adj \
+            owner_degree_mono \
+            mem_low_core \
+            low_core_subset \
+            light_rectangle_iff_edges \
+            low_host_degree_bound \
+            low_owner_degree_bound \
+            low_selected_degree_bound \
+            low_selected_max_degree \
+            adjacency_event_measurable \
+            physical_path_event_measurable \
+            physical_path_event_exact \
+            physical_path_probability \
+            low_physical_path_probability \
+            mem_frozen_core \
+            frozen_core_subset_full \
+            frozen_core_subset_low \
+            frozen_core_degree_bounds \
+            frozen_core_path_probability; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f13a-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f13a-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f13a-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["degreeN_eq_degree","degree_mono","degree_zero_of_no_neighbor","owner_lift_injective","host_mono","selected_subgraph_host","owner_lift_adj","owner_degree_mono","mem_low_core","low_core_subset","light_rectangle_iff_edges","low_host_degree_bound","low_owner_degree_bound","low_selected_degree_bound","low_selected_max_degree","adjacency_event_measurable","physical_path_event_measurable","physical_path_event_exact","physical_path_probability","low_physical_path_probability","mem_frozen_core","frozen_core_subset_full","frozen_core_subset_low","frozen_core_degree_bounds","frozen_core_path_probability"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F13A_PHYSICAL_CORE_GEOMETRY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f13a-physical-core-geometry-kernel-axioms
+          path: formal/gio003_f4/gio003-f13a-axioms.log
+          retention-days: 90
