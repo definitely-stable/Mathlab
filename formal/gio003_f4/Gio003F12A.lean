@@ -170,11 +170,16 @@ theorem global_minimum_exact (v : V) :
   have hind : IndependentTargets G S := singleton_independent G v
   have h := singleton_integrated_exact (crossAdj G S)
   rw [← graph_event_eq G S hind, ← graph_probability_same_global G S hind] at h
-  simp only [external_degree_eq_graph_degree G S hind, hv] at h
+  simp only [external_degree_eq_graph_degree G S hind] at h
   have hc : S.card = 1 := by simp [S]
-  have hprod : (∏ _i : S, (1 / ((G.degree v : ℝ) + 1))) =
+  have hprod : (∏ i : S, (1 / ((G.degree i.val : ℝ) + 1))) =
       1 / ((G.degree v : ℝ) + 1) := by
-    simp [hc]
+    calc
+      _ = ∏ _i : S, (1 / ((G.degree v : ℝ) + 1)) := by
+        apply Finset.prod_congr rfl
+        intro i _
+        exact congrArg (fun w : V => (1 / ((G.degree w : ℝ) + 1))) (hv i)
+      _ = _ := by simp [hc]
   rw [hprod] at h
   change globalOwnerPriorities V (globalMinEvent G ({v} : Finset V)) = _ at h
   rw [singleton_event_eq] at h
@@ -275,7 +280,9 @@ theorem selected_owner_probability_exact (C : Finset (P × L))
   rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 2),
     ← ENNReal.ofReal_mul (by positivity)]
   congr 1
-  ring
+  have hd : (0 : ℝ) < ((ownerGraph C f g).degree a : ℝ) + 1 := by
+    positivity
+  field_simp [ne_of_gt hd] <;> ring
 
 end Source
 
