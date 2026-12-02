@@ -1,0 +1,97 @@
+name: gio003-g6f12b-physical-edge-expectation
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f12b-physical-edge-expectation
+    paths:
+      - 'formal/gio003_f4/Gio003F12B.lean'
+      - 'docs/research/GIO-003-G6F12B-LEAN-PHYSICAL-EDGE-EXPECTATION.md'
+      - '.github/workflows/gio003-g6f12b-physical-edge-expectation.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F12B.lean'
+      - 'docs/research/GIO-003-G6F12B-LEAN-PHYSICAL-EDGE-EXPECTATION.md'
+      - '.github/workflows/gio003-g6f12b-physical-edge-expectation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-physical-edge-expectation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F12B.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F12-B theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f12b-elan-init.sh
+          sh /tmp/gio003-f12b-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual graph edge bijection and expectation
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F12B.lean | tee gio003-f12b-axioms.log
+          for theorem in \
+            pair_labels_cases \
+            labels_match_symm \
+            selected_edge_cuts \
+            physical_graph_two_cuts \
+            physical_edge_owner_unique \
+            mem_selected_owners \
+            mem_oriented_for \
+            oriented_rectangle_exact \
+            selected_owner_two_diagonals \
+            mem_oriented_edges \
+            oriented_edges_card \
+            physical_edge_count_orientation \
+            physical_edge_count_exact \
+            selected_count_indicator_sum \
+            owner_indicator_integrable \
+            owner_indicator_expectation \
+            physical_edge_expectation; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f12b-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f12b-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f12b-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["pair_labels_cases","labels_match_symm","selected_edge_cuts","physical_graph_two_cuts","physical_edge_owner_unique","mem_selected_owners","mem_oriented_for","oriented_rectangle_exact","selected_owner_two_diagonals","mem_oriented_edges","oriented_edges_card","physical_edge_count_orientation","physical_edge_count_exact","selected_count_indicator_sum","owner_indicator_integrable","owner_indicator_expectation","physical_edge_expectation"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F12B_PHYSICAL_EDGE_EXPECTATION
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f12b-physical-edge-expectation-kernel-axioms
+          path: formal/gio003_f4/gio003-f12b-axioms.log
+          retention-days: 90
