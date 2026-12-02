@@ -235,8 +235,10 @@ theorem physical_edge_count_orientation (C : Finset (P × L)) (f : P → Finset 
   unfold physicalEdgeCount
   apply Finset.card_bij (fun e _ => s(e.1,e.2))
   · intro e he
-    exact SimpleGraph.mem_edgeFinset.mpr (SimpleGraph.mem_edgeSet.mpr
-      ((mem_oriented_edges C f g ω e).mp he).1)
+    apply SimpleGraph.mem_edgeFinset.mpr
+    -- Membership of s(v,w) in edgeSet is definitionally adjacency.
+    change (physicalGraph C f g ω).Adj e.1 e.2
+    exact ((mem_oriented_edges C f g ω e).mp he).1
   · intro e he e' he' h
     rcases Sym2.mk_eq_mk_iff.mp h with h | h
     · exact h
@@ -249,7 +251,8 @@ theorem physical_edge_count_orientation (C : Finset (P × L)) (f : P → Finset 
     revert he
     refine Sym2.inductionOn e ?_
     intro v w he
-    have h := SimpleGraph.mem_edgeSet.mp (SimpleGraph.mem_edgeFinset.mp he)
+    have h : (physicalGraph C f g ω).Adj v w :=
+      SimpleGraph.mem_edgeFinset.mp he
     have hc := (physical_graph_two_cuts C f g ω v w h).1
     have hcase : (bit (ω.2.1 v.1) = false ∧ bit (ω.2.1 w.1) = true) ∨
       (bit (ω.2.1 w.1) = false ∧ bit (ω.2.1 v.1) = true) := by
@@ -302,7 +305,8 @@ theorem owner_indicator_expectation (C : Finset (P × L)) (f : P → Finset X)
     (∫ ω, ownerIndicator C f g a ω ∂selectorLaw C) =
       1 / (4 * (((ownerGraph C f g).degree a : ℝ) + 1)) := by
   unfold ownerIndicator
-  rw [integral_indicator_one (selected_event_measurable C f g a hf hg)]
+  rw [integral_indicator_const (1 : ℝ) (selected_event_measurable C f g a hf hg)]
+  simp only [smul_eq_mul, mul_one]
   change (selectorLaw C (selectedEvent C f g a)).toReal = _
   rw [selected_owner_probability_exact C f g a hf hg, ENNReal.toReal_ofReal (by positivity)]
 
