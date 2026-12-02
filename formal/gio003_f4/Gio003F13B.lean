@@ -301,10 +301,21 @@ theorem path3_count_matrix (C : Finset (P × L)) (f : P → Finset X)
   have hpow : sampledAdj C f g ω ^ 3 =
       (sampledAdj C f g ω * sampledAdj C f g ω) * sampledAdj C f g ω := by
     rw [show (3:ℕ) = 2+1 by decide, pow_succ, pow_two]
-  rw [hpow]
-  simp only [eventCount,path3_indicator_product,Matrix.mul_apply,Fintype.sum_prod_type,
-    Finset.sum_mul]
-  exact Finset.sum_comm
+  -- Expand the product of two PHYSICAL vertices exactly once.
+  -- Each physical vertex itself is a product X × Y; a global simp
+  -- with sum_prod_type also expands those inner vertex indices.
+  calc
+    _ = ∑ b : X × Y, ∑ a : X × Y,
+        (sampledAdj C f g ω u a * sampledAdj C f g ω a b) *
+          sampledAdj C f g ω b v := by
+      unfold eventCount
+      simp only [path3_indicator_product]
+      exact Fintype.sum_prod_type_right' (fun a b : X × Y =>
+        (sampledAdj C f g ω u a * sampledAdj C f g ω a b) *
+          sampledAdj C f g ω b v)
+    _ = _ := by
+      rw [hpow]
+      simp only [Matrix.mul_apply, Finset.sum_mul]
 
 /-- General finite endpoint-family transfer, with explicit event
 count identity. The two concrete families below discharge it. -/
