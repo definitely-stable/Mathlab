@@ -65,7 +65,7 @@ def ownerLift {C A : Finset (P × L)} (hCA : C ⊆ A)
 theorem owner_lift_injective {C A : Finset (P × L)} (hCA : C ⊆ A) :
     Function.Injective (ownerLift hCA) := by
   intro a b h
-  exact Subtype.ext (congrArg Subtype.val h)
+  exact Subtype.ext (congrArg (fun z : Owner A => z.val) h)
 
 theorem host_mono {C A : Finset (P × L)} (hCA : C ⊆ A)
     (f : P → Finset X) (g : L → Finset Y) :
@@ -150,11 +150,17 @@ theorem light_rectangle_iff_edges (A : Finset (P × L))
     rw [hfx] at hx
     rw [hgy] at hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
-    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
-    · exact (h (x0,y0) (x1,y1) ⟨hfx,hgy⟩).1
-    · exact (h (x0,y1) (x1,y0) ⟨hfx,hgy.trans (Finset.pair_comm _ _)⟩).1
-    · exact (h (x1,y0) (x0,y1) ⟨hfx.trans (Finset.pair_comm _ _),hgy⟩).1
-    · exact (h (x1,y1) (x0,y0)
+    -- Keep all four original corner names. Substitution by rfl can
+    -- eliminate the enumerated labels instead of the queried x,y.
+    rcases hx with hx | hx <;> rcases hy with hy | hy
+    · rw [hx,hy]
+      exact (h (x0,y0) (x1,y1) ⟨hfx,hgy⟩).1
+    · rw [hx,hy]
+      exact (h (x0,y1) (x1,y0) ⟨hfx,hgy.trans (Finset.pair_comm _ _)⟩).1
+    · rw [hx,hy]
+      exact (h (x1,y0) (x0,y1) ⟨hfx.trans (Finset.pair_comm _ _),hgy⟩).1
+    · rw [hx,hy]
+      exact (h (x1,y1) (x0,y0)
         ⟨hfx.trans (Finset.pair_comm _ _),hgy.trans (Finset.pair_comm _ _)⟩).1
 
 /-- The actual trimmed graph has degree at most D at every vertex;
@@ -219,7 +225,10 @@ theorem adjacency_event_measurable (C : Finset (P × L)) (f : P → Finset X)
       exact ⟨a,by simpa [hm] using (show ω ∈ selectedEvent C f g a from hs)⟩
     · rintro ⟨a,ha⟩
       by_cases hm : labelsMatch C f g a v w
-      · exact ⟨a,by simpa [hm] using ha,hm⟩
+      · have hmem : ω ∈ selectedEvent C f g a := by
+          simpa only [if_pos hm] using ha
+        change ownerSelected C f g ω a at hmem
+        exact ⟨a,hmem,hm⟩
       · simp [hm] at ha
   rw [he]
   apply MeasurableSet.iUnion
