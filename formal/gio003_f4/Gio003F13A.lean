@@ -18,11 +18,21 @@ noncomputable def degreeN {V : Type*} [Fintype V] (G : SimpleGraph V) (v : V) : 
   classical
   exact G.degree v
 
+/-- Bridge to any explicit neighborhood Fintype, without requiring
+definitional equality of two distinct enumeration instances. -/
+theorem degreeN_eq_degree {V : Type*} [Fintype V] (G : SimpleGraph V) (v : V)
+    [Fintype (G.neighborSet v)] : degreeN G v = G.degree v := by
+  have hn : degreeN G v = (G.neighborSet v).ncard := by
+    classical
+    unfold degreeN
+    exact (G.ncard_neighborSet v).symm
+  exact hn.trans (G.ncard_neighborSet v)
+
 theorem degree_mono {V : Type*} [Fintype V] (G H : SimpleGraph V)
     (h : G ≤ H) (v : V) : degreeN G v ≤ degreeN H v := by
   classical
   unfold degreeN
-  exact G.degree_le_of_le h
+  exact SimpleGraph.degree_le_of_le h
 
 theorem degree_zero_of_no_neighbor {V : Type*} [Fintype V]
     (G : SimpleGraph V) (v : V) (h : ∀ w, ¬ G.Adj v w) : degreeN G v = 0 := by
@@ -191,7 +201,7 @@ theorem low_selected_max_degree (A : Finset (P × L)) (f : P → Finset X)
   apply SimpleGraph.maxDegree_le_of_forall_degree_le
   intro v
   have h := low_selected_degree_bound A f g D K ω v
-  exact h
+  simpa only [degreeN_eq_degree] using h
 
 /-- Actual adjacency as a measurable event on the one fixed sample. -/
 def adjacencyEvent (C : Finset (P × L)) (f : P → Finset X)
@@ -275,7 +285,9 @@ theorem physical_path_probability (C : Finset (P × L)) (f : P → Finset X)
     ENNReal.ofReal ((1 / ((K : ℝ)+1)) ^ n) * (half ^ n * half ^ n) ≤
       selectorLaw C (physicalPathEvent C f g x y) := by
   rw [physical_path_event_exact C f g x y o hfi hgi hfx hgy]
-  exact proper_path_survival_degree_bound C f g x y hx hy o hfx hgy hK
+  apply proper_path_survival_degree_bound C f g x y hx hy o hfx hgy
+  intro a
+  simpa only [degreeN_eq_degree] using hK a
 
 /-- Closed LOW corollary: no assumed degree bound on the selected
 graph or trimmed owner graph; both are derived from frozen pruning. -/
@@ -294,8 +306,66 @@ theorem low_physical_path_probability (A : Finset (P × L)) (f : P → Finset X)
   exact physical_path_probability _ f g x y o hx hy hfi hgi hfx hgy
     (low_owner_degree_bound A f g D K)
 
+/-- Frozen pre-deletion graph I and surviving FULL A are kept distinct.
+The pruning thresholds are evaluated on I, never recomputed on A. -/
+noncomputable def frozenCore (I A : Finset (P × L)) (f : P → Finset X)
+    (g : L → Finset Y) (D K : ℕ) : Finset (P × L) :=
+  A ∩ lowCore I f g D K
+
+theorem mem_frozen_core (I A : Finset (P × L)) (f : P → Finset X)
+    (g : L → Finset Y) (D K : ℕ) (a : P × L) :
+    a ∈ frozenCore I A f g D K ↔ a ∈ A ∧ a ∈ I ∧
+      lightRectangle I f g D a ∧
+      ∀ h : a ∈ I, degreeN (ownerGraph I f g) ⟨a,h⟩ ≤ K := by
+  simp only [frozenCore, Finset.mem_inter, mem_low_core]
+
+theorem frozen_core_subset_full (I A : Finset (P × L)) (f : P → Finset X)
+    (g : L → Finset Y) (D K : ℕ) : frozenCore I A f g D K ⊆ A := by
+  intro a ha
+  exact ((mem_frozen_core I A f g D K a).mp ha).1
+
+theorem frozen_core_subset_low (I A : Finset (P × L)) (f : P → Finset X)
+    (g : L → Finset Y) (D K : ℕ) : frozenCore I A f g D K ⊆ lowCore I f g D K := by
+  intro a ha
+  exact (Finset.mem_inter.mp ha).2
+
+theorem frozen_core_degree_bounds (I A : Finset (P × L)) (f : P → Finset X)
+    (g : L → Finset Y) (D K : ℕ)
+    (ω : Sample (X := X) (Y := Y) (frozenCore I A f g D K)) :
+    (∀ v, degreeN (hostGraph (frozenCore I A f g D K) f g) v ≤ D) ∧
+    (∀ v, degreeN (physicalGraph (frozenCore I A f g D K) f g ω) v ≤ D) ∧
+    (∀ a, degreeN (ownerGraph (frozenCore I A f g D K) f g) a ≤ K) := by
+  have hC := frozen_core_subset_low I A f g D K
+  have hh (v : X × Y) : degreeN (hostGraph (frozenCore I A f g D K) f g) v ≤ D :=
+    le_trans (degree_mono _ _ (host_mono hC f g) v) (low_host_degree_bound I f g D K v)
+  refine ⟨hh,?_,?_⟩
+  · intro v
+    exact le_trans (degree_mono _ _ (selected_subgraph_host _ f g ω) v) (hh v)
+  · intro a
+    exact le_trans (owner_degree_mono hC f g a)
+      (low_owner_degree_bound I f g D K (ownerLift hC a))
+
+theorem frozen_core_path_probability (I A : Finset (P × L)) (f : P → Finset X)
+    (g : L → Finset Y) (D K : ℕ) {n : ℕ}
+    (x : Fin (n+1) → X) (y : Fin (n+1) → Y)
+    (o : Fin n → Owner (frozenCore I A f g D K))
+    (hx : Function.Injective x) (hy : Function.Injective y)
+    (hfi : Function.Injective f) (hgi : Function.Injective g)
+    (hfx : ∀ i, f (o i).val.1 = {x i.castSucc,x i.succ})
+    (hgy : ∀ i, g (o i).val.2 = {y i.castSucc,y i.succ}) :
+    ENNReal.ofReal ((1 / ((K : ℝ)+1)) ^ n) * (half ^ n * half ^ n) ≤
+      selectorLaw (frozenCore I A f g D K)
+        (physicalPathEvent (frozenCore I A f g D K) f g x y) := by
+  classical
+  apply physical_path_probability _ f g x y o hx hy hfi hgi hfx hgy
+  intro a
+  have hC := frozen_core_subset_low I A f g D K
+  exact le_trans (owner_degree_mono hC f g a)
+    (low_owner_degree_bound I f g D K (ownerLift hC a))
+
 end Source
 
+#print axioms degreeN_eq_degree
 #print axioms degree_mono
 #print axioms degree_zero_of_no_neighbor
 #print axioms owner_lift_injective
@@ -315,5 +385,10 @@ end Source
 #print axioms physical_path_event_exact
 #print axioms physical_path_probability
 #print axioms low_physical_path_probability
+#print axioms mem_frozen_core
+#print axioms frozen_core_subset_full
+#print axioms frozen_core_subset_low
+#print axioms frozen_core_degree_bounds
+#print axioms frozen_core_path_probability
 
 end Mathlab.GIO003.G6F13A
