@@ -41,7 +41,10 @@ theorem rotation_injective (i : Fin 6) : Function.Injective (rotate6 (V := V) i)
 
 theorem rotation_back_zero (z : Fin 6 → V) (i : Fin 6) (h : backAt z i) :
     (rotate6 i z) 0 = (rotate6 i z) 2 := by
-  simpa only [rotate6,add_zero] using h
+  change z i = z (i+2) at h
+  change z (i+0) = z (i+2)
+  rw [add_zero]
+  exact h
 
 /-- An odd walk of length three in a proper two-coloring cannot
 return to its initial vertex. -/
