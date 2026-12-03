@@ -36,7 +36,7 @@ theorem trace_four_pairing (M : Matrix V V ℝ) (hM : M.IsSymm) :
   intro u _
   apply Finset.sum_congr rfl
   intro v _
-  rw [(hM.pow 3).apply v u]
+  exact congrArg (fun x : ℝ => M u v * x) ((hM.pow 3).apply v u)
 
 /-- Cauchy over actual matrix entries, without eigenvalues. -/
 theorem trace_four_cauchy (M : Matrix V V ℝ) (hM : M.IsSymm) :
@@ -98,20 +98,21 @@ theorem trace_six_young_bound (G : SimpleGraph V) (color : V → Bool)
   have ht : 0 ≤ t := even_trace_nonneg M (real_adj_symm G) 3
   have he : 0 ≤ e := by dsimp [e]; positivity
   have hu : u^2 = t := Real.sq_sqrt ht
-  have hm : m^2 = 2*e := Real.sq_sqrt (by positivity)
+  have hm : m^2 = 2*e := Real.sq_sqrt (mul_nonneg (by norm_num) he)
   have hnon : 0 ≤ u*m := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have hcs := trace_four_cauchy M (real_adj_symm G)
   have htwo : Matrix.trace (M ^ 2) = 2*e := trace_two_edges G
   rw [htwo] at hcs
   have hsq : Matrix.trace (M ^ 4)^2 ≤ (u*m)^2 := by
-    rw [mul_pow,hu,hm,mul_comm]
-    exact hcs
+    rw [mul_pow,hu,hm]
+    exact hcs.trans_eq (mul_comm _ _)
   have hfour : Matrix.trace (M ^ 4) ≤ u*m := by
     by_contra hn
     have hh : u*m < Matrix.trace (M ^ 4) := lt_of_not_ge hn
     have hpos : 0 < Matrix.trace (M ^ 4) - u*m := sub_pos.mpr hh
     have hpos' : 0 < Matrix.trace (M ^ 4) + u*m := by linarith
-    nlinarith [mul_pos hpos hpos']
+    have hdiff := mul_pos hpos hpos'
+    nlinarith only [hdiff,hsq]
   have hb := trace_six_bound G color hc D hD
   have hwalk : u^2 ≤ 12 * ((cycleClasses G).card : ℝ) + 6*(D:ℝ)*u*m := by
     rw [hu]
@@ -276,6 +277,8 @@ theorem physical_edge_count_integrable (C : Finset (P × L)) (f : P → Finset X
   apply hi.congr
   apply ae_of_all
   intro ω
+  change (1/2:ℝ) * Matrix.trace (sampledAdj C f g ω ^ 2) =
+    (physicalEdgeCount C f g ω : ℝ)
   have he : Matrix.trace (sampledAdj C f g ω ^ 2) =
       2 * (physicalEdgeCount C f g ω : ℝ) := trace_two_edges (physicalGraph C f g ω)
   rw [he]
@@ -304,6 +307,9 @@ theorem expected_sixth_trace_bound (C : Finset (P × L)) (f : P → Finset X)
       _ ≤ _ := h
       _ = _ := by ring
   have h := integral_mono ht (hc.add he) hpoint
+  change (∫ ω, Matrix.trace (sampledAdj C f g ω ^ 6) ∂selectorLaw C) ≤
+    ∫ ω, 24 * cycleCount C f g ω +
+      (72*(D:ℝ)^2) * (physicalEdgeCount C f g ω : ℝ) ∂selectorLaw C at h
   rw [integral_add hc he,integral_const_mul,integral_const_mul,
     physical_edge_expectation C f g hfi hgi hf hg] at h
   calc
