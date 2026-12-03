@@ -11,6 +11,7 @@ open scoped BigOperators
 open Mathlab.GIO003.G6F13A Mathlab.GIO003.G6F13B Mathlab.GIO003.G6F13C1
 
 section Trace
+open scoped Fin.NatCast
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- Build a genuine Mathlib walk by appending one actual edge. -/
@@ -87,7 +88,9 @@ theorem walk_seq_closed (G : SimpleGraph V) {n : ℕ} [NeZero n]
     rw [hz]
     change G.Adj (p.2.val.getVert i.val) (p.2.val.getVert 0)
     rw [SimpleGraph.Walk.getVert_zero]
-    rw [hn, ← hp, SimpleGraph.Walk.getVert_length] at ha
+    have hend : p.2.val.getVert (i.val+1) = p.1 :=
+      p.2.val.getVert_of_length_le (by rw [hp,hn])
+    rw [hend] at ha
     exact ha
 
 def walkToClosed (G : SimpleGraph V) (n : ℕ) [NeZero n]
@@ -144,7 +147,8 @@ theorem walk_to_closed_surjective (G : SimpleGraph V) (n : ℕ) [NeZero n] :
 
 /-- Cardinal equality with actual Mathlib walks, including all
 noninjective walks and every choice of root. -/
-theorem closed_card_walks (G : SimpleGraph V) (n : ℕ) [NeZero n] :
+theorem closed_card_walks (G : SimpleGraph V) [DecidableRel G.Adj]
+    (n : ℕ) [NeZero n] :
     (closedFinset G n).card =
       ∑ u : V, Fintype.card {p : G.Walk u u // p.length = n} := by
   classical
@@ -220,14 +224,17 @@ theorem index6_distinct (p q : Fin 6 × Bool)
   have he : i = k := by
     cases b <;> cases c <;> simpa [index6] using h0
   subst k
+  have hn : i+1 ≠ i-1 := by
+    intro h
+    have hh := congrArg (fun t : Fin 6 => t-i) h
+    have hL : i+1-i = 1 := by abel
+    have hR : i-1-i = -1 := by abel
+    rw [hL,hR] at hh
+    exact (by decide : (1 : Fin 6) ≠ -1) hh
   cases b <;> cases c
   · rfl
-  · change i+1 = i-1 at h1
-    exfalso
-    fin_cases i <;> contradiction
-  · change i-1 = i+1 at h1
-    exfalso
-    fin_cases i <;> decide at h1
+  · exact (hn h1).elim
+  · exact (hn h1.symm).elim
   · rfl
 
 theorem act6_parameter_injective (z : Fin 6 → V) (hz : Function.Injective z) :
@@ -320,6 +327,7 @@ noncomputable def cycleClasses (G : SimpleGraph V) :
 theorem class_card (G : SimpleGraph V) (c : Finset (Fin 6 → V))
     (hc : c ∈ cycleClasses G) : c.card = 12 := by
   classical
+  unfold cycleClasses at hc
   obtain ⟨z,hz,hzc⟩ := Finset.mem_image.mp hc
   rw [← hzc]
   exact orbit_card z ((mem_rooted_six G z).mp hz).2
@@ -331,6 +339,9 @@ theorem classes_disjoint (G : SimpleGraph V) :
   intro c hc d hd hne
   apply Finset.disjoint_left.mpr
   intro w hw hdw
+  change c ∈ cycleClasses G at hc
+  change d ∈ cycleClasses G at hd
+  unfold cycleClasses at hc hd
   obtain ⟨z,hz,hzc⟩ := Finset.mem_image.mp hc
   obtain ⟨t,ht,htd⟩ := Finset.mem_image.mp hd
   rw [← hzc] at hw
@@ -345,11 +356,14 @@ theorem classes_union (G : SimpleGraph V) :
   constructor
   · intro hz
     obtain ⟨c,hc,hzc⟩ := Finset.mem_biUnion.mp hz
+    unfold cycleClasses at hc
     obtain ⟨w,hw,he⟩ := Finset.mem_image.mp hc
     exact orbit_subset_rooted G w hw (by simpa only [id,← he] using hzc)
   · intro hz
-    exact Finset.mem_biUnion.mpr ⟨cycleOrbit z,
-      Finset.mem_image.mpr ⟨z,hz,rfl⟩,self_mem_orbit z⟩
+    have hc : cycleOrbit z ∈ cycleClasses G := by
+      unfold cycleClasses
+      exact Finset.mem_image.mpr ⟨z,hz,rfl⟩
+    exact Finset.mem_biUnion.mpr ⟨cycleOrbit z,hc,self_mem_orbit z⟩
 
 /-- Genuine unoriented cycle count as cardinality of distinct
 rotation/reversal classes of injective cyclic sequences. -/
