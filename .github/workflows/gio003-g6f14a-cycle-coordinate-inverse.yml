@@ -1,0 +1,97 @@
+name: gio003-g6f14a-cycle-coordinate-inverse
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f14a-cycle-coordinate-inverse
+    paths:
+      - 'formal/gio003_f4/Gio003F14A.lean'
+      - 'docs/research/GIO-003-G6F14A-LEAN-CYCLE-COORDINATE-INVERSE.md'
+      - '.github/workflows/gio003-g6f14a-cycle-coordinate-inverse.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F14A.lean'
+      - 'docs/research/GIO-003-G6F14A-LEAN-CYCLE-COORDINATE-INVERSE.md'
+      - '.github/workflows/gio003-g6f14a-cycle-coordinate-inverse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-cycle-coordinate-inverse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F14A.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F14-A theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f14a-elan-init.sh
+          sh /tmp/gio003-f14a-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual selected cycle coordinates and original owner certificate
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F14A.lean | tee gio003-f14a-axioms.log
+          for theorem in \
+            shared_middle_cancel \
+            six_coordinate_injective \
+            cyclic_pair_injective \
+            selected_no_conflict \
+            selected_adj_coordinates_ne \
+            same_owner_two_step \
+            adjacent_owners_distinct \
+            first_return_conflict \
+            second_return_conflict \
+            selected_two_step_no_return \
+            selected_six_coordinates_injective \
+            cycle_owner_exists_unique \
+            cycle_owner_factors_injective \
+            original_six_subset \
+            cycle_original_six_card \
+            cycle_owners_no_conflict \
+            selected_six_original_certificate; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f14a-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f14a-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f14a-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["shared_middle_cancel","six_coordinate_injective","cyclic_pair_injective","selected_no_conflict","selected_adj_coordinates_ne","same_owner_two_step","adjacent_owners_distinct","first_return_conflict","second_return_conflict","selected_two_step_no_return","selected_six_coordinates_injective","cycle_owner_exists_unique","cycle_owner_factors_injective","original_six_subset","cycle_original_six_card","cycle_owners_no_conflict","selected_six_original_certificate"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F14A_CYCLE_COORDINATE_INVERSE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f14a-cycle-coordinate-inverse-kernel-axioms
+          path: formal/gio003_f4/gio003-f14a-axioms.log
+          retention-days: 90
