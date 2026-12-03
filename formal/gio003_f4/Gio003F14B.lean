@@ -69,10 +69,18 @@ theorem six_order_dihedral (s : Fin 6 → Fin 6) (hs : Function.Injective s)
     fin_cases i
     · simp
     · exact h
-    · rw [h2,h]; abel
-    · rw [h3,h2,h]; abel
-    · rw [h4,h3,h2,h]; abel
-    · rw [h5,h4,h3,h2,h]; abel
+    · change s 2 = s 0+2
+      rw [h2,h] <;>
+        simp only [add_assoc] <;> rfl
+    · change s 3 = s 0+3
+      rw [h3,h2,h] <;>
+        simp only [add_assoc] <;> rfl
+    · change s 4 = s 0+4
+      rw [h4,h3,h2,h] <;>
+        simp only [add_assoc] <;> rfl
+    · change s 5 = s 0+5
+      rw [h5,h4,h3,h2,h] <;>
+        simp only [add_assoc] <;> rfl
   · right
     have h2 := backward_forced s hs ha 0 h
     change s 2 = s 1-1 at h2
@@ -86,10 +94,18 @@ theorem six_order_dihedral (s : Fin 6 → Fin 6) (hs : Function.Injective s)
     fin_cases i
     · simp
     · exact h
-    · rw [h2,h]; abel
-    · rw [h3,h2,h]; abel
-    · rw [h4,h3,h2,h]; abel
-    · rw [h5,h4,h3,h2,h]; abel
+    · change s 2 = s 0-2
+      rw [h2,h] <;>
+        simp only [sub_sub,add_assoc] <;> rfl
+    · change s 3 = s 0-3
+      rw [h3,h2,h] <;>
+        simp only [sub_sub,add_assoc] <;> rfl
+    · change s 4 = s 0-4
+      rw [h4,h3,h2,h] <;>
+        simp only [sub_sub,add_assoc] <;> rfl
+    · change s 5 = s 0-5
+      rw [h5,h4,h3,h2,h] <;>
+        simp only [sub_sub,add_assoc] <;> rfl
 
 end Indices
 
@@ -275,7 +291,8 @@ theorem backward_vertices (f : P → Finset X) (g : L → Finset Y)
 
 /-- Global inverse: equality of sixsets determines the same
 unoriented cycle, even across different selector outcomes. -/
-theorem same_flags_same_orbit (f : P → Finset X) (g : L → Finset Y)
+theorem same_flags_same_orbit [Fintype X] [Fintype Y]
+    (f : P → Finset X) (g : L → Finset Y)
     (z w : Fin 6 → X × Y) (o t : Fin 6 → P × L)
     (hz : properLabels f g z o) (hw : properLabels f g w t)
     (he : flagsOf o = flagsOf t) : cycleOrbit z = cycleOrbit w := by
@@ -309,7 +326,8 @@ theorem source_sixset_card (A : Finset (P × L)) (f : P → Finset X)
   rw [← he]
   exact proper_flags_card f g z o hp
 
-theorem source_sixset_unique_orbit (A : Finset (P × L))
+theorem source_sixset_unique_orbit [Fintype X] [Fintype Y]
+    (A : Finset (P × L))
     (f : P → Finset X) (g : L → Finset Y) (S : Finset (P × L))
     (h : S ∈ sourceSixsets A f g) :
     ∃! c : Finset (Fin 6 → X × Y), ∃ (z : Fin 6 → X × Y) (o : Fin 6 → P × L),
