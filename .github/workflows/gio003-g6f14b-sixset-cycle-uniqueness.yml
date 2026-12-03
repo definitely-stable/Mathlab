@@ -1,0 +1,100 @@
+name: gio003-g6f14b-sixset-cycle-uniqueness
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f14b-sixset-cycle-uniqueness
+    paths:
+      - 'formal/gio003_f4/Gio003F14B.lean'
+      - 'docs/research/GIO-003-G6F14B-LEAN-SIXSET-CYCLE-UNIQUENESS.md'
+      - '.github/workflows/gio003-g6f14b-sixset-cycle-uniqueness.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F14B.lean'
+      - 'docs/research/GIO-003-G6F14B-LEAN-SIXSET-CYCLE-UNIQUENESS.md'
+      - '.github/workflows/gio003-g6f14b-sixset-cycle-uniqueness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-sixset-cycle-uniqueness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F14B.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F14-B theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f14b-elan-init.sh
+          sh /tmp/gio003-f14b-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check deterministic sixset inverse and literal source classes
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F14B.lean | tee gio003-f14b-axioms.log
+          for theorem in \
+            six_next_ne \
+            six_skip_ne \
+            forward_forced \
+            backward_forced \
+            six_order_dihedral \
+            pair_overlap_neighbors \
+            common_middle_unique \
+            ordered_pairs_recover \
+            proper_owner_injective \
+            proper_flags_card \
+            same_flags_owner_order \
+            forward_vertices \
+            backward_vertices \
+            same_flags_same_orbit \
+            mem_source_sixsets \
+            source_sixset_card \
+            source_sixset_unique_orbit \
+            selected_proper_labels \
+            selected_original_mem_full \
+            selected_cross_sample_inverse; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f14b-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f14b-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f14b-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["six_next_ne","six_skip_ne","forward_forced","backward_forced","six_order_dihedral","pair_overlap_neighbors","common_middle_unique","ordered_pairs_recover","proper_owner_injective","proper_flags_card","same_flags_owner_order","forward_vertices","backward_vertices","same_flags_same_orbit","mem_source_sixsets","source_sixset_card","source_sixset_unique_orbit","selected_proper_labels","selected_original_mem_full","selected_cross_sample_inverse"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F14B_SIXSET_CYCLE_UNIQUENESS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f14b-sixset-cycle-uniqueness-kernel-axioms
+          path: formal/gio003_f4/gio003-f14b-axioms.log
+          retention-days: 90
