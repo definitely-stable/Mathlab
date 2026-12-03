@@ -6,7 +6,7 @@ No selector, source girth, regularity or PSD premise. -/
 set_option autoImplicit false
 namespace Mathlab.GIO003.G6F15A
 
-open scoped BigOperators
+open scoped BigOperators Classical
 open Mathlab.GIO003.G6F10 Mathlab.GIO003.G6F12B
 open Mathlab.GIO003.G6F13A Mathlab.GIO003.G6F14A
 
@@ -160,10 +160,11 @@ theorem mem_return_middles (C : Finset (P × L)) (f : P → Finset X)
       (v.1 ∈ f a.val.1 ∧ v.1 ∈ f b.val.1) ∧
       (v.2 ∈ g a.val.2 ∧ v.2 ∈ g b.val.2) := by
   classical
-  unfold returnMiddles
-  split_ifs with h
-  · simp [Finset.mem_product, Finset.mem_inter, h]
-  · simp [h]
+  cases side
+  · by_cases h : a.val.2 = b.val.2 <;>
+      simp [returnMiddles, h, Finset.mem_product, Finset.mem_inter]
+  · by_cases h : a.val.1 = b.val.1 <;>
+      simp [returnMiddles, h, Finset.mem_product, Finset.mem_inter]
 
 /-- Actual ordered walks are in bijection with their middle corners
 for fixed original owners. No counting by a surrogate walk graph. -/
@@ -248,7 +249,7 @@ theorem ordered_pair_return_count (C : Finset (P × L)) (f : P → Finset X)
   classical
   by_cases hab : a = b
   · subst b
-    have hn : ¬ (ownerGraph C f g).Adj a a := (ownerGraph C f g).loopless a
+    have hn : ¬ (ownerGraph C f g).Adj a a := fun h => h.1 rfl
     simp [returnMiddles,hf a,hg a,hn]
   · by_cases hp : a.val.1 = b.val.1
     · have hl : a.val.2 ≠ b.val.2 := fun he => hab (Subtype.ext (Prod.ext hp he))
