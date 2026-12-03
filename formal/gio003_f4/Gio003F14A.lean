@@ -72,8 +72,9 @@ theorem selected_no_conflict (C : Finset (P × L))
     (f : P → Finset X) (g : L → Finset Y)
     (ω : Sample (X := X) (Y := Y) C) {a b : Owner C}
     (ha : ownerSelected C f g ω a) (hb : ownerSelected C f g ω b) :
-    ¬ (ownerGraph C f g).Adj a b :=
-  minima_no_conflict (ownerGraph C f g) ω.1 ha.1 hb.1
+    ¬ (ownerGraph C f g).Adj a b := by
+  classical
+  exact minima_no_conflict (ownerGraph C f g) ω.1 ha.1 hb.1
 
 theorem selected_adj_coordinates_ne (C : Finset (P × L))
     (f : P → Finset X) (g : L → Finset Y)
