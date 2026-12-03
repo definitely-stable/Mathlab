@@ -1,0 +1,110 @@
+name: gio003-g6f13c1b-trace-cycle-bridge
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f13c1b-trace-cycle-bridge
+    paths:
+      - 'formal/gio003_f4/Gio003F13C1B.lean'
+      - 'docs/research/GIO-003-G6F13C1B-LEAN-TRACE-CYCLE-BRIDGE.md'
+      - '.github/workflows/gio003-g6f13c1b-trace-cycle-bridge.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F13C1B.lean'
+      - 'docs/research/GIO-003-G6F13C1B-LEAN-TRACE-CYCLE-BRIDGE.md'
+      - '.github/workflows/gio003-g6f13c1b-trace-cycle-bridge.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-trace-cycle-bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F13C1B.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F13-C1b theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f13c1b-elan-init.sh
+          sh /tmp/gio003-f13c1b-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual closed walk trace and cycle classes
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F13C1B.lean | tee gio003-f13c1b-axioms.log
+          for theorem in \
+            prefix_walk_length \
+            prefix_walk_get \
+            fin_cast_val \
+            fin_cast_succ \
+            fin_cast_self \
+            walk_seq_closed \
+            walk_to_closed_injective \
+            walk_to_closed_surjective \
+            closed_card_walks \
+            trace_closed_card \
+            index6_injective \
+            act6_closed \
+            act6_rooted \
+            index6_distinct \
+            act6_parameter_injective \
+            index6_compose \
+            act6_compose \
+            act6_inverse \
+            act6_identity \
+            mem_orbit \
+            self_mem_orbit \
+            orbit_card \
+            orbit_eq_of_mem \
+            orbit_subset_rooted \
+            class_card \
+            classes_disjoint \
+            classes_union \
+            rooted_six_card_exact \
+            trace_six_bound \
+            frozen_selected_trace_six_bound; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f13c1b-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f13c1b-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f13c1b-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["prefix_walk_length","prefix_walk_get","fin_cast_val","fin_cast_succ","fin_cast_self","walk_seq_closed","walk_to_closed_injective","walk_to_closed_surjective","closed_card_walks","trace_closed_card","index6_injective","act6_closed","act6_rooted","index6_distinct","act6_parameter_injective","index6_compose","act6_compose","act6_inverse","act6_identity","mem_orbit","self_mem_orbit","orbit_card","orbit_eq_of_mem","orbit_subset_rooted","class_card","classes_disjoint","classes_union","rooted_six_card_exact","trace_six_bound","frozen_selected_trace_six_bound"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F13C1B_TRACE_CYCLE_BRIDGE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f13c1b-trace-cycle-bridge-kernel-axioms
+          path: formal/gio003_f4/gio003-f13c1b-axioms.log
+          retention-days: 90
