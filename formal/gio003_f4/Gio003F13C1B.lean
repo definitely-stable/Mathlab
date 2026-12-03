@@ -391,6 +391,30 @@ theorem trace_six_bound (G : SimpleGraph V) (color : V → Bool)
 
 end Cycles
 
+section Source
+open Mathlab.GIO003.G6F12B
+
+variable {P L X Y : Type*} [DecidableEq P] [DecidableEq L]
+  [DecidableEq X] [DecidableEq Y] [Fintype X] [Fintype Y]
+
+/-- The bound concerns precisely the random matrix of F13-B, not a
+surrogate graph. The degree cap and coloring are inherited proofs. -/
+theorem frozen_selected_trace_six_bound (I A : Finset (P × L))
+    (f : P → Finset X) (g : L → Finset Y) (D K : ℕ)
+    (ω : Sample (X := X) (Y := Y) (frozenCore I A f g D K)) :
+    let C := frozenCore I A f g D K
+    Matrix.trace (sampledAdj C f g ω ^ 6) ≤
+      12 * ((cycleClasses (physicalGraph C f g ω)).card : ℝ) +
+        6 * (D : ℝ) * Matrix.trace (sampledAdj C f g ω ^ 4) := by
+  dsimp only
+  have h := trace_six_bound (physicalGraph (frozenCore I A f g D K) f g ω)
+    (fun v => Mathlab.GIO003.G6F11.bit (ω.2.1 v.1))
+    (fun h => (physical_graph_two_cuts _ f g ω _ _ h).1)
+    D (frozen_core_degree_bounds I A f g D K ω).2.1
+  exact h
+
+end Source
+
 #print axioms prefix_walk_length
 #print axioms prefix_walk_get
 #print axioms fin_cast_val
@@ -420,5 +444,6 @@ end Cycles
 #print axioms classes_union
 #print axioms rooted_six_card_exact
 #print axioms trace_six_bound
+#print axioms frozen_selected_trace_six_bound
 
 end Mathlab.GIO003.G6F13C1B
