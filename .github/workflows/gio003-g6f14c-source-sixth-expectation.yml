@@ -1,0 +1,95 @@
+name: gio003-g6f14c-source-sixth-expectation
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f14c-source-sixth-expectation
+    paths:
+      - 'formal/gio003_f4/Gio003F14C.lean'
+      - 'docs/research/GIO-003-G6F14C-LEAN-SOURCE-SIXTH-EXPECTATION.md'
+      - '.github/workflows/gio003-g6f14c-source-sixth-expectation.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F14C.lean'
+      - 'docs/research/GIO-003-G6F14C-LEAN-SOURCE-SIXTH-EXPECTATION.md'
+      - '.github/workflows/gio003-g6f14c-source-sixth-expectation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-source-sixth-expectation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F14C.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F14-C theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f14c-elan-init.sh
+          sh /tmp/gio003-f14c-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual source sixth expectation
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F14C.lean | tee gio003-f14c-axioms.log
+          for theorem in \
+            source_witness \
+            representative_spec \
+            representative_proper \
+            selected_representative_orbit \
+            source_cut_measurable \
+            source_cut_probability \
+            source_cut_probability_real \
+            representative_selected_cut \
+            mem_eligible_sources \
+            selected_classes_covered \
+            selected_cycle_count_le \
+            expected_source_cut_count \
+            expected_cycle_source_bound \
+            expected_trace_source_bound \
+            frozen_expected_trace_source_bound; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f14c-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f14c-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f14c-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["source_witness","representative_spec","representative_proper","selected_representative_orbit","source_cut_measurable","source_cut_probability","source_cut_probability_real","representative_selected_cut","mem_eligible_sources","selected_classes_covered","selected_cycle_count_le","expected_source_cut_count","expected_cycle_source_bound","expected_trace_source_bound","frozen_expected_trace_source_bound"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F14C_SOURCE_SIXTH_EXPECTATION
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f14c-source-sixth-expectation-kernel-axioms
+          path: formal/gio003_f4/gio003-f14c-axioms.log
+          retention-days: 90
