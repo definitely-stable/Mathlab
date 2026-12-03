@@ -168,7 +168,12 @@ theorem return_count_sum (C : Finset (P × L)) (f : P → Finset X)
     _ = _ := by
       unfold literalReturns
       rw [Finset.card_eq_sum_ones,Nat.cast_sum,Finset.sum_filter]
-      simp only [Nat.cast_one] <;> rfl
+      simp only [Nat.cast_one]
+      apply Finset.sum_congr rfl
+      intro t _
+      by_cases h : (hostGraph C f g).Adj t.1 t.2.1 ∧
+          (hostGraph C f g).Adj t.2.2 t.2.1 ∧ typedReturn side t.1 t.2.2 <;>
+        simp [term,twoWalkOK,and_assoc,h]
 
 theorem improper_le_typed (C : Finset (P × L)) (f : P → Finset X)
     (g : L → Finset Y) (u w : X × Y) :
@@ -249,7 +254,7 @@ theorem host_trace4_original_bound (C : Finset (P × L)) (f : P → Finset X)
   have hb := improper_square_bound C f g D hD
   rw [hr] at hb
   rw [trace_four_split]
-  exact add_le_add_left hb _
+  exact add_le_add (le_refl _) hb
 
 theorem frozen_host_trace4_original_bound (I A : Finset (P × L))
     (f : P → Finset X) (g : L → Finset Y) (D K : ℕ)
