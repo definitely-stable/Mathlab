@@ -1,0 +1,98 @@
+name: gio003-g6f15b-fourth-moment-decomposition
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f15b-fourth-moment-decomposition
+    paths:
+      - 'formal/gio003_f4/Gio003F15B.lean'
+      - 'research/test_gio_t3f15b_fourth_moment.py'
+      - 'docs/research/GIO-003-G6F15B-LEAN-FOURTH-MOMENT-DECOMPOSITION.md'
+      - '.github/workflows/gio003-g6f15b-fourth-moment-decomposition.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F15B.lean'
+      - 'research/test_gio_t3f15b_fourth_moment.py'
+      - 'docs/research/GIO-003-G6F15B-LEAN-FOURTH-MOMENT-DECOMPOSITION.md'
+      - '.github/workflows/gio003-g6f15b-fourth-moment-decomposition.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-coordinate-returns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F15B.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F15-B theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f15b-elan-init.sh
+          sh /tmp/gio003-f15b-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual original fourth moment
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F15B.lean | tee gio003-f15b-axioms.log
+          for theorem in \
+            proper_seq2_iff \
+            proper_count_mask \
+            endpoint_split \
+            two_count_matrix \
+            two_count_nonneg \
+            two_count_le_degree \
+            improper_count_bounds \
+            return_count_sum \
+            improper_le_typed \
+            improper_mass_bound \
+            trace_four_split \
+            improper_square_bound \
+            host_trace4_original_bound \
+            frozen_host_trace4_original_bound; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f15b-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f15b-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f15b-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["proper_seq2_iff","proper_count_mask","endpoint_split","two_count_matrix","two_count_nonneg","two_count_le_degree","improper_count_bounds","return_count_sum","improper_le_typed","improper_mass_bound","trace_four_split","improper_square_bound","host_trace4_original_bound","frozen_host_trace4_original_bound"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F15B_FOURTH_MOMENT
+      - name: Independent actual closed walks, endpoint counts and historical F3 tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f15b_fourth_moment.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f15b-fourth-moment-decomposition-kernel-axioms
+          path: formal/gio003_f4/gio003-f15b-axioms.log
+          retention-days: 90
