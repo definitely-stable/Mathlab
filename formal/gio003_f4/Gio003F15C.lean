@@ -361,7 +361,8 @@ theorem bad_three_pointwise (C : Finset (P × L)) (f : P → Finset X)
             push_neg at hn
             exact hp (proper_of_no_returns C f g u v w z ⟨h0,h1,h2⟩
               hn.1 hn.2.1 hn.2.2.1 hn.2.2.2.1 hn.2.2.2.2.1 hn.2.2.2.2.2)
-          rcases hb with h | h | h | h | h | h <;> simp [hp,h] <;> positivity
+          rcases hb with h | h | h | h | h | h <;>
+            simp [hp,h] <;> (try split_ifs) <;> norm_num
       · simp [edge,ind,h2]
     · simp [edge,ind,h1]
   · simp [edge,ind,h0]
