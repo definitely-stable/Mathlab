@@ -316,8 +316,8 @@ theorem literal_coordinate_return_identity (C : Finset (P × L))
     literal_returns_card_sum C f g false hfi hgi, ← Finset.sum_add_distrib]
   calc
     _ = ∑ ab : Owner C × Owner C,
-        ((if ab.1 = ab.2 then 8 else 0) +
-         (if (ownerGraph C f g).Adj ab.1 ab.2 then 2 else 0)) := by
+        ((if ab.1 = ab.2 then (8 : ℕ) else 0) +
+         (if (ownerGraph C f g).Adj ab.1 ab.2 then (2 : ℕ) else 0)) := by
       apply Finset.sum_congr rfl
       intro ab _
       rw [owner_walks_card C f g true ab.1 ab.2 hfi hgi hf hg,
@@ -325,9 +325,9 @@ theorem literal_coordinate_return_identity (C : Finset (P × L))
       exact ordered_pair_return_count C f g ab.1 ab.2 hfi hgi hf hg
     _ = _ := by
       rw [Finset.sum_add_distrib, ← Finset.sum_filter, ← Finset.sum_filter]
-      simp only [Finset.sum_const, nsmul_eq_mul]
+      simp only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
       rw [diagonal_owner_card, ← (ownerGraph C f g).two_mul_card_edgeFinset]
-      omega
+      ring
 
 end Source
 #print axioms pair_at_member
