@@ -1,0 +1,98 @@
+name: gio003-g6f15a-coordinate-returns
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f15a-coordinate-returns
+    paths:
+      - 'formal/gio003_f4/Gio003F15A.lean'
+      - 'research/test_gio_t3f15a_coordinate_returns.py'
+      - 'docs/research/GIO-003-G6F15A-LEAN-COORDINATE-RETURNS.md'
+      - '.github/workflows/gio003-g6f15a-coordinate-returns.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F15A.lean'
+      - 'research/test_gio_t3f15a_coordinate_returns.py'
+      - 'docs/research/GIO-003-G6F15A-LEAN-COORDINATE-RETURNS.md'
+      - '.github/workflows/gio003-g6f15a-coordinate-returns.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-coordinate-returns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F15A.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F15-A theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f15a-elan-init.sh
+          sh /tmp/gio003-f15a-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual original coordinate returns
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F15A.lean | tee gio003-f15a-axioms.log
+          for theorem in \
+            pair_at_member \
+            distinct_pair_inter_card \
+            mem_literal_returns \
+            mem_owner_walks \
+            corner_has_edge \
+            opposite_corner_unique \
+            typed_return_iff_factor \
+            mem_return_middles \
+            owner_walks_card \
+            literal_returns_union \
+            literal_returns_card_sum \
+            ordered_pair_return_count \
+            diagonal_owner_card \
+            literal_coordinate_return_identity; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f15a-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f15a-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f15a-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["pair_at_member","distinct_pair_inter_card","mem_literal_returns","mem_owner_walks","corner_has_edge","opposite_corner_unique","typed_return_iff_factor","mem_return_middles","owner_walks_card","literal_returns_union","literal_returns_card_sum","ordered_pair_return_count","diagonal_owner_card","literal_coordinate_return_identity"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F15A_COORDINATE_RETURNS
+      - name: Independent literal return-set and historical counter tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f15a_coordinate_returns.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f15a-coordinate-returns-kernel-axioms
+          path: formal/gio003_f4/gio003-f15a-axioms.log
+          retention-days: 90
