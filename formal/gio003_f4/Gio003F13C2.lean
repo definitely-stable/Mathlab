@@ -1,4 +1,5 @@
 import Gio003F13C1B
+import Gio003F4
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -36,7 +37,7 @@ theorem trace_four_pairing (M : Matrix V V ℝ) (hM : M.IsSymm) :
   intro u _
   apply Finset.sum_congr rfl
   intro v _
-  exact congrArg (fun x : ℝ => M u v * x) ((hM.pow 3).apply v u)
+  exact congrArg (fun x : ℝ => M u v * x) ((hM.pow 3).apply u v)
 
 /-- Cauchy over actual matrix entries, without eigenvalues. -/
 theorem trace_four_cauchy (M : Matrix V V ℝ) (hM : M.IsSymm) :
@@ -113,13 +114,15 @@ theorem trace_six_young_bound (G : SimpleGraph V) (color : V → Bool)
     have hpos' : 0 < Matrix.trace (M ^ 4) + u*m := by linarith
     have hdiff := mul_pos hpos hpos'
     nlinarith only [hdiff,hsq]
+  have hDnon : (0 : ℝ) ≤ 6 * (D : ℝ) := by positivity
   have hb := trace_six_bound G color hc D hD
   have hwalk : u^2 ≤ 12 * ((cycleClasses G).card : ℝ) + 6*(D:ℝ)*u*m := by
     rw [hu]
     calc
       t ≤ 12 * ((cycleClasses G).card : ℝ) + 6*(D:ℝ)*Matrix.trace (M^4) := hb
       _ ≤ 12 * ((cycleClasses G).card : ℝ) + 6*(D:ℝ)*(u*m) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left hfour (by positivity)) _
+        add_le_add (le_refl (12 * ((cycleClasses G).card : ℝ)))
+          (mul_le_mul_of_nonneg_left hfour hDnon)
       _ = _ := by ring
   have hy := Mathlab.GIO003.G6F4.sixth_walk_young u
     ((cycleClasses G).card : ℝ) (D : ℝ) m e hwalk hm
