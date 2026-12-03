@@ -81,9 +81,9 @@ theorem source_cut_measurable (A C : Finset (P × L)) (f : P → Finset X)
 theorem source_cut_probability (A C : Finset (P × L)) (f : P → Finset X)
     (g : L → Finset Y) (S : SourceIndex A f g) :
     selectorLaw C (sourceCutEvent A C f g S) = half ^ 5 * half ^ 5 := by
-  haveI := global_law_is_probability (Owner C)
-  haveI := global_law_is_probability X
-  haveI := global_law_is_probability Y
+  haveI := Mathlab.GIO003.G6F7.global_law_is_probability (Owner C)
+  haveI := Mathlab.GIO003.G6F7.global_law_is_probability X
+  haveI := Mathlab.GIO003.G6F7.global_law_is_probability Y
   have h := representative_proper A f g S
   unfold selectorLaw sourceCutEvent
   rw [Measure.prod_prod, Measure.prod_prod, measure_univ, one_mul,
