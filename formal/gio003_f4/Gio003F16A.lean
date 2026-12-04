@@ -160,7 +160,7 @@ theorem point_row_raw (S : Finset (P × L)) (p : P) :
   classical
   apply Finset.card_bij (fun a _ => a.val)
   · intro a ha
-    exact Finset.mem_filter.mpr ⟨a.property,(mem_row_owners _ _ _).mp ha⟩
+    exact Finset.mem_filter.mpr ⟨a.property,(mem_row_owners (fun b : Owner S => b.val.1) p a).mp ha⟩
   · intro a _ b _ he
     exact Subtype.ext he
   · intro a ha
@@ -172,7 +172,7 @@ theorem line_row_raw (S : Finset (P × L)) (l : L) :
   classical
   apply Finset.card_bij (fun a _ => a.val)
   · intro a ha
-    exact Finset.mem_filter.mpr ⟨a.property,(mem_row_owners _ _ _).mp ha⟩
+    exact Finset.mem_filter.mpr ⟨a.property,(mem_row_owners (fun b : Owner S => b.val.2) l a).mp ha⟩
   · intro a _ b _ he
     exact Subtype.ext he
   · intro a ha
