@@ -1,0 +1,7 @@
+# GIO-003 G6-F16-C — mixed original book Cauchy
+
+Frozen #842 a2144de63f75226c010f94c6f37cb156dce9b325: all four PR gates and specialist push SUCCESS; original jobs #144773148050 and #144773129684 certify 14/14 declarations with standard-only axioms and all three independent tests.
+
+F3 §4. Literal finite index (k,j,x,p), j active CORE, p active FULL, k in both pairs, x in label j erase k. Forget j: (p,x,k), injective by the global pair map and pair cardinality. The image lies in original rows × alphabet × label(p), whose weighted sum is exactly 2*G, not merely a cardinal estimate. Hence F1<=2G. F2<=M*sumK, with M=2*d*(K+1) by F16-A and sumK<=4|A|D by F16-B. Finset Cauchy yields B^2<=16*d*(K+1)*|A|*D*G. Both typed sides, distinct dP=t+1 and dL=s+1. Original collinearity defined literally by a shared original opposite factor in I, not in A or C. Isolated original rows have zero collinearity count, so active original rows suffice. Frozen specialization uses original pruning. No synthetic source completion, independence, ambient Fintype P/L or PSD assumption needed for this slice.
+
+15 candidate Lean declarations. Independent tests compare literal named book key sets with historical F3, weighted image, both sides, 729 ternary masks, deleted-collinearity witness and five genuine GQ/non-GQ cases. Lean B is the exact weighted index sum; the formal cardinality bridge to literal named book keys and distinct-triple injection are next F16-D, not claimed accepted here. PENDING exact-head hosted CI. No parent/main mutation or full T3 claim.

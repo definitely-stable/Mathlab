@@ -1,0 +1,99 @@
+name: gio003-g6f16c-mixed-book-cauchy
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f16c-mixed-book-cauchy
+    paths:
+      - 'formal/gio003_f4/Gio003F16C.lean'
+      - 'research/test_gio_t3f16c_mixed_book_cauchy.py'
+      - 'docs/research/GIO-003-G6F16C-LEAN-MIXED-BOOK-CAUCHY.md'
+      - '.github/workflows/gio003-g6f16c-mixed-book-cauchy.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F16C.lean'
+      - 'research/test_gio_t3f16c_mixed_book_cauchy.py'
+      - 'docs/research/GIO-003-G6F16C-LEAN-MIXED-BOOK-CAUCHY.md'
+      - '.github/workflows/gio003-g6f16c-mixed-book-cauchy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-mixed-book-cauchy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F16C.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F16-C theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f16c-elan-init.sh
+          sh /tmp/gio003-f16c-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual mixed book Cauchy bounds
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C 16A 16B; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F16C.lean | tee gio003-f16c-axioms.log
+          for theorem in \
+            mem_book_indices \
+            sum_book_indices \
+            index_pair_label \
+            forget_core_inj \
+            gram_target_sum \
+            first_factor_bound \
+            second_factor_bound \
+            weighted_book_bound \
+            mem_points \
+            mem_lines \
+            point_kernel_index_sum \
+            line_kernel_index_sum \
+            point_book_bound \
+            line_book_bound \
+            frozen_both_book_bounds; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f16c-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f16c-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f16c-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["mem_book_indices","sum_book_indices","index_pair_label","forget_core_inj","gram_target_sum","first_factor_bound","second_factor_bound","weighted_book_bound","mem_points","mem_lines","point_kernel_index_sum","line_kernel_index_sum","point_book_bound","line_book_bound","frozen_both_book_bounds"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F16C_MIXED_BOOK_CAUCHY
+      - name: Independent weighted source book and exact key tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f16c_mixed_book_cauchy.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f16c-mixed-book-cauchy-kernel-axioms
+          path: formal/gio003_f4/gio003-f16c-axioms.log
+          retention-days: 90
