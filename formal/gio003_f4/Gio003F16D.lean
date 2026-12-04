@@ -175,9 +175,15 @@ theorem point_witness_has_key (I A C : Finset (P × L)) (f : P → Finset X)
     · change q ∈ (points I).filter (fun q => pointCollinear I a.val.1 q ∧ t.1.1 ∈ f q)
       exact Finset.mem_filter.mpr ⟨hq,hcol,by rw [hq1]; simp⟩
     · apply (mem_point_layer _ _ _ _ _).mpr
-      exact ⟨rfl,by rw [ha2]; simp⟩
+      refine ⟨rfl,?_⟩
+      change t.1.2 ∈ g a.val.2
+      rw [ha2]
+      simp
     · apply (mem_point_layer _ _ _ _ _).mpr
-      exact ⟨rfl,by rw [hb2]; simp⟩
+      refine ⟨rfl,?_⟩
+      change t.1.2 ∈ g b.val.2
+      rw [hb2]
+      simp
   · exact ⟨rfl,rfl,hy,hqx,hqy,hb2,hq1,ha2⟩
 
 theorem point_witness_triples_bound (I A C : Finset (P × L)) (f : P → Finset X)
@@ -241,9 +247,15 @@ theorem line_witness_has_key (I A C : Finset (P × L)) (f : P → Finset X)
     · change q ∈ (lines I).filter (fun q => lineCollinear I a.val.2 q ∧ t.1.1 ∈ g q)
       exact Finset.mem_filter.mpr ⟨hq,hcol,by rw [hq1]; simp⟩
     · apply (mem_line_layer _ _ _ _ _).mpr
-      exact ⟨rfl,by rw [ha2]; simp⟩
+      refine ⟨rfl,?_⟩
+      change t.1.2 ∈ f a.val.1
+      rw [ha2]
+      simp
     · apply (mem_line_layer _ _ _ _ _).mpr
-      exact ⟨rfl,by rw [hb2]; simp⟩
+      refine ⟨rfl,?_⟩
+      change t.1.2 ∈ f b.val.1
+      rw [hb2]
+      simp
   · exact ⟨rfl,rfl,hy,hqx,hqy,hb2,hq1,ha2⟩
 
 theorem line_witness_triples_bound (I A C : Finset (P × L)) (f : P → Finset X)

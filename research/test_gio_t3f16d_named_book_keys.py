@@ -84,6 +84,15 @@ class TestNamedKeys(unittest.TestCase):
         key=(2,0,1,1,0,2,3,0)
         self.assertIn(key,keys)
         self.assertEqual(recover(key,flags,f,g),((0,0),(1,1),(3,3)))
+        # The witness is not merely an abstract key: check the actual
+        # residual edges and the three original, FULL-only projection flags.
+        for a,b,owner_id in zip(((0,0),(1,1),(2,2)),((1,1),(2,2),(3,3)),(3,4,5)):
+            p,l=flags[owner_id]
+            self.assertEqual({a[0],b[0]},set(f[p]))
+            self.assertEqual({a[1],b[1]},set(g[l]))
+            self.assertIn(owner_id,C)
+        self.assertEqual([flags[i] for i in (0,1,2)],[(0,0),(1,0),(1,1)])
+        self.assertTrue({0,1,2}<=A-C)
         self.assertNotIn(key,audit(flags,f,g,C,C,"point")[-1])
         self.assertNotIn(key,audit(flags,f,g,A-{2},C,"point")[-1])
 
