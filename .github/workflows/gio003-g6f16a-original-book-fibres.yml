@@ -1,0 +1,102 @@
+name: gio003-g6f16a-original-book-fibres
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f16a-original-book-fibres
+    paths:
+      - 'formal/gio003_f4/Gio003F16A.lean'
+      - 'research/test_gio_t3f16a_original_book_fibres.py'
+      - 'docs/research/GIO-003-G6F16A-LEAN-ORIGINAL-BOOK-FIBRES.md'
+      - '.github/workflows/gio003-g6f16a-original-book-fibres.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F16A.lean'
+      - 'research/test_gio_t3f16a_original_book_fibres.py'
+      - 'docs/research/GIO-003-G6F16A-LEAN-ORIGINAL-BOOK-FIBRES.md'
+      - '.github/workflows/gio003-g6f16a-original-book-fibres.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-original-book-fibres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F16A.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F16-A theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f16a-elan-init.sh
+          sh /tmp/gio003-f16a-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check actual original FULL/CORE fibre caps
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F16A.lean | tee gio003-f16a-axioms.log
+          for theorem in \
+            mem_row_owners \
+            mem_row_layer \
+            row_layer_sum \
+            clique_card_le_cap \
+            mixed_kernel_cap \
+            mem_point_layer \
+            mem_line_layer \
+            point_layer_raw \
+            line_layer_raw \
+            point_row_raw \
+            line_row_raw \
+            point_full_row_sum \
+            line_full_row_sum \
+            point_core_layer_cap \
+            line_core_layer_cap \
+            point_kernel_cap \
+            line_kernel_cap \
+            frozen_both_kernel_caps; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f16a-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f16a-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f16a-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["mem_row_owners","mem_row_layer","row_layer_sum","clique_card_le_cap","mixed_kernel_cap","mem_point_layer","mem_line_layer","point_layer_raw","line_layer_raw","point_row_raw","line_row_raw","point_full_row_sum","line_full_row_sum","point_core_layer_cap","line_core_layer_cap","point_kernel_cap","line_kernel_cap","frozen_both_kernel_caps"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F16A_ORIGINAL_BOOK_FIBRES
+      - name: Independent original layer and mixed kernel tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f16a_original_book_fibres.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f16a-original-book-fibres-kernel-axioms
+          path: formal/gio003_f4/gio003-f16a-axioms.log
+          retention-days: 90
