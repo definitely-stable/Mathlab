@@ -1,0 +1,103 @@
+name: gio003-g6f16e2-four-inner-blockers
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f16e2-four-inner-blockers
+    paths:
+      - 'formal/gio003_f4/Gio003F16E2.lean'
+      - 'research/test_gio_t3f16e2_four_inner_blockers.py'
+      - 'docs/research/GIO-003-G6F16E2-LEAN-FOUR-INNER-BLOCKERS.md'
+      - '.github/workflows/gio003-g6f16e2-four-inner-blockers.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F16E2.lean'
+      - 'research/test_gio_t3f16e2_four_inner_blockers.py'
+      - 'docs/research/GIO-003-G6F16E2-LEAN-FOUR-INNER-BLOCKERS.md'
+      - '.github/workflows/gio003-g6f16e2-four-inner-blockers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-four-inner-blockers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F16E2.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F16-E2 theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f16e2-elan-init.sh
+          sh /tmp/gio003-f16e2-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check literal four inner blockers and LOW gate
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C 16A 16B 16C 16D 16E1; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F16E2.lean | tee gio003-f16e2-axioms.log
+          for theorem in \
+            reverse_walk_involutive \
+            reverse_walk_card \
+            literal_four_union_bound \
+            clean_projection_reverse \
+            proper_reverse_forward \
+            proper_reverse \
+            point_reverse_predicate \
+            line_reverse_predicate \
+            point_reverse_card \
+            line_reverse_card \
+            second_point_walk_bound \
+            second_line_walk_bound \
+            any_inner_iff \
+            any_inner_card \
+            blocker_eighth \
+            book_fourth_certificate \
+            nonneg_square_order \
+            eighth_order \
+            four_blocker_low_gate; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f16e2-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f16e2-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f16e2-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["reverse_walk_involutive","reverse_walk_card","literal_four_union_bound","clean_projection_reverse","proper_reverse_forward","proper_reverse","point_reverse_predicate","line_reverse_predicate","point_reverse_card","line_reverse_card","second_point_walk_bound","second_line_walk_bound","any_inner_iff","any_inner_card","blocker_eighth","book_fourth_certificate","nonneg_square_order","eighth_order","four_blocker_low_gate"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F16E2_FOUR_INNER_BLOCKERS
+      - name: Independent literal walk multiplicity and original blocker tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f16e2_four_inner_blockers.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f16e2-four-inner-blockers-kernel-axioms
+          path: formal/gio003_f4/gio003-f16e2-axioms.log
+          retention-days: 90
