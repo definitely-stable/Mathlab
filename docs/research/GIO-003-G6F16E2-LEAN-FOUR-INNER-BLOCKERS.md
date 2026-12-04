@@ -1,0 +1,9 @@
+# GIO-003 G6-F16-E2 — four inner blockers and root-free LOW gate
+
+Frozen [#845](https://github.com/definitely-stable/Mathlab/pull/845) exact HEAD `b34146f490cc683fabb1d69f682839078de3a8ce`. All five gates SUCCESS; [kernel job 145118230850](https://github.com/definitely-stable/Mathlab/actions/runs/47355338716/job/145118230850) verifies all 16 declarations with only standard axioms and all three tests.
+
+F3 §4 and §7. Reverse actual directed walks ((u,v,z),w) -> ((z,w,u),v), an involution, preserving original FULL anchor membership and proper typed CORE walks. The same source projection works in either orientation; no fresh projection choice is needed. The second-inner predicates and both exact cardinal identities follow. Any-inner is an existential over a single clean projection and a disjunction; it is exactly the union of the four classes, not an assertion of disjointness. Hence N <= 2 I_x1 + 2 I_y1.
+
+The scalar certificate uses nonnegative real variables and integer exponents only. From B² <= c r^6 G, G² <= G0² r^11 and c G0 <= BK² obtain B^4 <= BK^4 r^23. From i² <= B D Q, D <= T r and Q <= L4 r^5 obtain i^8 <= BK^4 T^4 L4^4 r^47. The exact gate 4^8 BK^4 T^4 L4^4 <= eps^8 r implies N <= eps r^6 when both first-inner bounds hold. This is equivalent to the F3 sufficient loss estimate without real fractional exponent elaboration or rounding. The chosen integer F3 constant 4 ceil_sqrt(BK T L4) is at least the required fourth-position coefficient. The source-to-scalar cap specialization and LOW endpoint/producer assembly remain follow-up obligations; no full T3 claim.
+
+19 candidate declarations, strict hosted axiom ledger; independent exhaustive small graphs, historical actual four-position oracles, exact arithmetic boundary. PENDING exact-head hosted CI. No parent/main mutation.
