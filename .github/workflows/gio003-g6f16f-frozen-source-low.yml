@@ -60,6 +60,7 @@ jobs:
             proper_two_energy_cap \
             source_trace_four_cap \
             source_both_book_fourth \
+            inner_low_from_caps \
             frozen_inner_low; do
             grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f16f-axioms.log
           done
@@ -71,7 +72,7 @@ jobs:
           from pathlib import Path
           lines = Path("gio003-f16f-axioms.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = set(["source_book_scale","source_book_scale_fourth","trace_budget_scalar","proper_two_energy_cap","source_trace_four_cap","source_both_book_fourth","frozen_inner_low"])
+          expected = set(["source_book_scale","source_book_scale_fourth","trace_budget_scalar","proper_two_energy_cap","source_trace_four_cap","source_both_book_fourth","inner_low_from_caps","frozen_inner_low"])
           found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
           for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
               found.add(name.rsplit(".", 1)[-1])

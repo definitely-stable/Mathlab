@@ -153,10 +153,49 @@ theorem source_both_book_fourth (I A C : Finset (P × L)) (f : P → Finset X)
       (by positivity) (by positivity) (by positivity) (by positivity) (by positivity)
       (by positivity) hb hn hT hG0 hBK hr hl hdL hcard hcap hGL hBKcap
 
+/-- Apply the audited scalar gate to literal walk counts on an abstract
+CORE. This keeps normalization of the frozen filter out of cast and
+arithmetic tactics. -/
+set_option maxHeartbeats 800000 in
+theorem inner_low_from_caps (I A C : Finset (P × L)) (f : P → Finset X)
+    (g : L → Finset Y) (hAI : A ⊆ I) (D : ℕ)
+    (hD : ∀ v, degreeN (hostGraph C f g) v ≤ D)
+    (BK T L4 eps r : ℝ)
+    (hBK : 0 ≤ BK) (hT : 0 ≤ T) (hL4 : 0 ≤ L4)
+    (he : 0 ≤ eps) (hr : 0 ≤ r)
+    (hBP : (pointBook I A C f g:ℝ)^4 ≤ BK^4*r^23)
+    (hBL : (lineBook I A C f g:ℝ)^4 ≤ BK^4*r^23)
+    (hcap : (D:ℝ) ≤ T*r)
+    (hQ : Matrix.trace (realAdj (hostGraph C f g)^4) ≤ L4*r^5)
+    (hgate : 4^8*BK^4*T^4*L4^4 ≤ eps^8*r) :
+    ((literalWalks (hostGraph C f g) (anyInner A C f g)).card:ℝ) ≤ eps*r^6 := by
+  classical
+  have hQ0 : 0 ≤ Matrix.trace (realAdj (hostGraph C f g)^4) := by
+    exact even_trace_nonneg (realAdj (hostGraph C f g))
+      (real_adj_symm (hostGraph C f g)) 2
+  let x : ℝ := (literalWalks (hostGraph C f g) (firstPoint A C f g)).card
+  let y : ℝ := (literalWalks (hostGraph C f g) (firstLine A C f g)).card
+  let N : ℝ := (literalWalks (hostGraph C f g) (anyInner A C f g)).card
+  have hx : 0 ≤ x := by exact Nat.cast_nonneg _
+  have hy : 0 ≤ y := by exact Nat.cast_nonneg _
+  have hNN : 0 ≤ N := by exact Nat.cast_nonneg _
+  have hU : N ≤ 2*x+2*y := by
+    exact_mod_cast any_inner_card A C f g
+  have hX : x^8 ≤ BK^4*T^4*L4^4*r^47 :=
+    blocker_eighth x (pointBook I A C f g:ℝ) (D:ℝ) _ BK T L4 r
+      hx (by positivity) (by positivity) hQ0 hBK hT hL4 hr
+      (first_point_walk_bound I A C f g hAI D hD) hBP hcap hQ
+  have hY : y^8 ≤ BK^4*T^4*L4^4*r^47 :=
+    blocker_eighth y (lineBook I A C f g:ℝ) (D:ℝ) _ BK T L4 r
+      hy (by positivity) (by positivity) hQ0 hBK hT hL4 hr
+      (first_line_walk_bound I A C f g hAI D hD) hBL hcap hQ
+  exact four_blocker_low_gate N x y BK T L4 eps r hNN hx hy he hr hU hX hY hgate
+
 /-- Assemble the accepted literal source books, trace bound and
 four-position union on the frozen original LOW core. The Gram,
 selected fourth moment and original size/conflict budgets are explicit
 inputs; no derived book or unselected trace bound is assumed. -/
+set_option maxHeartbeats 800000 in
 theorem frozen_inner_low (I A : Finset (P × L)) (f : P → Finset X)
     (g : L → Finset Y) (hAI : A ⊆ I) (dP dL D K : ℕ)
     (hP : ∀ p : P, (I.filter (fun a => a.1 = p)).card ≤ dP)
@@ -199,27 +238,8 @@ theorem frozen_inner_low (I A : Finset (P × L)) (f : P → Finset X)
     hdP hdL hN hcap hGP hGL hBKcap
   have hQ := source_trace_four_cap C f g D K hfC hgC hfi hgi hD hK
     n0 J0 T E4 L4 r hn hj hT hr hc hJ hcap hE4 hLcap
-  have hQ0 : 0 ≤ Matrix.trace (realAdj (hostGraph C f g)^4) := by
-    rw [← common_energy_trace C f g]
-    positivity
-  let x : ℝ := (literalWalks (hostGraph C f g) (firstPoint A C f g)).card
-  let y : ℝ := (literalWalks (hostGraph C f g) (firstLine A C f g)).card
-  let N : ℝ := (literalWalks (hostGraph C f g) (anyInner A C f g)).card
-  have hx : 0 ≤ x := by dsimp [x]; positivity
-  have hy : 0 ≤ y := by dsimp [y]; positivity
-  have hNN : 0 ≤ N := by dsimp [N]; positivity
-  have hU : N ≤ 2*x+2*y := by
-    dsimp [N,x,y]
-    exact_mod_cast any_inner_card A C f g
-  have hX : x^8 ≤ BK^4*T^4*L4^4*r^47 :=
-    blocker_eighth x (pointBook I A C f g:ℝ) (D:ℝ) _ BK T L4 r
-      hx (by positivity) (by positivity) hQ0 hBK hT hL4 hr
-      (first_point_walk_bound I A C f g hAI D hD) hBP hcap hQ
-  have hY : y^8 ≤ BK^4*T^4*L4^4*r^47 :=
-    blocker_eighth y (lineBook I A C f g:ℝ) (D:ℝ) _ BK T L4 r
-      hy (by positivity) (by positivity) hQ0 hBK hT hL4 hr
-      (first_line_walk_bound I A C f g hAI D hD) hBL hcap hQ
-  exact four_blocker_low_gate N x y BK T L4 eps r hNN hx hy he hr hU hX hY hgate
+  exact inner_low_from_caps I A C f g hAI D hD BK T L4 eps r
+    hBK hT hL4 he hr hBP hBL hcap hQ hgate
 
 end Source
 
@@ -229,5 +249,6 @@ end Source
 #print axioms proper_two_energy_cap
 #print axioms source_trace_four_cap
 #print axioms source_both_book_fourth
+#print axioms inner_low_from_caps
 #print axioms frozen_inner_low
 end Mathlab.GIO003.G6F16F
