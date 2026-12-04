@@ -36,7 +36,7 @@ theorem corner_layer_row_sum (row : V → U) (lab : V → Finset Y)
   rw [Finset.sum_card_fiberwise_eq_card_filter W R row]
   congr 1
   ext a
-  simp [R,W,activeRows,cornerLayer]
+  simp [R,W,activeRows,cornerLayer,and_comm]
 
 end Generic
 
@@ -75,7 +75,6 @@ theorem oriented_kernel_sum_factor (RA RC : Finset U)
       obtain ⟨hjC,hk⟩ := Finset.mem_filter.mp hj
       have hh : ((label j).erase k).card = 1 := by
         rw [Finset.card_erase_of_mem hk,hC j hjC]
-        decide
       simp [Finset.sum_const,hh]
     _ = ∑ j ∈ J, ∑ p ∈ P, ∑ y : Y, a p y * c j y := rfl
     _ = ∑ j ∈ J, ∑ y : Y, ∑ p ∈ P, a p y * c j y := by
@@ -166,7 +165,9 @@ theorem corner_total (S : Finset (P × L)) (f : P → Finset X)
           (f a.val.1).product (g a.val.2) := by
         ext z
         simp [Finset.mem_product]
-      rw [← Finset.sum_filter,he,← Finset.card_eq_sum_ones,Finset.card_product,hf a,hg a]
+      rw [← Finset.sum_filter,he,← Finset.card_eq_sum_ones]
+      change ((f a.val.1) ×ˢ (g a.val.2)).card = 4
+      rw [Finset.card_product,hf a,hg a]
     _ = _ := by simp [Fintype.card_coe,Nat.mul_comm]
 
 theorem host_degree_total (S : Finset (P × L)) (f : P → Finset X)
@@ -208,7 +209,7 @@ theorem theta_degree_bound (A C : Finset (P × L)) (f : P → Finset X)
       apply Finset.sum_le_sum
       intro z _
       exact Nat.mul_le_mul_left _ (hD z)
-    _ = _ := by rw [Finset.sum_mul,host_degree_total A f g hfi hgi hfA hgA]
+    _ = _ := by rw [← Finset.sum_mul,host_degree_total A f g hfi hgi hfA hgA]
 
 noncomputable def pointIndexSum (A C : Finset (P × L)) (f : P → Finset X)
     (g : L → Finset Y) : ℕ :=
@@ -235,7 +236,7 @@ theorem line_corner_rows (S : Finset (P × L)) (f : P → Finset X)
     (∑ l ∈ (activeRows (fun a : Owner S => a.val.2)).filter (fun l => y ∈ g l),
       (lineLayer S f l x).card) = (cornerOwners S f g (x,y)).card := by
   have he := corner_layer_row_sum (fun a : Owner S => a.val.2) (fun a => f a.val.1) g y x
-  change _ = _ at he
+  unfold lineLayer
   rw [he]
   congr 1
   ext a
