@@ -1,0 +1,7 @@
+# GIO-003 G6-F16-A — original FULL/CORE book fibres
+
+Frozen parent #840 bb119dae6d916b2912afa5c84b518df6cafb9662: all four PR gates and specialist push SUCCESS. Original kernel jobs #144520171143 and #144520127406 certify all 18 F15-C declarations with only standard axioms and four independent tests.
+
+F3 §4, first source book step. For actual retained named owners S, pointLayer S g p y filters original flags at point p with y in their line pair. lineLayer S f l x is the independent dual. Explicit card bijections to raw original finset filters. Pair-card-two yields exact row sum 2*row cardinality. A subset I transfers the original row cap dP=t+1 or dL=s+1 without completion. A CORE layer is a clique in the actual ownerGraph: use the same-point/shared-y clause or same-line/shared-x clause; a nonempty clique lies in a closed neighbourhood, so card<=K+1. Mixed kernel is sum_y R_A(p,y)R_C(j,y), bounded by 2*dP*(K+1); dual uses dL. Frozen specialization retains FULL A and uses original I pruning for C. No source girth, global injectivity or PSD needed here; later corner identity and book inverse do require additional hypotheses. No equality A=C assumed.
+
+18 candidate Lean declarations. Independent tests: 729 three-state source masks (deleted/FULL-only/CORE), unequal point and line degree, strict mixed-versus-CORE-only counterexample, five actual GQ/non-GQ cases. PENDING exact-head hosted CI. Next F16-B: actual mixed corner identity, then Cauchy and distinct triple injection. No full T3, merge, or parent mutation.
