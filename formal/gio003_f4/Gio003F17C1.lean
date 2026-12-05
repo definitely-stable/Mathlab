@@ -265,7 +265,7 @@ theorem gram_scale_square (G V k theta O mu a v0 k0 theta0 j0 b a0 G0 r u : ℝ)
           2*((b+1)*r)*(v0*r^3)*(a0*r*u) := by gcongr
       _ = (2*v0*k0+2*theta0*j0)*r^5+2*(b+1)*v0*a0*r^5*u := by ring
       _ ≤ (2*v0*k0+2*theta0*j0)*r^5*u+2*(b+1)*v0*a0*r^5*u :=
-        add_le_add_right hfirst _
+        add_le_add hfirst le_rfl
       _ = (2*v0*k0+2*theta0*j0+2*(b+1)*v0*a0)*r^5*u := by ring
       _ ≤ G0*r^5*u := by gcongr
   calc
