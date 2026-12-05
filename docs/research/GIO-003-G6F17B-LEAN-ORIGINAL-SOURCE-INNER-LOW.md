@@ -1,0 +1,9 @@
+# GIO-003 G6-F17-B — original-source LOW inner integration
+
+Frozen [#848](https://github.com/definitely-stable/Mathlab/pull/848) exact HEAD `134db665e38511d9009e4b601d47bc37ee776f4f`, all five gates SUCCESS. [Specialist kernel job 145669859496](https://github.com/definitely-stable/Mathlab/actions/runs/47518674129/job/145669859496) certifies ten standard-only declarations and three tests.
+
+F17-B closes two derived hypotheses of F16-F. Original ownerLift is injective and preserves adjacency; sum the already proved degree monotonicity over original owner IDs and use the exact simple-graph degree-sum identity. Thus e(J_C)<=e(J_I), without recomputing a new conflict relation after pruning. Compose the original conflict cap and F17-A frozen_selected_fourth_cap with the unchanged accepted frozen_inner_low. The new theorem needs neither a selected fourth trace nor a CORE conflict-edge budget as an input.
+
+F3 §8 coefficient U=4 ceil_sqrt(BK*T*L4) satisfies 16*BK*T*L4<=U². The fixed threshold inequality U^8<=eps^8*r0 implies the exact fourth-blocker gate for every r>=r0. The final wrapper uses this sufficient certificate, with no numerical roots and no dependence of U or r0 on the selected sample. It does not construct all F3 constants from geometry, and the original source Gram budgets, original conflict cap, literal FULL sixset cap, and source row/size constraints remain explicit. Formal equivalence to historical D6 and endpoint/producer assembly remain open; no full LOW or T3 claim.
+
+Five candidate Lean declarations, strict hosted axiom ledger; independent exhaustive 729 ternary masks, actual historical frozen source losses and exact rational threshold boundaries. Historical tests use the executable rainbow DFS count as an oracle only. Pending exact-head CI. No parent/main mutation.
