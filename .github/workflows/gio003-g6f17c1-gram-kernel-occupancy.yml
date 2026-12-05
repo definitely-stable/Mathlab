@@ -1,0 +1,98 @@
+name: gio003-g6f17c1-gram-kernel-occupancy
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f17c1-gram-kernel-occupancy
+    paths:
+      - 'formal/gio003_f4/Gio003F17C1.lean'
+      - 'research/test_gio_t3f17c1_gram_kernel_occupancy.py'
+      - 'docs/research/GIO-003-G6F17C1-LEAN-GRAM-KERNEL-OCCUPANCY.md'
+      - '.github/workflows/gio003-g6f17c1-gram-kernel-occupancy.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F17C1.lean'
+      - 'research/test_gio_t3f17c1_gram_kernel_occupancy.py'
+      - 'docs/research/GIO-003-G6F17C1-LEAN-GRAM-KERNEL-OCCUPANCY.md'
+      - '.github/workflows/gio003-g6f17c1-gram-kernel-occupancy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-gram-kernel-occupancy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F17C1.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F17-C1 theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f17c1-elan-init.sh
+          sh /tmp/gio003-f17c1-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check original Gram kernel and occupancy
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C 16A 16B 16C 16D 16E1 16E2 16F 17A 17B; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F17C1.lean | tee gio003-f17c1-axioms.log
+          for theorem in \
+            row_count_cast \
+            finite_square_kernel \
+            gram_kernel_identity \
+            fiber_mass_card \
+            label_mass \
+            fiber_mass_total \
+            fiber_pair_card_cap \
+            fiber_square_cap \
+            diag_mass \
+            all_pair_mass \
+            gram_from_kernel_envelope \
+            gram_scale_square \
+            point_gram_kernel_cap \
+            line_gram_kernel_cap; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f17c1-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f17c1-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f17c1-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["row_count_cast","finite_square_kernel","gram_kernel_identity","fiber_mass_card","label_mass","fiber_mass_total","fiber_pair_card_cap","fiber_square_cap","diag_mass","all_pair_mass","gram_from_kernel_envelope","gram_scale_square","point_gram_kernel_cap","line_gram_kernel_cap"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F17C1_GRAM_KERNEL_OCCUPANCY
+      - name: Independent Gram kernel and exact scaling tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f17c1_gram_kernel_occupancy.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f17c1-gram-kernel-occupancy-kernel-axioms
+          path: formal/gio003_f4/gio003-f17c1-axioms.log
+          retention-days: 90
