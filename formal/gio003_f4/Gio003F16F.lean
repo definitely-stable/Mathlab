@@ -153,7 +153,7 @@ theorem source_both_book_fourth (I A C : Finset (P × L)) (f : P → Finset X)
       (by positivity) (by positivity) (by positivity) (by positivity) (by positivity)
       (by positivity) hb hn hT hG0 hBK hr hl hdL hcard hcap hGL hBKcap
 
-/-- Apply the audited scalar gate to literal walk counts on an abstract
+/- Apply the audited scalar gate to literal walk counts on an abstract
 CORE. This keeps normalization of the frozen filter out of cast and
 arithmetic tactics. -/
 set_option maxHeartbeats 800000 in
@@ -180,6 +180,9 @@ theorem inner_low_from_caps (I A C : Finset (P × L)) (f : P → Finset X)
   have hy : 0 ≤ y := by exact Nat.cast_nonneg _
   have hNN : 0 ≤ N := by exact Nat.cast_nonneg _
   have hU : N ≤ 2*x+2*y := by
+    change ((literalWalks (hostGraph C f g) (anyInner A C f g)).card:ℝ) ≤
+      2*((literalWalks (hostGraph C f g) (firstPoint A C f g)).card:ℝ) +
+      2*((literalWalks (hostGraph C f g) (firstLine A C f g)).card:ℝ)
     exact_mod_cast any_inner_card A C f g
   have hX : x^8 ≤ BK^4*T^4*L4^4*r^47 :=
     blocker_eighth x (pointBook I A C f g:ℝ) (D:ℝ) _ BK T L4 r
@@ -191,7 +194,7 @@ theorem inner_low_from_caps (I A C : Finset (P × L)) (f : P → Finset X)
       (first_line_walk_bound I A C f g hAI D hD) hBL hcap hQ
   exact four_blocker_low_gate N x y BK T L4 eps r hNN hx hy he hr hU hX hY hgate
 
-/-- Assemble the accepted literal source books, trace bound and
+/- Assemble the accepted literal source books, trace bound and
 four-position union on the frozen original LOW core. The Gram,
 selected fourth moment and original size/conflict budgets are explicit
 inputs; no derived book or unselected trace bound is assumed. -/
