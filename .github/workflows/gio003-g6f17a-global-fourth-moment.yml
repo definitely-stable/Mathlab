@@ -1,0 +1,94 @@
+name: gio003-g6f17a-global-fourth-moment
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f17a-global-fourth-moment
+    paths:
+      - 'formal/gio003_f4/Gio003F17A.lean'
+      - 'research/test_gio_t3f17a_global_fourth_moment.py'
+      - 'docs/research/GIO-003-G6F17A-LEAN-GLOBAL-FOURTH-MOMENT.md'
+      - '.github/workflows/gio003-g6f17a-global-fourth-moment.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F17A.lean'
+      - 'research/test_gio_t3f17a_global_fourth_moment.py'
+      - 'docs/research/GIO-003-G6F17A-LEAN-GLOBAL-FOURTH-MOMENT.md'
+      - '.github/workflows/gio003-g6f17a-global-fourth-moment.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-global-fourth-moment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F17A.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F17-A theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f17a-elan-init.sh
+          sh /tmp/gio003-f17a-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check global selected fourth moment
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C 16A 16B 16C 16D 16E1 16E2 16F; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F17A.lean | tee gio003-f17a-axioms.log
+          for theorem in \
+            pointwise_quadratic \
+            quadratic_implies_square \
+            integrated_moment_cauchy \
+            selected_even_nonneg \
+            selected_moment_cauchy \
+            selected_second_exact \
+            core_weight_budget \
+            selected_source_moment_caps \
+            selected_fourth_source_cap \
+            frozen_selected_fourth_cap; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f17a-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f17a-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f17a-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["pointwise_quadratic","quadratic_implies_square","integrated_moment_cauchy","selected_even_nonneg","selected_moment_cauchy","selected_second_exact","core_weight_budget","selected_source_moment_caps","selected_fourth_source_cap","frozen_selected_fourth_cap"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F17A_GLOBAL_FOURTH_MOMENT
+      - name: Independent exact global selector moment tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f17a_global_fourth_moment.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f17a-global-fourth-moment-kernel-axioms
+          path: formal/gio003_f4/gio003-f17a-axioms.log
+          retention-days: 90
