@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-incremental — exact prefix extension and full W33/W34 witnesses
+
+[Prefix extension theorem and native exact search/independent verifier](FRONTIER-2026-C3-INCREMENTAL.md) · [machine method card](frontier-2026-c3-incremental.json) · [frozen W33/W34 witnesses](frontier-2026-c3-incremental-witnesses.json). RESEARCH_INPUT; 160/160 and 425/425 original flags, zero duplicate distinct-subset sums through size three, local exact verification, hosted CI pending. No all-order or ASET claim. Parent #874 CI SUCCESS.
+
 ## Frontier 2026 C3-magnitude — global magnitude-first GF5 constraints and full W32 witness
 
 [Global surrogate, full W32 and binary diagnostics](FRONTIER-2026-C3-MAGNITUDE.md) · [machine method card](frontier-2026-c3-magnitude.json) · [literal W32 certificate](frontier-2026-c3-magnitude-w32.json). RESEARCH_INPUT; all occupancy types, complete finite 45/45 zero 2v2/3v3 witness independently counted, arbitrary binary rank/cubes reuse parent solver. Hosted CI and scientific review pending; no asymptotic ASET claim. Parent #873 CI SUCCESS.
