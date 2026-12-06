@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C1 — additive-energy methods
+
+[Theorem-transfer gate and exact identities](FRONTIER-2026-C1.md) · [machine method card](frontier-2026-c1.json). RESEARCH_INPUT; classical identities, global fixed-K PFR route STOP on unprojected distinct support-4 GQ columns, local route OPEN. Parent #854 acceptance pending. No new ASET exponent.
+
 ## Frontier 2026 B — canonical primary-source intake
 
 [Source audit and scope gates](FRONTIER-2026-B.md) · [promotion receipt](frontier-2026-promotion.json). 401→409 primary works, LIT-403..410; metadata only, no proof or transfer promotion. Parent A #852, exact-head CI SUCCESS; B acceptance pending.

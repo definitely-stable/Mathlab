@@ -1,0 +1,55 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C1-ENERGY",
+  "source": {
+    "lit_id": "LIT-403",
+    "revision": "arxiv:2404.02244v2",
+    "theorem": "1.1",
+    "url": "https://arxiv.org/html/2404.02244v2",
+    "verification": "theorem_statement_spotchecked",
+    "full_proof_verified": false
+  },
+  "status": "RESEARCH_INPUT",
+  "related_issues": [
+    794,
+    95,
+    176
+  ],
+  "derived_classical": [
+    {
+      "id": "E2",
+      "requires": [
+        "distinct GF5 columns"
+      ],
+      "statement": "E2=2*n^2-n+4*P+8*T2"
+    },
+    {
+      "id": "I3",
+      "requires": [
+        "distinct GF5 columns"
+      ],
+      "statement": "I3=36*(C(n,3)+2*T3+2*max(n-4,0)*T2)"
+    },
+    {
+      "id": "SPARSE",
+      "requires": [
+        "exact weight 4",
+        "pairwise distinct supports"
+      ],
+      "statement": "K>=max(0,n-1-4*(Delta-1))/70; E2<=n^2*(67+4*Delta)"
+    },
+    {
+      "id": "GQ",
+      "requires": [
+        "actual balanced GQ",
+        "complete pair injective typed maps",
+        "nonzero four coordinates"
+      ],
+      "statement": "Delta=O_b(r^(5/2)); for n/r^(5/2)→∞, K=Theta(n), E2/n^3=o(1)"
+    }
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "local_projection_transfer": "OPEN_UNPROVED",
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
