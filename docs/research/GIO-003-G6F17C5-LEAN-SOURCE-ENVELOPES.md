@@ -1,0 +1,9 @@
+# GIO-003 G6-F17-C5 — original flag, Moore and minimal alphabet envelopes
+
+Frozen [#858](https://github.com/definitely-stable/Mathlab/pull/858) exact HEAD `3bf84087fe58915d82c3b9b3fb94f27f82eed318`, all five gates SUCCESS. [Specialist kernel job 146055219528](https://github.com/definitely-stable/Mathlab/actions/runs/47641029086/job/146055219528) verifies nine declarations (standard-only or axiom-free) and three tests.
+
+Literal original flag fibres are in bijection with incident line/point sets by image of the corresponding coordinate. Double counting the same original flag Finset gives N=(t+1)VP=(s+1)VL. Under the explicit F3 interval 0<=Delta_L=VL-(t+1)(st+1)<=C*r^2, r<=s,t<=br and r>=1,b>=1,C>=0, set Q=st+1+C*r^2. VL<=(t+1)Q; double count cancels t+1 to give VP<=(s+1)Q. Both <=v0*r^3, v0=(b+1)(b^2+1+C). Also r^4<=N<=n0*r^4, n0=(b+1)v0. The lower Moore inequality is an input of F3, not newly derived from girth here. No GQ completion is used.
+
+MinimalPairAlphabet V a is the exact predecessor threshold a>=2, choose(a,2)>=V, choose(a-1,2)<V. For V>0 a usual least alphabet satisfies this definition, including a=2. From the predecessor inequality derive (a-2)^2<=2V and then a<=a0*r*u for a0=2v0+3, u^2=r, r,u>=1. Product <=a0^2*r^3. No floating roots. The original_source_envelopes declaration returns all seven literal bounds for both original sides and original flag count. The point/line fibre identities also convert incidence degree assumptions to original flag-filter degree caps used later by LOW.
+
+Nine candidate Lean declarations, exact hosted audit, historical original flags and minimal label maps, scalar-only boundary ledgers (not claimed graph existence), minimal alphabet predecessor boundary controls. Next connect the derived envelopes to F17-C4 and original conflict counting, then endpoint/producer assembly. Fixed F3 constants retained; no full LOW or T3 claim. Pending exact-head CI.

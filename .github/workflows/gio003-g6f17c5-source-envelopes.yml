@@ -1,0 +1,93 @@
+name: gio003-g6f17c5-source-envelopes
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f17c5-source-envelopes
+    paths:
+      - 'formal/gio003_f4/Gio003F17C5.lean'
+      - 'research/test_gio_t3f17c5_source_envelopes.py'
+      - 'docs/research/GIO-003-G6F17C5-LEAN-SOURCE-ENVELOPES.md'
+      - '.github/workflows/gio003-g6f17c5-source-envelopes.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F17C5.lean'
+      - 'research/test_gio_t3f17c5_source_envelopes.py'
+      - 'docs/research/GIO-003-G6F17C5-LEAN-SOURCE-ENVELOPES.md'
+      - '.github/workflows/gio003-g6f17c5-source-envelopes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-source-envelopes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F17C5.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F17-C5 theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f17c5-elan-init.sh
+          sh /tmp/gio003-f17c5-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check original source envelopes
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C 16A 16B 16C 16D 16E1 16E2 16F 17A 17B 17C1 17C2 17C3A 17C3B 17C4; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F17C5.lean | tee gio003-f17c5-axioms.log
+          for theorem in \
+            point_flag_fiber \
+            line_flag_fiber \
+            flags_count_points \
+            flags_count_lines \
+            moore_size_envelopes \
+            minimal_alphabet_from_least \
+            minimal_alphabet_scale \
+            alphabet_product_scale \
+            original_source_envelopes; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f17c5-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f17c5-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f17c5-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["point_flag_fiber","line_flag_fiber","flags_count_points","flags_count_lines","moore_size_envelopes","minimal_alphabet_from_least","minimal_alphabet_scale","alphabet_product_scale","original_source_envelopes"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F17C5_SOURCE_ENVELOPES
+      - name: Independent original source envelopes tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f17c5_source_envelopes.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f17c5-source-envelopes-kernel-axioms
+          path: formal/gio003_f4/gio003-f17c5-axioms.log
+          retention-days: 90
