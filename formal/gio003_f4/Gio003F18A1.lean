@@ -108,7 +108,8 @@ theorem incidence_pair_kernel (S : Finset V) (inc : U → V → Prop)
         · simp [ind,hzl]
         · simp [ind,hql]
         · simp [ind,hql]
-      simp [hzero,he,col,ind,hr]
+      rw [hzero]
+      simp [he,col,ind,hr]
 
 theorem weighted_diagonal_mass (R : Finset U) (label : U → Finset X)
     (d : U → ℝ) (hp : ∀ q ∈ R,(label q).card=2) :

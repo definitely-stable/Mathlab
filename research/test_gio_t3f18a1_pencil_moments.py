@@ -75,6 +75,28 @@ class TestPencilMoments(unittest.TestCase):
                         self.assertLessEqual(moment,cap)
                         self.assertLessEqual((H+1)*tail,cap)
 
+    def test_literal_incidence_pair_kernel(self):
+        # Include inactive rows and joins, irregular degrees, and the
+        # empty source. Count actual rectangular indicator products.
+        universe=list(product(range(3),repeat=2))
+        cases=Counter()
+        for mask in range(1<<len(universe)):
+            flags={a for i,a in enumerate(universe) if mask>>i&1}
+            R,_=rows(flags)
+            if forbidden(R)[0]:
+                continue
+            for q,z in product(range(4),repeat=2):
+                k=sum(int((q,l) in flags)*int((z,l) in flags) for l in range(4))
+                common=any((q,l) in flags and (z,l) in flags for l in range(4))
+                expected=(sum((q,l) in flags for l in range(4)) if q==z else 0)+int(q!=z and common)
+                self.assertEqual(k,expected)
+                cases["diagonal" if q==z else "shared" if common else "disjoint"]+=1
+        self.assertEqual(sum(cases.values()),334*16)
+        self.assertTrue(all(cases[k]>0 for k in ("diagonal","shared","disjoint")))
+        # Without C4-free, off-diagonal entry can exceed the indicator.
+        flags=set(product(range(2),repeat=2))
+        self.assertEqual(sum((0,l) in flags and (1,l) in flags for l in range(2)),2)
+
     def test_material_hypotheses_and_threshold(self):
         flags=list(product(range(2),repeat=2));f=g=[(0,1),(0,2)]
         R,S=rows(flags)
@@ -90,7 +112,7 @@ class TestPencilMoments(unittest.TestCase):
         for H in range(10):
             c=H+1
             self.assertEqual((H+1)*c,c*c)
-            self.assertFalse(H<H)
+            self.assertEqual(sum(v for v in (H,H+1) if v>H),H+1)
 
 
 if __name__=="__main__":
