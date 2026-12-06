@@ -100,7 +100,7 @@ class FrontierC3Cross(unittest.TestCase):
         seen4=set()
         seen6=set()
         for k in (4,6):
-            for a in combinations(range(20),k):
+            for a in combinations(range(21),k):
                 z=block_profile(a,blocks)
                 expected=any(set(a)==set(b) for b in blocks)
                 self.assertEqual(z["internal_3v3_suppressed"],expected)
@@ -122,6 +122,8 @@ class FrontierC3Cross(unittest.TestCase):
                 self.assertEqual(z["profile"],p)
                 self.assertEqual(z["iid_joint"],p!=(6,))
         self.assertEqual(seen4,{(4,),(3,1),(2,2),(2,1,1),(1,1,1,1)})
+        self.assertEqual(seen6,set(parts(6,6)))
+        self.assertIn((1,1,1,1,1,1),seen6)
         self.assertEqual(len(seen6),11)
 
     def test_risk_arithmetic(self):
