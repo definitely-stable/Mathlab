@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-compressed-index — exact pair-only extension and bounded W38 prefix
+
+[Pair-only theorem and finite replay](FRONTIER-2026-C3-COMPRESSED-INDEX.md) · [machine method card and W38 prefix certificate](frontier-2026-c3-compressed-index.json). RESEARCH_INPUT; quadratic pair records, exact pivot postings, W33/W34 local byte-identical replay, W38 first 425/5265 only with independent sorting; full W38 time and verifier remain OPEN. Parent #875 CI SUCCESS.
+
 ## Frontier 2026 C3-incremental — exact prefix extension and full W33/W34 witnesses
 
 [Prefix extension theorem and native exact search/independent verifier](FRONTIER-2026-C3-INCREMENTAL.md) · [machine method card](frontier-2026-c3-incremental.json) · [frozen W33/W34 witnesses](frontier-2026-c3-incremental-witnesses.json). RESEARCH_INPUT; 160/160 and 425/425 original flags, zero duplicate distinct-subset sums through size three, local exact verification, hosted CI pending. No all-order or ASET claim. Parent #874 CI SUCCESS.
