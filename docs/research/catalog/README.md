@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-magnitude — global magnitude-first GF5 constraints and full W32 witness
+
+[Global surrogate, full W32 and binary diagnostics](FRONTIER-2026-C3-MAGNITUDE.md) · [machine method card](frontier-2026-c3-magnitude.json) · [literal W32 certificate](frontier-2026-c3-magnitude-w32.json). RESEARCH_INPUT; all occupancy types, complete finite 45/45 zero 2v2/3v3 witness independently counted, arbitrary binary rank/cubes reuse parent solver. Hosted CI and scientific review pending; no asymptotic ASET claim. Parent #873 CI SUCCESS.
+
 ## Frontier 2026 C3-CSP — signed-cycle circuit and lazy affine search
 
 [Full-palette degree-two circuit, exact restricted binary flats and literal trade oracle](FRONTIER-2026-C3-CSP.md) · [machine method card](frontier-2026-c3-csp.json). RESEARCH_INPUT; D6/BBo ranks 5/3 in point-mark domain, bounded complete finite lazy solver relative to chosen two-pattern domains, all actual 2v2/3v3 verification, UNKNOWN on budget exhaustion. Full51/global feasibility and ASET exponent OPEN; parent #871 CI SUCCESS.
