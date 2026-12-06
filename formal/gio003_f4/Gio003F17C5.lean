@@ -136,8 +136,11 @@ theorem moore_size_envelopes (VP VL N s t r b C : ℝ)
       _ = (s+1)*VL := hNP.symm.trans hNL
       _ ≤ (s+1)*((t+1)*Q) := mul_le_mul_of_nonneg_left hL (by linarith)
       _ = _ := by ring
-  have hP : VP ≤ (s+1)*Q :=
-    (mul_le_mul_left₀ (show 0 < t+1 by linarith)).mp hPmul
+  have hP : VP ≤ (s+1)*Q := by
+    by_contra! hbad
+    have hstrict : (t+1)*((s+1)*Q) < (t+1)*VP :=
+      mul_lt_mul_of_pos_left hbad (show 0 < t+1 by linarith)
+    exact (not_lt_of_ge hPmul) hstrict
   have hPQ : VP ≤ sourceV0 b C*r^3 := by
     calc
       _ ≤ _ := hP

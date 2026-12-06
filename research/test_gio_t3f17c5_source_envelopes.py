@@ -62,6 +62,20 @@ class TestSourceEnvelopes(unittest.TestCase):
                     count+=1
         self.assertGreater(count,100)
 
+    def test_positive_factor_cancellation(self):
+        # The point-side bound is obtained by cancelling t+1, not by
+        # assuming that the two typed source cardinalities coincide.
+        for s,t,C,r in product((1,2,7),(1,3,9),(0,1,4),(1,2)):
+            Q=s*t+1+C*r*r
+            upper=(s+1)*Q
+            for vp in (F(upper)-F(1,3),F(upper),F(upper)+F(1,3)):
+                self.assertEqual((t+1)*vp<=(t+1)*upper,vp<=upper)
+            self.assertGreater((t+1)*(F(upper)+F(1,3)),(t+1)*upper)
+        # Positivity of the cancelled factor is essential.
+        self.assertTrue(0*2<=0*1)
+        self.assertFalse(2<=1)
+        self.assertTrue((-1)*2<=(-1)*1)
+
     def test_predecessor_threshold_boundaries(self):
         for a in range(2,201):
             for V in {choose2(a-1)+1,choose2(a)}:
