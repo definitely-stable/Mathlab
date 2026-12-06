@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3 — conflict-separated packing and pairwise-independent safe palettes
+
+[Original J-separated packing, C4 gate and dependent GF5 block proof](FRONTIER-2026-C3-CONFLICT-PALETTE.md) · [machine method card](frontier-2026-c3-conflict-palette.json). RESEARCH_INPUT; Omega(r^4) separated witnesses, connected dual flow bound, exact pairwise independent 7803-row palette tables avoid all internal distinct-owner balanced trades of selected disjoint sixsets. Cross-block/all-motif avoidance OPEN; no ASET exponent. Parent #865 CI SUCCESS.
+
 ## Frontier 2026 C2-book-energy — compatible joins and expanded LOW
 
 [Exact compatible arc energy and parameterized LOW proof](FRONTIER-2026-C2-BOOK-ENERGY.md) · [machine method card](frontier-2026-c2-book-energy.json). RESEARCH_INPUT; typed inclusion-exclusion, sharper loss; D6<=X r^6 with scaled deletion radius and error gate, fixed X full LOW structural containers; variable X weakens shrink. Ordinary HEAVY/high D6 OPEN.
