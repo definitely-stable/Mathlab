@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-CSP — signed-cycle circuit and lazy affine search
+
+[Full-palette degree-two circuit, exact restricted binary flats and literal trade oracle](FRONTIER-2026-C3-CSP.md) · [machine method card](frontier-2026-c3-csp.json). RESEARCH_INPUT; D6/BBo ranks 5/3 in point-mark domain, bounded complete finite lazy solver relative to chosen two-pattern domains, all actual 2v2/3v3 verification, UNKNOWN on budget exhaustion. Full51/global feasibility and ASET exponent OPEN; parent #871 CI SUCCESS.
+
 ## Frontier 2026 C3-overlapping — private-owner product gluing and global barriers
 
 [Exact conditional overlap glue, peeling gate, Bessel and interaction-order STOP](FRONTIER-2026-C3-OVERLAPPING.md) · [machine method card](frontier-2026-c3-overlapping.json). RESEARCH_INPUT; >=7 private owners per multi-factor subfamily preserves all nonselected six-marginals, introduction overlap <=2 sufficient; O(N) gate scale only, abstract cyclic counterexamples, global density/order lower bounds. Parent #869 test-profile repair; acceptance pending.

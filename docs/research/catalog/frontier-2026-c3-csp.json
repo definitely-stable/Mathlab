@@ -1,0 +1,45 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-CSP",
+  "parent_sha": "e04ad3c66d32cd1d54ee0b937f5f3e465afdaea6",
+  "related_issues": [
+    791,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "source_gate": "self-contained exact algebra, inherited original source identities; #794 A1/A2 partial only; no external theorem",
+  "results": [
+    {
+      "id": "FULL-CIRCUIT",
+      "statement": "degree-two 4/6-set collision iff magnitude matches and fundamental-cycle GF2 sign parity holds; checksum forces balance"
+    },
+    {
+      "id": "MAGNITUDE",
+      "statement": "all 16 magnitude profiles feasible; coincidence rank 2k; mismatch sufficient only"
+    },
+    {
+      "id": "BINARY",
+      "statement": "same-magnitude two-pattern substitution yields exact forbidden affine flat; point-mark rank k-c_P-c_L+c; D6 rank5 BBo rank3"
+    },
+    {
+      "id": "SEARCH",
+      "statement": "exact complement-of-flats branching, explicit finite budgets and UNKNOWN"
+    },
+    {
+      "id": "ORACLE",
+      "statement": "literal all disjoint 2v2/3v3 sparse GF5 sum census; lazy degree-two and singleton nogoods complete only in fixed restricted finite domains with unbounded budgets"
+    }
+  ],
+  "blockers": [
+    "full 51-domain solver and all-type candidate ledger",
+    "unbounded actual GIO feasibility",
+    "new risk exponents",
+    "independent review"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
