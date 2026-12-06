@@ -1,0 +1,63 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C2",
+  "parent_sha": "3c8e93cc8afd2718944368148f3922bc0665386f",
+  "related_issues": [
+    791,
+    792,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "existing_lit": [
+    "LIT-366",
+    "LIT-367",
+    "LIT-368",
+    "LIT-369",
+    "LIT-404"
+  ],
+  "inherited_source": {
+    "main_sha": "f42aa108a2f9e15dadebf5c45fa4923cc435742b",
+    "issue": 791,
+    "model": "original named D6 or produced aligned BBo sixsets",
+    "conditional": "e(H[V\\\\Z])>=M for every |Z|<=q"
+  },
+  "results": [
+    {
+      "id": "HYBRID",
+      "statement": "|F|>=min(ceil((q+1)/S),ceil(M/R)), omit first term if S=0",
+      "scope": "arbitrary simple uniform hypergraph with certified resilience and upper bounds"
+    },
+    {
+      "id": "CAP1",
+      "statement": "M edges, Delta1<=ceil(6M/(q+1))",
+      "scope": "original fixed f/g"
+    },
+    {
+      "id": "IID",
+      "statement": "Pr[X<p*M/2]<=exp(-p^2*M/(12*b))",
+      "scope": "independent 51-palette variables, chosen signs frozen before coefficients"
+    },
+    {
+      "id": "PAIR-BLOCK-STOP",
+      "statement": "regular robust abstract sixgraph, every large subfamily Delta2=Omega(r^2)",
+      "scope": "not GQ; no implication from resilience/degree alone"
+    },
+    {
+      "id": "D6-GAP",
+      "statement": "Delta_j<=(6)_j*4^j*d^(5-j), j=1..5; Delta6<=1",
+      "scope": "bounded actual physical degree d"
+    },
+    {
+      "id": "BBO-RES",
+      "statement": "Delta_j^res<=(3)_j*4^j*d^(3-j), j=1..3",
+      "scope": "residual roles only"
+    }
+  ],
+  "container_target": "OPEN: all-role codegree control; no theorem invocation",
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
