@@ -1,0 +1,56 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-CONFLICT-PALETTE",
+  "parent_sha": "42200cd3b12650ab74c22f6865cf002229ce6c4b",
+  "related_issues": [
+    791,
+    792,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "sources": [
+    {
+      "lit_id": "LIT-404",
+      "verification": "primary_abstract_and_publication_identity_checked; full Wiley access unavailable"
+    },
+    {
+      "identity": "arxiv:2407.18144",
+      "verification": "publisher sections 3.2 and 4.1 inspected",
+      "canonical_lit": null
+    }
+  ],
+  "results": [
+    {
+      "id": "C4-STOP",
+      "statement": "natural J-induced pair conflicts fail C4 in a near-regular low-codegree active system with a J-neighbor outside a motif"
+    },
+    {
+      "id": "J-PACK",
+      "statement": "floor((q-|B union Z0|)/(6(K+1)))+1 separated motifs; Omega(r^4) under inherited resilience and sparse J"
+    },
+    {
+      "id": "FLOW-UPPER",
+      "statement": "connected 12-edge six-owner multigraph; each sign has <=4^7 valid assignments"
+    },
+    {
+      "id": "PAIRWISE-OA",
+      "statement": "7803 rows over GF3^3 x GF17^2; all 15 pair marginals exact; expected bad rows <=7803*10*4^7/51^6<1"
+    },
+    {
+      "id": "DEPENDENT-BLOCK",
+      "statement": "exact pairwise independent uniform palette over all flags, zero internal balanced distinct-owner collisions in any preselected disjoint genuine motif family"
+    }
+  ],
+  "blockers": [
+    "cross-block trades and all unselected motifs",
+    "near-perfect packing",
+    "universal C2 ordinary HEAVY/high D6",
+    "independent review"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
