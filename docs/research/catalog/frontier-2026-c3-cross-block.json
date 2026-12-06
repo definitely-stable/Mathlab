@@ -1,0 +1,50 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-CROSS-BLOCK",
+  "parent_sha": "d32745e9f7ba76ad038c69ea9e86753b6da80175",
+  "related_issues": [
+    791,
+    792,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "source_gate": "self-contained proof candidate, inherited original GIO structures and previous verified flow topology; no new external theorem",
+  "results": [
+    {
+      "id": "FIBRES",
+      "statement": "distance-1 forbidden fibre unique; d>=2 spanning-forest rank bounds; R=0.46875109376<1/2"
+    },
+    {
+      "id": "FIVE-WISE",
+      "statement": "M=I+L kernel (-1/50)^Hamming, a=M^-1 1; rational density zero on B, positive elsewhere, all proper marginals exactly uniform iid"
+    },
+    {
+      "id": "COUNTS",
+      "statement": "disjoint sign-event forbidden cardinalities D6=54162, produced BBo=53838"
+    },
+    {
+      "id": "CROSS-RISK",
+      "statement": "all 4-owner and all 6-owner nonselected block joint laws iid; R2 unchanged; R3 decrease=(54162 n_D6+53838 n_BBo)/51^6"
+    },
+    {
+      "id": "SCALE-STOP",
+      "statement": "disjoint-block decrease O(r^4) vs iid R3>=Omega(r^6), so no exponent gain by this mechanism"
+    },
+    {
+      "id": "REFERENCE",
+      "statement": "complete forbidden enumeration, matrix-free exact integer products, certified inverse/density intervals; no exact sampler or dense solve claimed"
+    }
+  ],
+  "blockers": [
+    "overlapping motif suppression",
+    "actual efficient exact sampler",
+    "universal C2 ordinary HEAVY/high D6",
+    "independent review"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
