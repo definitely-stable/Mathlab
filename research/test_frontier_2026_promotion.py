@@ -14,7 +14,7 @@ class TestFrontierPromotion(unittest.TestCase):
         atlas = {e["id"]: e for e in read("frontier-2026.json")["entries"]}
         self.assertEqual(p["schema"], "mathlab.frontier-promotion.v1")
         self.assertEqual(len(p["records"]), 8)
-        self.assertGreaterEqual(len(lit), p["new_count"])
+        self.assertEqual(len(lit), p["new_count"])
         self.assertEqual(p["new_count"] - p["previous_count"], 8)
         self.assertEqual(len({e["lit_id"] for e in p["records"]}), 8)
         for e in p["records"]:
@@ -28,6 +28,19 @@ class TestFrontierPromotion(unittest.TestCase):
         self.assertNotEqual(lit["LIT-367"]["identity"], lit["LIT-405"]["identity"])
         self.assertTrue(set(p["reuse"]) <= set(lit))
         self.assertNotIn("F26-RH", {e["frontier_id"] for e in p["records"]})
+
+    def test_exact_historical_identity_manifest(self):
+        manifest = json.loads((CAT / "frontier-2026-b-legacy-identities.json").read_text(encoding="utf-8"))
+        rows = json.loads((CAT / "literature.json").read_text(encoding="utf-8"))["entries"]
+        self.assertEqual(manifest["source_sha"], "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c")
+        prior = {e["id"]: e for e in manifest["entries"]}
+        self.assertEqual(len(prior), 401)
+        old = {e["id"]: {"id": e["id"], "identity": e["identity"],
+                         "alternate_identities": e.get("alternate_identities", [])}
+               for e in rows if int(e["id"][4:]) <= 402}
+        self.assertEqual(old, prior)
+        self.assertEqual({e["id"] for e in rows} - set(prior),
+                         {f"LIT-{i:03d}" for i in range(403, 411)})
 
 if __name__ == "__main__":
     unittest.main()

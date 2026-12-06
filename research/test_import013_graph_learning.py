@@ -17,9 +17,9 @@ class Import013Tests(unittest.TestCase):
 
     def test_canonical_401_with_no_duplicate_identity(self):
         rows = self.data["entries"]
-        self.assertEqual(len(rows), 401)
-        self.assertEqual(len({x["id"] for x in rows}), 401)
-        self.assertEqual(len({x["identity"].lower() for x in rows}), 401)
+        self.assertEqual(len(rows), 409)
+        self.assertEqual(len({x["id"] for x in rows}), 409)
+        self.assertEqual(len({x["identity"].lower() for x in rows}), 409)
         self.assertEqual(len({x["track"] for x in rows}), 22)
         self.assertEqual(valid(self.data, self.catalog), [])
 
