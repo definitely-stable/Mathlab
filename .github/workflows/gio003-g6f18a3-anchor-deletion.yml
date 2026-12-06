@@ -1,0 +1,102 @@
+name: gio003-g6f18a3-anchor-deletion
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f18a3-anchor-deletion
+    paths:
+      - 'formal/gio003_f4/Gio003F18A3.lean'
+      - 'research/test_gio_t3f18a3_anchor_deletion.py'
+      - 'docs/research/GIO-003-G6F18A3-LEAN-ANCHOR-DELETION.md'
+      - '.github/workflows/gio003-g6f18a3-anchor-deletion.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F18A3.lean'
+      - 'research/test_gio_t3f18a3_anchor_deletion.py'
+      - 'docs/research/GIO-003-G6F18A3-LEAN-ANCHOR-DELETION.md'
+      - '.github/workflows/gio003-g6f18a3-anchor-deletion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-anchor-deletion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F18A3.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F18-A3 theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f18a3-elan-init.sh
+          sh /tmp/gio003-f18a3-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check original anchor deletion
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C 16A 16B 16C 16D 16E1 16E2 16F 17A 17B 17C1 17C2 17C3A 17C3B 17C4 17C5 17D 17E 18A1 18A2; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F18A3.lean | tee gio003-f18a3-axioms.log
+          for theorem in \
+            mem_other_points \
+            mem_other_lines \
+            other_points_card \
+            other_lines_card \
+            mem_left_anchor \
+            mem_right_anchor \
+            left_anchor_cap \
+            right_anchor_cap \
+            mem_all_anchors \
+            anchor_extension_cap \
+            deleted_endpoints_exact \
+            deleted_endpoint_cap \
+            mem_ordered_pairs \
+            ordered_pair_cap \
+            mem_corner_bucket \
+            corner_bucket_cap \
+            physical_lift_cap \
+            physical_deleted_endpoint_cap; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f18a3-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f18a3-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f18a3-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["mem_other_points","mem_other_lines","other_points_card","other_lines_card","mem_left_anchor","mem_right_anchor","left_anchor_cap","right_anchor_cap","mem_all_anchors","anchor_extension_cap","deleted_endpoints_exact","deleted_endpoint_cap","mem_ordered_pairs","ordered_pair_cap","mem_corner_bucket","corner_bucket_cap","physical_lift_cap","physical_deleted_endpoint_cap"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F18A3_ANCHOR_DELETION
+      - name: Independent original anchor deletion tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f18a3_anchor_deletion.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f18a3-anchor-deletion-kernel-axioms
+          path: formal/gio003_f4/gio003-f18a3-axioms.log
+          retention-days: 90
