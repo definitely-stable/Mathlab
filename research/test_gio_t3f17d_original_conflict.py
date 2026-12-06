@@ -66,6 +66,29 @@ class TestOriginalConflict(unittest.TestCase):
                 reduced=src["flags"][::2]
                 self.assertLessEqual(verify(reduced,maps["f"],maps["g"]),J)
 
+    def test_ordered_product_and_degree_sum_boundaries(self):
+        # The arc indicator is a sum over the actual cartesian product,
+        # not over unordered pairs; diagonal entries are always excluded.
+        for n in range(5):
+            pairs=list(combinations(range(n),2))
+            for mask in range(1<<len(pairs)):
+                edges={e for i,e in enumerate(pairs) if mask>>i&1}
+                def adj(a,b):
+                    return a!=b and tuple(sorted((a,b))) in edges
+                arcs={(a,b) for a,b in product(range(n),repeat=2) if adj(a,b)}
+                self.assertEqual(len(arcs),sum(int(adj(a,b))
+                    for a in range(n) for b in range(n)))
+                self.assertEqual(len(arcs),sum(sum(adj(a,b) for a in range(n))
+                    for b in range(n)))
+                self.assertEqual(len(arcs),2*len(edges))
+        # One shared point, one shared line, diagonal and isolated flag.
+        flags=[(0,0),(0,1),(1,0),(2,2)]
+        f=g=[(0,1),(0,2),(3,4)]
+        _,_,P,L,E=typed_arcs(flags,f,g)
+        self.assertEqual((len(P),len(L),len(E)),(2,2,4))
+        self.assertEqual(verify(flags,f,g),2)
+        self.assertEqual(verify([],f,g),0)
+
     def test_material_hypotheses(self):
         # C4: repeated joins collapse distinct owner arcs under projection.
         flags=list(product(range(2),repeat=2));f=g=[(0,1),(0,2)]

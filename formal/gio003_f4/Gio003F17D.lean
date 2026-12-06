@@ -45,7 +45,7 @@ theorem overlap_pair_card (R : Finset U) (inc : U → V → Prop)
   classical
   rw [overlap_pairing_exact,pairing_entries]
   unfold sidePairs
-  rw [filter_card_indicator,Finset.sum_product]
+  rw [filter_card_indicator,Finset.product_eq_sprod,Finset.sum_product]
   apply Finset.sum_congr rfl
   intro q hq
   apply Finset.sum_congr rfl
@@ -117,7 +117,7 @@ theorem graph_arc_card (G : SimpleGraph T) :
     ((graphArcs G).card:ℝ) = 2*(G.edgeFinset.card:ℝ) := by
   classical
   unfold graphArcs
-  rw [filter_card_indicator,Finset.sum_product]
+  rw [filter_card_indicator,Finset.product_eq_sprod,Finset.sum_product]
   change (∑ a : T, ∑ b : T, edge G a b) = _
   rw [Finset.sum_comm]
   simp_rw [edge_degree,degreeN_eq_degree]
@@ -144,7 +144,7 @@ theorem owner_arc_partition (I : Finset (P × L)) (f : P → Finset X)
   classical
   ext a
   simp only [graphArcs,pointArcs,lineArcs,sideArcs,Finset.mem_filter,
-    Finset.mem_product,Finset.mem_univ,true_and,Finset.mem_union]
+    Finset.product_eq_sprod,Finset.mem_product,Finset.mem_univ,true_and,Finset.mem_union]
   change (a.1 ≠ a.2 ∧
     ((a.1.val.1=a.2.val.1 ∧ ∃ y, y ∈ g a.1.val.2 ∧ y ∈ g a.2.val.2) ∨
      (a.1.val.2=a.2.val.2 ∧ ∃ x, x ∈ f a.1.val.1 ∧ x ∈ f a.2.val.1))) ↔ _
