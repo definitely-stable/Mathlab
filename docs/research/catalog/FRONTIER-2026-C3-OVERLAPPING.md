@@ -1,0 +1,61 @@
+# Frontier 2026 C3-overlapping — private-owner product gluing and global repair barriers
+
+**Status:** RESEARCH_INPUT / CONDITIONAL_EXACT_OVERLAP_GLUE / SCALE_STOP_FOR_PRIVATE_GATE. Parent #869 repaired exact head c3fb9060c669465f050c141952416dbd6a690340. Previous 25/25 workflows through #867 SUCCESS; initial #869 Research failed only on an impossible test profile (three blocks and two singleton groups could not realize six singleton intersections); repair adds a third singleton and asserts the exact 11-partition set, no gate weakened. Parent repair INDEX SUCCESS, Research pending at branch creation. Independent mathematical acceptance pending. Related #791, #792, #793, #794 (dependent coefficients), #795. No main/GIO proof change, new ASET exponent, external theorem or Lean authorization.
+
+## 1. Product gluing without assuming disjointness
+
+Let V be the finite set of named original owners, with iid uniform base measure mu on P^V, |P|=51. Let H be a simple collection of genuine D6 or produced aligned BBo sixsets. For each E in H, use the repaired rational local relative density f_E from C3-cross-block (conditional on that proof), supported exactly on safe palette assignments of E, with all proper marginals uniform independent. Thus f_E=1+g_E with g_E a pure six-coordinate interaction: integrating over any single coordinate in E gives zero for every assignment of the other five. All f_E>=0 and E_mu f_E=1. Extend each function to the full named universe without changing its arguments.
+
+Define the nonnegative product
+    F(x)=product_(E in H) f_E(x_E).
+It vanishes on the forbidden cylinders of every selected motif, whether or not motifs overlap. But normalization and low-order marginals do NOT follow just from pairwise overlap bounds.
+
+For a nonempty subfamily S of H define the private set
+    L(S)={v: v belongs to exactly one E in S}.
+When integrating the product of g_E over any coordinate v in L(S), the integrand integrates to zero; all the other factors are independent of v. Consequently, its conditional expectation on coordinates T is zero whenever L(S) is not contained in T. Expand F as the finite sum over subsets S of H. The empty subset gives 1. Singletons yield g_E if E is contained in T, zero otherwise.
+
+**Private-owner theorem.** Suppose every S with |S|>=2 has |L(S)|>=7. For every T with |T|<=6, all multi-factor terms vanish, hence
+    E_mu[F | X_T]=1+sum_(E in H:E subset T) g_E.
+In particular E_mu F=1. The product is an exact probability density; every marginal on at most five owners is iid uniform; every unselected six-owner marginal is iid uniform; every selected six-owner marginal is exactly f_E. ALL selected internal 3v3 events vanish, even when motifs overlap, and all distinct-owner 2v2 events preserve their original iid probabilities. The full R3 reduction is exactly sum_(E in H) p_E, with p_E=54162/51^6 or 53838/51^6 for the two genuine topologies. Independence of different sixset collision events is NOT asserted. No global condition on coefficients outside these marginals is claimed.
+
+The gate is sufficient, not necessary. More generally, |L(S)|>k for every |S|>=2 gives the analogous formula for all |T|<=k; if 1<=k<6 it preserves iid on those marginals without making a claim about all sixsets. Empty H means uniform.
+
+## 2. Efficient sufficient gate: 2-overlap introduction order
+
+Suppose H has an order E_1,...,E_m with
+    |E_i intersect (union_(j<i) E_j)| <=2
+for every i. This allows genuine overlaps of one or two original flags, unlike the independent blocks in C3-cross-block. For any subfamily of h edges, use the induced order. The first edge introduces six distinct vertices and each later one at least four. Thus its union has at least 4h+2 vertices. If U is the union size and L the number of degree-one owners in this subfamily, 6h>=L+2(U-L)=2U-L, so L>=2U-6h>=2h+4>=8 for h>=2. The private-owner theorem applies. For example, a running-intersection join forest of motifs with separators of size <=2 has such an order: root each tree, introduce parents before descendants, and every owner shared with an earlier motif must occur in the parent separator by the running-intersection property.
+
+The order exists exactly when repeated peeling of a remaining edge with >=4 private vertices empties the collection. Such a peeling order reversed is a valid introduction order. If an order exists, deleting any edge preserves existence (restrict the order), so choosing any eligible edge cannot cause a false rejection. Nonempty stuck remainder is a literal certificate that no 2-overlap order exists. A greedy extractor can scan genuine sixsets, retaining one if it introduces >=4 new owners; prioritize overlap if desired. Neither a maximum-cardinality algorithm nor a uniform positive density of overlapping motifs in actual GIO is claimed. In the actual GQ model the old robust disjoint matching guarantees the same asymptotic Omega(r^4) scale without assuming overlap; this slice checks finite actual overlapping selections.
+
+**Exact sequential sampling interface (existence only).** In a valid introduction order the already fixed shared owner set A has size <=2. The conditional local law on E minus A has relative density f_E given X_A, normalized to 1 because A is a proper subset. Draw it, keeping earlier owners fixed. Draw unused owners uniformly. The chain rule gives the product F exactly. From C3-cross-block 0<=f_E<2; uniform proposals on new coordinates with acceptance f_E/2 therefore have mean two proposals per step, conditional on any shared values. A rational interval refinement can decide an independent uniform random threshold almost surely. This is a mathematical sampling interface, not a measured runtime claim or implemented exact rejection sampler in this slice. Code provides finite exact gluing and conditional consistency certificates; the parent matrix-free rational density intervals remain separate.
+
+## 3. Scale barrier of the sufficient gates
+
+If m>0, the 2-overlap introduction order implies m<=(|V|-2)/4. More generally the private-owner gate with threshold >=1 implies at least one private vertex in every nonempty subfamily (singletons have six). Remove an edge containing a private owner and charge that owner to the removed edge; the same owner cannot be charged again. The final edge has six still uncharged owners, so m<=|V|-5. This is a limitation of the gate, not a general impossibility of overlapping safe measures.
+
+On balanced GQ, |V|=N=Theta(r^4); thus any such product-gated family suppresses at most O(r^4) motifs. This cannot improve the leading iid R3 exponent (Omega(r^6) in the inherited valid regime), although it permits more overlapping configurations than a matching. Do not equate exact five-wise independence with a global ASET construction.
+
+## 4. Explicit counterexamples to weaker product assumptions
+
+Use abstract binary coordinates with iid base law (not a realization of GIO or its GF5 palette). For each sixset E let f_E=1+chi_E, where chi_E=(-1)^(sum of binary coordinates in E). These are nonnegative normalized densities with exactly uniform proper marginals; the forbidden local odd-parity assignments have zero mass.
+
+(a) Two sixsets sharing three vertices: |E symmetric_difference F|=6. Product expands to 1+chi_E+chi_F+chi_(E symmetric_difference F). It is normalized and five-wise independent, but the unselected sixset E symmetric_difference F has a nonuniform parity marginal. Thus gluing even two valid local densities on a separator of size 3 can redistribute six-owner risks in an abstract model.
+
+(b) Take the 21 edges of K7 as the named owner universe and the seven sixsets of edges incident to each vertex. Every two sixsets share exactly one owner, yet the product of all seven parity characters is identically 1 (each original owner appears twice). The empty and full terms both contribute to the mean. All other terms are characters on a nonempty cut of K7, so E_mu F=2, not 1. Hence pairwise intersection <=1 alone cannot certify unnormalized product gluing. Even after normalization other marginal checks are required. These are abstract falsifiers of algebraic inference, not claims about the specific genuine GF5 kernels.
+
+## 5. Two unconditional global constraints for five-wise safe measures
+
+Let f be any nonnegative normalized density relative to the iid palette measure on all named owners, with exact uniform iid marginals of orders <=5 (not necessarily a product). For each distinct genuine sixset E let b_E be its indicator of ANY forbidden 3v3 assignment, p_E=E_mu b_E in (0,1), and q_E=E_mu[f b_E]. Let h_E be the pure six-coordinate component of b_E obtained by applying product_(v in E)(I-P_v), where P_v is averaging over v. The difference b_E-h_E is a sum of functions on proper subsets, so E_mu f h_E=q_E-p_E. Different E give orthogonal h_E in L2(mu), because a coordinate in one but not the other averages to zero. Also ||h_E||²<=p_E(1-p_E), by orthogonal projection of the centered indicator. If h_E=0 then q_E=p_E and omit that term. Bessel's inequality (or subtract squared orthogonal projections) yields
+    chi²(f||mu)=E_mu[(f-1)^2] >= sum_E (p_E-q_E)^2/[p_E(1-p_E)].
+The bound also holds when some q_E=p_E. In particular for hard suppression q_E=0 of all selected E,
+    ||f||_infinity >= E_mu f² >= 1+sum_E p_E/(1-p_E).
+Suppressing Theta(r^6) genuine motifs under five-wise independence therefore requires relative density growing at least Omega(r^6) somewhere. No global O(1) density cap is compatible with such a result. The bound is on density relative to iid, not on sampler runtime, feasibility, or the ASET exponent. It does NOT rule out high-density global distributions.
+
+**Hard-zero interaction-order barrier, without any independence premise.** Suppose m pairwise disjoint six-owner blocks each have a nonempty forbidden set, and f is normalized and zero whenever any block takes any forbidden local configuration (pointwise, which follows from zero event probability on a finite uniform base). Choose one forbidden tuple b_i for each block. Let A_i be the evaluation operator fixing the coordinates of block i to b_i. The A_i commute, A_i f=0, so product_i(I-A_i)f=f. Every function depending on a subset of owners that misses one entire block is killed by this product. In particular if f were a sum of terms each depending on fewer than m individual owner coordinates, the product would give zero, contradicting normalization. Thus its ANOVA/interaction order is at least m. Even for two disjoint motifs this rules out a sum of independent single-block corrections alone if each summand misses a block. For a suppressed family containing an Omega(r^4) disjoint matching the degree lower bound is Omega(r^4). Multiplicative local repairs create higher-order interactions automatically; no bound on polynomial degree in a different encoding or on the complexity of all possible coefficient constructions is implied.
+
+## 6. Implementation and acceptance
+
+Reference `research/frontier_c3_overlapping.py`: strict private-owner gate with explicit exhaustive-budget failure, polynomial-time 2-overlap peeling/order validation, greedy real motif extraction, exact rational finite product/conditional marginals on small generic tables, symbolic binary parity counterexamples, exact Bessel and interaction-order ledgers. `research/test_frontier_c3_overlapping.py`: independent subset/private and order checks, overlapping actual D6/BBo samples, explicit finite binary laws and conditional marginals, abstract cyclic counterexamples and exact barrier arithmetic. No exhaustive 51^N enumeration, independent external theorem proof, efficient exact sampler, or claim that all actual large GIO families pass the gate. The repaired parent #869 needs exact-head hosted CI success and independent review, as does this slice.
+
+Next: stop treating a bounded global density or low-order additive correction as a route to hard suppression of dense motif families. Investigate high-interaction conditional distributions via an explicit CSP/dependency model for #794, or move to the remaining Frontier methods (spectral incidence, coding and LP/SDP) in parallel. Global overlapping suppression at Omega(r^6), cross-risk reduction beyond the sufficient gates, and unrestricted ASET improvement remain OPEN.

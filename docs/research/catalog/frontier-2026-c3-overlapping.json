@@ -1,0 +1,51 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-OVERLAPPING",
+  "parent_sha": "c3fb9060c669465f050c141952416dbd6a690340",
+  "related_issues": [
+    791,
+    792,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "source_gate": "self-contained conditional gluing and exact elementary barriers; inherited C3 five-wise repair",
+  "results": [
+    {
+      "id": "PRIVATE",
+      "statement": "all multi-factor subfamilies have >=7 degree-one owners -> product normalized, all <=5 and nonselected six-owner marginals iid, selected safe marginals exact"
+    },
+    {
+      "id": "ORDER",
+      "statement": "introduction overlap <=2 implies private >=2h+4; exact monotone peeling gate"
+    },
+    {
+      "id": "SCALE",
+      "statement": "order gate m<=(N-2)/4; private gate m<=N-5; no exponent gain"
+    },
+    {
+      "id": "ABSTRACT-STOP",
+      "statement": "3-overlap parity redistributes six-owner marginal; K7 star parity product mean 2 despite pairwise overlap one"
+    },
+    {
+      "id": "BESSEL",
+      "statement": "chi-square >=sum (p-q)^2/[p(1-p)]; hard suppression under five-wise iid requires density sup >=1+sum p/(1-p)"
+    },
+    {
+      "id": "ORDER-STOP",
+      "statement": "hard-zero density on m disjoint blocks needs owner interaction order >=m, irrespective of independence"
+    }
+  ],
+  "blockers": [
+    "parent exact-head CI and scientific review",
+    "global dense overlapping suppression beyond private gate",
+    "efficient exact sampler",
+    "universal C2",
+    "unrestricted ASET"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}

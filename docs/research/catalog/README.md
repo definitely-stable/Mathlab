@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-overlapping — private-owner product gluing and global barriers
+
+[Exact conditional overlap glue, peeling gate, Bessel and interaction-order STOP](FRONTIER-2026-C3-OVERLAPPING.md) · [machine method card](frontier-2026-c3-overlapping.json). RESEARCH_INPUT; >=7 private owners per multi-factor subfamily preserves all nonselected six-marginals, introduction overlap <=2 sufficient; O(N) gate scale only, abstract cyclic counterexamples, global density/order lower bounds. Parent #869 test-profile repair; acceptance pending.
+
 ## Frontier 2026 C3-cross-block — exact five-wise repair and risk ledger
 
 [Five-wise safe block proof, exact cross-block probability transfer and scale STOP](FRONTIER-2026-C3-CROSS-BLOCK.md) · [machine method card](frontier-2026-c3-cross-block.json). RESEARCH_INPUT; rational repair R<1/2, D6/BBo forbidden totals 54162/53838, all nonselected 2v2/3v3 risks exactly iid, selected R3 reduction O(r^4) only. Overlapping suppression and efficient sampler OPEN. Parent #867 CI SUCCESS.
