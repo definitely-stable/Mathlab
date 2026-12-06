@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-cross-block — exact five-wise repair and risk ledger
+
+[Five-wise safe block proof, exact cross-block probability transfer and scale STOP](FRONTIER-2026-C3-CROSS-BLOCK.md) · [machine method card](frontier-2026-c3-cross-block.json). RESEARCH_INPUT; rational repair R<1/2, D6/BBo forbidden totals 54162/53838, all nonselected 2v2/3v3 risks exactly iid, selected R3 reduction O(r^4) only. Overlapping suppression and efficient sampler OPEN. Parent #867 CI SUCCESS.
+
 ## Frontier 2026 C3 — conflict-separated packing and pairwise-independent safe palettes
 
 [Original J-separated packing, C4 gate and dependent GF5 block proof](FRONTIER-2026-C3-CONFLICT-PALETTE.md) · [machine method card](frontier-2026-c3-conflict-palette.json). RESEARCH_INPUT; Omega(r^4) separated witnesses, connected dual flow bound, exact pairwise independent 7803-row palette tables avoid all internal distinct-owner balanced trades of selected disjoint sixsets. Cross-block/all-motif avoidance OPEN; no ASET exponent. Parent #865 CI SUCCESS.
