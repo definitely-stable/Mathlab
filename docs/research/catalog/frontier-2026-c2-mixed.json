@@ -1,0 +1,59 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C2-MIXED",
+  "parent_sha": "883898b31c93e2749a07da0e3914650b271408cb",
+  "related_issues": [
+    791,
+    792,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "scope": "inherited small-D6 LOW only",
+  "existing_lit": [
+    "LIT-368"
+  ],
+  "source": {
+    "url": "https://link.springer.com/article/10.1007/s00493-026-00214-1",
+    "theorem": "Theorem C, Eq. (2)",
+    "verification": "publisher_theorem_statement_checked",
+    "full_proof_verified": false
+  },
+  "results": [
+    {
+      "id": "NEIGHBOR",
+      "statement": "at most K+1 neighbors per fixed typed symbol"
+    },
+    {
+      "id": "PENCIL",
+      "statement": "S_P=2N+2e_colP; S_L=2N+2e_colL; loss<=st(S_P+S_L)/(H+1)"
+    },
+    {
+      "id": "M11",
+      "statement": "<=8dL+4H^2+8(s+2)L^2=O(r)"
+    },
+    {
+      "id": "M22",
+      "statement": "<=max(16,4L)=O(1)"
+    },
+    {
+      "id": "ALL-DEGREES",
+      "statement": "exponents (2,1,1,0,0,0) on Theta(r^6) selected structural motifs"
+    },
+    {
+      "id": "CONTAINER",
+      "statement": "Theorem C one-step tau=1152B/floor(r^(2/5)), B fixed; log count O(r^(18/5) log r)"
+    }
+  ],
+  "blockers": [
+    "HEAVY/large-D6",
+    "actual coefficient collision transfer",
+    "recursive container transfer",
+    "independent review"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
