@@ -1,0 +1,56 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C1-LOCAL",
+  "parent_sha": "ac95dab50782ea1a38597dbfa42a0f3f71ad9cc3",
+  "status": "RESEARCH_INPUT",
+  "related_issues": [
+    794,
+    95,
+    176
+  ],
+  "source_candidates": [
+    {
+      "title": "Étude des coefficients de Fourier des fonctions de L^p(G)",
+      "doi": "10.5802/aif.357",
+      "verification": "publisher_metadata_checked",
+      "canonical_lit": null
+    },
+    {
+      "title": "Noise stability of functions with low influences: Invariance and optimality",
+      "url": "https://annals.math.princeton.edu/2010/171-1/p05",
+      "verification": "publisher_metadata_checked",
+      "canonical_lit": null
+    }
+  ],
+  "derived_classical": [
+    {
+      "id": "HC",
+      "statement": "||f||_4^2<=sum_v 4^wt(v)|c_v|^2"
+    },
+    {
+      "id": "SET",
+      "statement": "E2(A)<=16^w*|A|^2; K(A)>=|A|/16^w"
+    },
+    {
+      "id": "WEIGHTED",
+      "statement": "E2(mu)<=(sum_u 4^wt(u)*mu(u)^2)^2"
+    },
+    {
+      "id": "LIFT",
+      "statement": "T_projected=T_original+T_false on original disjoint signed partitions"
+    },
+    {
+      "id": "CHECKSUM",
+      "statement": "constant checksum + all but one deleted coordinate constant implies balanced relation reflection"
+    },
+    {
+      "id": "STAR",
+      "statement": "typed actual star split by first removed nonzero coefficient into <=4 lift-certified classes"
+    }
+  ],
+  "scope_stop": "growing distinct bounded-weight set fixed-K PFR/fixed-positive normalized E2 BSG, not general inverse theory",
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}

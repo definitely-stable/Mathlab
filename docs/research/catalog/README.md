@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C1-local — hypercontractivity and exact projection lift
+
+[Classical GF5 specialization and projection proof](FRONTIER-2026-C1-LOCAL.md) · [machine method card](frontier-2026-c1-local.json). RESEARCH_INPUT; E2<=16^w n² independent of coordinate load, weighted multiplicities, checksum-based balanced lift, <=4 classes per typed star. Fixed-K route STOP for growing bounded-weight distinct sets; weighted/dense embeddings OPEN. Parent #855 CI SUCCESS, acceptance pending. No new ASET exponent.
+
 ## Frontier 2026 C1 — additive-energy methods
 
 [Theorem-transfer gate and exact identities](FRONTIER-2026-C1.md) · [machine method card](frontier-2026-c1.json). RESEARCH_INPUT; classical identities, global fixed-K PFR route STOP on unprojected distinct support-4 GQ columns, local route OPEN. Parent #854 acceptance pending. No new ASET exponent.
