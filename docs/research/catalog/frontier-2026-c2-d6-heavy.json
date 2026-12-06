@@ -1,0 +1,60 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C2-D6-HEAVY",
+  "parent_sha": "ce445b39eb0f2d8ac1ae5a4fdbf52d703e865265",
+  "related_issues": [
+    791,
+    792,
+    793,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "sources": [
+    {
+      "identity": "doi:10.1016/j.aim.2016.05.001",
+      "alternate": "arxiv:1309.2927",
+      "theorem": "1.5, 1.1",
+      "verification": "author_theorem_statement_checked",
+      "canonical_lit": null,
+      "full_proof_verified": false
+    },
+    {
+      "lit_id": "LIT-368",
+      "theorem": "C, Eq. (2)",
+      "verification": "publisher_theorem_statement_checked",
+      "full_proof_verified": false
+    }
+  ],
+  "results": [
+    {
+      "id": "OWNER",
+      "statement": "one real edge per original owner; ordinary C6 lifts injectively to original D6; codegrees unchanged on owner block"
+    },
+    {
+      "id": "DENSITY",
+      "statement": "frozen E_Q>=r^4/8, bounded original deletion, n<=2|Q| and m/n>=c_b r"
+    },
+    {
+      "id": "LOCAL",
+      "statement": "p=max(alpha^(-3/2),(m/(delta*(m/n)^6))^(1/5)); tau=1152 B p"
+    },
+    {
+      "id": "BLOCK-PRODUCT",
+      "statement": "|Q|=O(r^(3-epsilon)), epsilon in (0,1]; log count O(r^(4-epsilon/2) log r), shrink Omega(r^4)"
+    },
+    {
+      "id": "ENUMERATION",
+      "statement": "alternative log count O(r^(4-epsilon/3)), retained harvested fraction O(r^(-epsilon/3))"
+    }
+  ],
+  "blockers": [
+    "ordinary HEAVY",
+    "large-D6 escape",
+    "actual signed coefficient transfer",
+    "independent review and parent acceptance"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
