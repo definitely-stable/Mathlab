@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C2-mixed — bounded pencils and LOW container transfer
+
+[All-role mixed codegree proof and Theorem C input gate](FRONTIER-2026-C2-MIXED.md) · [machine method card](frontier-2026-c2-mixed.json). RESEARCH_INPUT; small-D6 LOW only, Theta(r^6) structural witnesses, exponents (2,1,1,0,0,0); one-step Campos–Samotij container transfer candidate. HEAVY/large-D6 and coefficient lift OPEN. Parent #860 CI SUCCESS, acceptance pending.
+
 ## Frontier 2026 C2-next — endpoint-simple BBo and mixed codegrees
 
 [Exact source-anchor extension and LOW endpoint selection proof](FRONTIER-2026-C2-ANCHOR.md) · [machine method card](frontier-2026-c2-anchor.json). RESEARCH_INPUT; one-per-endpoint preserves Omega(r^6) in small-D6 LOW, R1<=6d², R2<=max(2d,16), R3<=1; total exponents (2,2,1,1,0,0), mixed (1,1)/(2,2) and HEAVY/large-D6 OPEN. Parent #859 CI SUCCESS, acceptance pending.
