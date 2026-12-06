@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C2-book-energy — compatible joins and expanded LOW
+
+[Exact compatible arc energy and parameterized LOW proof](FRONTIER-2026-C2-BOOK-ENERGY.md) · [machine method card](frontier-2026-c2-book-energy.json). RESEARCH_INPUT; typed inclusion-exclusion, sharper loss; D6<=X r^6 with scaled deletion radius and error gate, fixed X full LOW structural containers; variable X weakens shrink. Ordinary HEAVY/high D6 OPEN.
+
 ## Frontier 2026 C2-D6-general — critical-density obstruction and arc books
 
 [Abstract entropy NO-GO and literal conditional D6 arc-book gate](FRONTIER-2026-C2-D6-GENERAL.md) · [machine method card](frontier-2026-c2-d6-general.json). RESEARCH_INPUT; fixed-clone girth-eight base defeats graph-only subexponential constant-shrink containers (not GIO counterexample); actual distinct arc loss/gap-product gate, all six target exponents conditional on good mass. Ordinary HEAVY/large-D6 remain OPEN. Parent #863 CI SUCCESS.

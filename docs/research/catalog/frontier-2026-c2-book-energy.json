@@ -1,0 +1,46 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C2-BOOK-ENERGY",
+  "parent_sha": "c2fae069b22b3c932209224c7e426f15c565cee4",
+  "related_issues": [
+    791,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "results": [
+    {
+      "id": "COMPATIBLE",
+      "statement": "K_l=sum_a sum_{S subset I(a)} (-1)^|S| J(S); U_l<=K_l<=P_l P_(6-l); full census U_l=K_l"
+    },
+    {
+      "id": "LOSS",
+      "statement": "replace complementary product by compatible join count in bad-book loss certificate"
+    },
+    {
+      "id": "EXTENDED-LOW",
+      "statement": "D6_A<=X r^6, scaled deletion radius rho r^4/X and exact error conditions imply BBo>=w r^6/4"
+    },
+    {
+      "id": "RETENTION",
+      "statement": "endpoint-simple good family >=a r^6/(2X); M11=O(r+X²), M22=O(1)"
+    },
+    {
+      "id": "CONTAINERS",
+      "statement": "X=O(r^eta), eta<2/5, conditional structural log count O(X r^(18/5) log r), omission Omega(r^4/X); fixed X gives constant-fraction shrink"
+    }
+  ],
+  "source_gate": "inherited GIO-003 moment and LIT-368 conditional theorem gate; no new external source verification",
+  "blockers": [
+    "uniform D6 arc-book loss",
+    "ordinary HEAVY",
+    "D6 growth beyond expanded LOW",
+    "actual coefficient transfer",
+    "independent review"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
