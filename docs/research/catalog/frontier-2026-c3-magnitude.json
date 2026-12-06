@@ -1,0 +1,45 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-MAGNITUDE",
+  "parent_sha": "5b7078adae2d3238c0a3d82653071b2fe5b65f40",
+  "related_issues": [
+    793,
+    794,
+    795,
+    169,
+    176
+  ],
+  "status": "RESEARCH_INPUT",
+  "source_gate": "self-contained extension of #873 exact degree-two circuit; no external theorem",
+  "results": [
+    {
+      "id": "GLOBAL-SURROGATE",
+      "statement": "no-singleton candidate census across all occupancy types, double-incidence magnitude equality necessary; exact derandomization of sum c_k*2^-d"
+    },
+    {
+      "id": "W32-WITNESS",
+      "statement": "45 distinct original columns in GF5^12, correlated scheme; zero 2v2 and 3v3, all subsets size <=3 distinct",
+      "certificate": "frontier-2026-c3-magnitude-w32.json",
+      "evidence": "independent finite literal audit; hosted CI pending"
+    },
+    {
+      "id": "BINARY-AFFINE",
+      "statement": "fixed-sign exact GF2 rank with arbitrary two valid patterns per owner for degree-two supports, complete all-shape binary cube compiler; reuse #873 exact solver"
+    },
+    {
+      "id": "BINARY-RISK",
+      "statement": "restricted palettes increase iid D6/BBo risks; exact finite W32 comparisons 2/17,9/207 versus full-mask 0/0, not optimum"
+    }
+  ],
+  "blockers": [
+    "asymptotic full-palette risk bounds",
+    "larger actual CSP/dependency core",
+    "independent review and hosted CI",
+    "full51 general solver",
+    "unrestricted ASET"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
