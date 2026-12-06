@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 B — canonical primary-source intake
+
+[Source audit and scope gates](FRONTIER-2026-B.md) · [promotion receipt](frontier-2026-promotion.json). 401→409 primary works, LIT-403..410; metadata only, no proof or transfer promotion. Parent A #852, exact-head CI SUCCESS; B acceptance pending.
+
 ## Frontier 2026 — staged external mathematics intake
 
 [Карта современных результатов и переносов](FRONTIER-2026.md) · [machine-readable intake](frontier-2026.json). 06.12.2026: 49 тематических записей, включая открытые задачи и классические методы; не 49 новых доказанных теорем. Существующие LIT-366..369 переиспользованы; canonical promotion только после dedup и source review. No GIO theorem promotion.

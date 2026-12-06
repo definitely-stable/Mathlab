@@ -1,0 +1,2066 @@
+{
+  "schema": "mathlab.frontier-legacy-identities.v1",
+  "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c",
+  "entries": [
+    {
+      "id": "LIT-001",
+      "identity": "arxiv:1208.6125",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-002",
+      "identity": "doi:10.1109/18.485724",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-003",
+      "identity": "arxiv:1505.02597",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-004",
+      "identity": "arxiv:1507.00954",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-005",
+      "identity": "arxiv:2605.11949",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-006",
+      "identity": "arxiv:2605.08644",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-007",
+      "identity": "doi:10.1145/3651609",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-008",
+      "identity": "doi:10.1145/3810240",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-009",
+      "identity": "arxiv:2509.11121",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-010",
+      "identity": "doi:10.4230/LIPIcs.ECOOP.2025.20",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-011",
+      "identity": "arxiv:2608.06077",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-012",
+      "identity": "doi:10.4230/LIPIcs.STACS.2026.36",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-013",
+      "identity": "arxiv:2002.05256",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-014",
+      "identity": "usenix:fast19:zhang",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-015",
+      "identity": "usenix:fast22:park",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-016",
+      "identity": "doi:10.1145/3620665.3640353",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-017",
+      "identity": "doi:10.1145/3584663",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-018",
+      "identity": "doi:10.1145/3754598.3754628",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-019",
+      "identity": "usenix:atc16:xia",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-020",
+      "identity": "doi:10.1109/SEQUEN.1997.666900",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-021",
+      "identity": "arxiv:2411.04257",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-022",
+      "identity": "arxiv:2501.01046",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-023",
+      "identity": "arxiv:2310.14977",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-024",
+      "identity": "doi:10.1145/237814.237823",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-025",
+      "identity": "arxiv:2007.08051",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-026",
+      "identity": "arxiv:2211.03683",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-027",
+      "identity": "doi:10.1145/3651890.3672219",
+      "alternate_identities": [
+        "arxiv:2402.02668"
+      ]
+    },
+    {
+      "id": "LIT-028",
+      "identity": "arxiv:1904.08544",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-029",
+      "identity": "arxiv:1902.03498",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-030",
+      "identity": "doi:10.1109/ICDE51399.2021.00048",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-031",
+      "identity": "arxiv:2206.10735",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-032",
+      "identity": "publisher:msresearch:ramalingam:1993",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-033",
+      "identity": "arxiv:1602.02612",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-034",
+      "identity": "arxiv:2303.14086",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-035",
+      "identity": "arxiv:1905.10180",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-036",
+      "identity": "arxiv:2303.12990",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-037",
+      "identity": "arxiv:1303.6020",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-038",
+      "identity": "arxiv:2106.01273",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-039",
+      "identity": "arxiv:1101.2245",
+      "alternate_identities": [
+        "doi:10.1109/ALLERTON.2011.6120248"
+      ]
+    },
+    {
+      "id": "LIT-040",
+      "identity": "arxiv:2212.13812",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-041",
+      "identity": "arxiv:1404.5743",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-042",
+      "identity": "arxiv:2609.14442",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-043",
+      "identity": "doi:10.1017/S0963548304006625",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-044",
+      "identity": "doi:10.1137/120881129",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-045",
+      "identity": "doi:10.1016/0304-3975(94)90159-7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-046",
+      "identity": "doi:10.7282/T3HT2SXD",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-047",
+      "identity": "arxiv:2509.07599",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-048",
+      "identity": "arxiv:2201.01174",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-049",
+      "identity": "arxiv:2312.13541",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-050",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.6",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-051",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.143",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-052",
+      "identity": "arxiv:2607.11271",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-053",
+      "identity": "doi:10.4230/LIPIcs.STACS.2026.62",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-054",
+      "identity": "doi:10.4230/LIPIcs.STACS.2026.80",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-055",
+      "identity": "doi:10.4230/LIPIcs.SEA.2026.18",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-056",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.134",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-057",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.158",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-058",
+      "identity": "doi:10.4230/LIPIcs.STACS.2026.68",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-059",
+      "identity": "doi:10.4230/LIPIcs.STACS.2026.38",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-060",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.157",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-061",
+      "identity": "doi:10.4230/LIPIcs.STACS.2026.57",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-062",
+      "identity": "doi:10.1145/3779031.3779111",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-063",
+      "identity": "arxiv:2602.08692",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-064",
+      "identity": "arxiv:2607.00563",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-065",
+      "identity": "arxiv:2606.09600",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-066",
+      "identity": "doi:10.1145/3779031.3779107",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-067",
+      "identity": "doi:10.1145/3779031.3779106",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-068",
+      "identity": "doi:10.4230/LIPIcs.ITCS.2026.6",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-069",
+      "identity": "doi:10.4230/LIPIcs.STACS.2026.31",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-070",
+      "identity": "doi:10.1145/3798129.3800721",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-071",
+      "identity": "doi:10.1145/3798129.3800735",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-072",
+      "identity": "doi:10.1145/3798129.3800843",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-073",
+      "identity": "doi:10.1145/3798129.3800839",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-074",
+      "identity": "doi:10.1145/3798129.3800789",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-075",
+      "identity": "doi:10.1145/3798129.3800739",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-076",
+      "identity": "doi:10.1145/3798129.3800733",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-077",
+      "identity": "doi:10.1145/3798129.3800738",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-078",
+      "identity": "doi:10.1145/3798129.3800727",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-079",
+      "identity": "doi:10.1145/3798129.3800868",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-080",
+      "identity": "doi:10.1145/3798129.3800865",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-081",
+      "identity": "doi:10.1145/3798129.3800828",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-082",
+      "identity": "doi:10.1145/3798129.3800881",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-083",
+      "identity": "doi:10.1145/3798129.3800756",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-084",
+      "identity": "doi:10.1145/3798129.3800855",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-085",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.153",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-086",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.48",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-087",
+      "identity": "doi:10.1145/3767295.3803596",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-088",
+      "identity": "doi:10.1145/3798129.3800743",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-089",
+      "identity": "doi:10.1145/3798129.3800802",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-090",
+      "identity": "doi:10.1145/3798129.3800809",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-091",
+      "identity": "doi:10.1145/3798129.3800916",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-092",
+      "identity": "doi:10.1145/3798129.3800818",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-093",
+      "identity": "doi:10.1145/3798129.3800854",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-094",
+      "identity": "doi:10.1145/3798129.3800722",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-095",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.130",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-096",
+      "identity": "arxiv:1503.07792",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-097",
+      "identity": "arxiv:1407.3008",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-098",
+      "identity": "arxiv:2011.02615",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-099",
+      "identity": "doi:10.4230/LIPIcs.CPM.2026.20",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-100",
+      "identity": "arxiv:1211.1056",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-101",
+      "identity": "publisher:pmlr:cohen25c",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-102",
+      "identity": "usenix:atc22:curtsinger",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-103",
+      "identity": "doi:10.4230/LIPIcs.MFCS.2024.46",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-104",
+      "identity": "doi:10.4230/LIPIcs.ESA.2020.2",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-105",
+      "identity": "doi:10.4230/LIPIcs.ITCS.2020.56",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-106",
+      "identity": "publisher:eccc:tr26-206",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-107",
+      "identity": "arxiv:2602.01042",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-108",
+      "identity": "doi:10.1016/S0304-3975(01)00144-X",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-109",
+      "identity": "doi:10.1007/3-540-48658-5_22",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-110",
+      "identity": "doi:10.1007/3-540-69053-0_13",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-111",
+      "identity": "doi:10.1145/73007.73040",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-112",
+      "identity": "doi:10.1137/S0097539705447256",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-113",
+      "identity": "doi:10.1137/1.9781611973075.12",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-114",
+      "identity": "doi:10.1016/j.tcs.2007.02.058",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-115",
+      "identity": "doi:10.1016/j.tcs.2019.01.043",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-116",
+      "identity": "doi:10.1109/TIT.1973.1055037",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-117",
+      "identity": "doi:10.1016/j.entcs.2005.11.043",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-118",
+      "identity": "doi:10.1002/rsa.20069",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-119",
+      "identity": "publisher:eccc:tr26-047",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-120",
+      "identity": "doi:10.1016/0095-8956(75)90067-2",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-121",
+      "identity": "doi:10.1016/S0019-9958(85)80012-7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-122",
+      "identity": "doi:10.1016/0895-7177(88)90486-4",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-123",
+      "identity": "doi:10.1137/1.9781611975031.99",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-124",
+      "identity": "doi:10.1016/j.tcs.2026.115746",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-125",
+      "identity": "publisher:c2sp:blake3-v1-0-0",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-126",
+      "identity": "doi:10.1007/s00224-026-10266-x",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-127",
+      "identity": "doi:10.1007/978-3-642-54242-8_21",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-128",
+      "identity": "arxiv:1305.3224",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-129",
+      "identity": "doi:10.1145/2636924",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-130",
+      "identity": "arxiv:1304.3816",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-131",
+      "identity": "doi:10.4230/LIPIcs.ITCS.2024.53",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-132",
+      "identity": "doi:10.1016/j.ic.2014.12.011",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-133",
+      "identity": "doi:10.1016/j.ic.2019.05.001",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-134",
+      "identity": "doi:10.1214/aoms/1177729032",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-135",
+      "identity": "doi:10.1016/0095-8956(91)90097-4",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-136",
+      "identity": "arxiv:1111.3279",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-137",
+      "identity": "doi:10.1090/proc/15673",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-138",
+      "identity": "doi:10.1109/ISIT.2005.1523645",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-139",
+      "identity": "arxiv:2508.09841",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-140",
+      "identity": "doi:10.37236/14115",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-141",
+      "identity": "doi:10.1137/090766619",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-142",
+      "identity": "doi:10.1016/j.jcss.2007.06.020",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-143",
+      "identity": "doi:10.1145/3442357",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-144",
+      "identity": "arxiv:2609.15063",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-145",
+      "identity": "arxiv:2602.14716",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-146",
+      "identity": "doi:10.1016/j.disc.2022.113025",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-147",
+      "identity": "doi:10.1016/j.disc.2024.114029",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-148",
+      "identity": "doi:10.1006/jctb.2002.2123",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-149",
+      "identity": "arxiv:2609.26757",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-150",
+      "identity": "doi:10.1145/1595391.1595394",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-151",
+      "identity": "doi:10.1137/20M1325769",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-152",
+      "identity": "doi:10.1007/s00493-008-2195-2",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-153",
+      "identity": "arxiv:2609.39680",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-154",
+      "identity": "doi:10.4086/cjtcs.1999.011",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-155",
+      "identity": "doi:10.4230/LIPIcs.MFCS.2022.47",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-156",
+      "identity": "doi:10.1109/SFCS.1991.185352",
+      "alternate_identities": [
+        "doi:10.1007/BF01185212"
+      ]
+    },
+    {
+      "id": "LIT-157",
+      "identity": "doi:10.1145/3618260.3649686",
+      "alternate_identities": [
+        "doi:10.1145/3707202"
+      ]
+    },
+    {
+      "id": "LIT-158",
+      "identity": "doi:10.1007/978-3-031-91092-0_11",
+      "alternate_identities": [
+        "publisher:iacr:2025-358"
+      ]
+    },
+    {
+      "id": "LIT-159",
+      "identity": "doi:10.4230/LIPIcs.AFT.2023.29",
+      "alternate_identities": [
+        "arxiv:2307.04085"
+      ]
+    },
+    {
+      "id": "LIT-160",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2025.123",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-161",
+      "identity": "doi:10.1145/3717823.3718217",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-162",
+      "identity": "doi:10.1145/3717823.3718131",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-163",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2025.111",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-164",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2025.92",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-165",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2025.77",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-166",
+      "identity": "doi:10.1145/3717823.3718168",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-167",
+      "identity": "usenix:fast25:zhou-wenbin",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-168",
+      "identity": "usenix:osdi25:lyerly",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-169",
+      "identity": "usenix:osdi25:park-sujin",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-170",
+      "identity": "usenix:osdi26:li-liujia",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-171",
+      "identity": "usenix:osdi26:xia",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-172",
+      "identity": "usenix:osdi26:mao-ziming-writeguards",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-173",
+      "identity": "usenix:osdi26:xie-yizheng",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-174",
+      "identity": "usenix:osdi26:yang-zhijun",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-175",
+      "identity": "usenix:fast26:zhao",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-176",
+      "identity": "usenix:fast26:ren",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-177",
+      "identity": "doi:10.1137/S009753970240481X",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-178",
+      "identity": "doi:10.1137/110842211",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-179",
+      "identity": "doi:10.1109/FOCS57990.2023.00112",
+      "alternate_identities": [
+        "arxiv:2306.02253"
+      ]
+    },
+    {
+      "id": "LIT-180",
+      "identity": "doi:10.1002/spe.3433",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-181",
+      "identity": "arxiv:2608.06066",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-182",
+      "identity": "doi:10.1145/3654978",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-183",
+      "identity": "doi:10.1007/s00224-025-10229-8",
+      "alternate_identities": [
+        "arxiv:2405.15088",
+        "doi:10.1007/978-3-031-72200-4_16"
+      ]
+    },
+    {
+      "id": "LIT-184",
+      "identity": "doi:10.1016/j.future.2026.108425",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-185",
+      "identity": "doi:10.14778/3796195.3796208",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-186",
+      "identity": "doi:10.1109/ICDE65706.2026.00194",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-187",
+      "identity": "doi:10.4230/LIPIcs.SEA.2025.9",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-188",
+      "identity": "doi:10.4230/LIPIcs.ESA.2025.92",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-189",
+      "identity": "doi:10.4230/LIPIcs.ESA.2025.93",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-190",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2025.93",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-191",
+      "identity": "doi:10.4230/LIPIcs.STACS.2025.18",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-192",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.16",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-193",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.26",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-194",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.44",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-195",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.45",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-196",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.157",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-197",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.125",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-198",
+      "identity": "doi:10.4230/LIPIcs.SWAT.2026.21",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-199",
+      "identity": "doi:10.1007/978-3-032-01878-6_6",
+      "alternate_identities": [
+        "publisher:iacr:2025-234"
+      ]
+    },
+    {
+      "id": "LIT-200",
+      "identity": "doi:10.1007/978-3-032-25330-9_7",
+      "alternate_identities": [
+        "publisher:iacr:2025-1558"
+      ]
+    },
+    {
+      "id": "LIT-201",
+      "identity": "doi:10.4230/LIPIcs.ITCS.2026.71",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-202",
+      "identity": "doi:10.1007/978-3-642-00457-5_30",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-203",
+      "identity": "publisher:iacr:2025-110",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-204",
+      "identity": "doi:10.1007/978-3-642-14712-8_11",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-206",
+      "identity": "usenix:osdi25:leblanc",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-207",
+      "identity": "doi:10.1145/2872362.2872406",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-208",
+      "identity": "doi:10.15514/ISPRAS-2026-38(1)-7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-209",
+      "identity": "doi:10.4230/LIPIcs.ITCS.2026.75",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-210",
+      "identity": "arxiv:2603.29233",
+      "alternate_identities": [
+        "publisher:pmlr:v306:kim26l"
+      ]
+    },
+    {
+      "id": "LIT-211",
+      "identity": "doi:10.1016/j.orl.2025.107382",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-212",
+      "identity": "arxiv:2603.23119",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-213",
+      "identity": "arxiv:2604.24080",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-214",
+      "identity": "arxiv:2609.14066",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-215",
+      "identity": "arxiv:2609.18317",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-216",
+      "identity": "arxiv:2607.11464",
+      "alternate_identities": [
+        "doi:10.1109/ICKG66886.2025.00019"
+      ]
+    },
+    {
+      "id": "LIT-217",
+      "identity": "arxiv:2606.26458",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-218",
+      "identity": "arxiv:2606.25656",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-219",
+      "identity": "arxiv:2606.00610",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-220",
+      "identity": "doi:10.1609/aaai.v40i36.40278",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-221",
+      "identity": "arxiv:2506.05690",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-222",
+      "identity": "arxiv:2510.10114",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-223",
+      "identity": "doi:10.18653/v1/2025.findings-emnlp.568",
+      "alternate_identities": [
+        "arxiv:2410.05779"
+      ]
+    },
+    {
+      "id": "LIT-224",
+      "identity": "arxiv:2501.00309",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-225",
+      "identity": "arxiv:2501.13958",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-226",
+      "identity": "arxiv:2408.08921",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-227",
+      "identity": "arxiv:2404.16130",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-228",
+      "identity": "arxiv:2402.07630",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-229",
+      "identity": "arxiv:2602.05665",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-230",
+      "identity": "arxiv:2606.06036",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-231",
+      "identity": "arxiv:2601.03236",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-232",
+      "identity": "doi:10.18653/v1/2026.acl-demo.27",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-233",
+      "identity": "arxiv:2511.07800",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-234",
+      "identity": "arxiv:2511.15715",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-235",
+      "identity": "arxiv:2501.13956",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-236",
+      "identity": "arxiv:2502.12110",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-237",
+      "identity": "arxiv:2502.14802",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-238",
+      "identity": "doi:10.1609/aaai.v38i16.29720",
+      "alternate_identities": [
+        "arxiv:2308.09687"
+      ]
+    },
+    {
+      "id": "LIT-239",
+      "identity": "doi:10.14778/1920841.1920879",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-240",
+      "identity": "arxiv:2504.19413",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-241",
+      "identity": "doi:10.18653/v1/2026.acl-long.252",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-242",
+      "identity": "doi:10.18653/v1/2026.acl-long.1738",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-243",
+      "identity": "arxiv:2609.38353",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-244",
+      "identity": "arxiv:2609.40118",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-245",
+      "identity": "arxiv:2609.08599",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-246",
+      "identity": "doi:10.1162/tacl.a.615",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-247",
+      "identity": "doi:10.18653/v1/2026.findings-acl.679",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-248",
+      "identity": "doi:10.18653/v1/2026.acl-short.47",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-249",
+      "identity": "doi:10.18653/v1/2026.findings-acl.290",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-250",
+      "identity": "doi:10.18653/v1/2026.findings-acl.321",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-251",
+      "identity": "doi:10.63317/35ddm5i6bjyd",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-252",
+      "identity": "doi:10.1145/1265530.1265535",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-253",
+      "identity": "doi:10.1177/22104968251412270",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-254",
+      "identity": "doi:10.1007/978-3-032-26220-2_18",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-255",
+      "identity": "doi:10.48786/EDBT.2026.05",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-256",
+      "identity": "arxiv:2510.13590",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-257",
+      "identity": "doi:10.18653/v1/2026.acl-long.1776",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-258",
+      "identity": "doi:10.1137/1.9781611978971.65",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-259",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.4",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-260",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.5",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-261",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.6",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-262",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-263",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.9",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-264",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.10",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-265",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.14",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-266",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.15",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-267",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.16",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-268",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.17",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-269",
+      "identity": "doi:10.4230/LIPIcs.SAND.2026.19",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-270",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.122",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-271",
+      "identity": "doi:10.4230/LIPIcs.LICS.2026.36",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-272",
+      "identity": "arxiv:2606.06044",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-273",
+      "identity": "arxiv:2606.15778",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-274",
+      "identity": "arxiv:2508.01680",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-275",
+      "identity": "arxiv:2601.16462",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-276",
+      "identity": "arxiv:2510.16582",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-277",
+      "identity": "arxiv:2603.00026",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-278",
+      "identity": "doi:10.1007/978-981-96-0668-9_19",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-279",
+      "identity": "doi:10.1016/j.ic.2021.104862",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-280",
+      "identity": "doi:10.1016/j.neunet.2025.108056",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-281",
+      "identity": "doi:10.4230/LIPIcs.MFCS.2025.87",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-282",
+      "identity": "doi:10.1007/s00224-025-10238-7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-283",
+      "identity": "doi:10.4230/LIPIcs.ITCS.2026.102",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-284",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-285",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.35",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-286",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.57",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-287",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.59",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-288",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.108",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-289",
+      "identity": "doi:10.4230/LIPIcs.ESA.2026.109",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-290",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.15",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-291",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.70",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-292",
+      "identity": "doi:10.4230/LIPIcs.ICALP.2026.105",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-293",
+      "identity": "doi:10.4230/LIPIcs.SWAT.2026.12",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-294",
+      "identity": "arxiv:2609.23315",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-295",
+      "identity": "arxiv:2608.08055",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-296",
+      "identity": "arxiv:2606.17183",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-297",
+      "identity": "arxiv:2510.13614",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-298",
+      "identity": "doi:10.1137/24M1638215",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-299",
+      "identity": "doi:10.7155/jgaa.v30i1.3148",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-300",
+      "identity": "doi:10.1007/s44443-025-00310-0",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-301",
+      "identity": "doi:10.1145/3776737",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-302",
+      "identity": "arxiv:2607.21390",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-303",
+      "identity": "arxiv:2604.28096",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-304",
+      "identity": "arxiv:2506.21436",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-305",
+      "identity": "arxiv:2402.11028",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-306",
+      "identity": "arxiv:0803.0792",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-307",
+      "identity": "doi:10.1109/ICDE65706.2026.00177",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-308",
+      "identity": "doi:10.1109/ICDE65706.2026.00179",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-309",
+      "identity": "arxiv:2607.18368",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-310",
+      "identity": "arxiv:2605.07121",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-311",
+      "identity": "arxiv:2604.17114",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-312",
+      "identity": "doi:10.1038/s41598-026-51488-w",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-313",
+      "identity": "doi:10.1145/3183713.3183724",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-314",
+      "identity": "doi:10.1609/aaai.v40i19.38619",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-315",
+      "identity": "doi:10.1007/s00778-026-00977-5",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-316",
+      "identity": "doi:10.14778/3819518.3819556",
+      "alternate_identities": [
+        "arxiv:2512.03413"
+      ]
+    },
+    {
+      "id": "LIT-317",
+      "identity": "arxiv:2405.14831",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-318",
+      "identity": "arxiv:2310.08560",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-319",
+      "identity": "doi:10.1038/nbt.4227",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-320",
+      "identity": "doi:10.1093/bioinformatics/btz575",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-321",
+      "identity": "doi:10.1186/s13059-020-02135-8",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-322",
+      "identity": "doi:10.1016/j.csbj.2021.06.047",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-323",
+      "identity": "doi:10.1093/bioinformatics/btac308",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-324",
+      "identity": "doi:10.1038/s41586-023-05896-x",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-325",
+      "identity": "doi:10.1038/s41587-023-01793-w",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-326",
+      "identity": "doi:10.1038/s41588-024-02029-6",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-327",
+      "identity": "doi:10.1186/s13059-025-03606-6",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-328",
+      "identity": "doi:10.4230/LIPIcs.SEA.2025.13",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-329",
+      "identity": "doi:10.1038/s41586-025-09603-w",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-330",
+      "identity": "doi:10.1038/s41588-025-02478-7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-331",
+      "identity": "doi:10.1038/s41586-026-10924-7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-332",
+      "identity": "doi:10.1186/s13059-026-04242-4",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-333",
+      "identity": "doi:10.1038/s41576-026-00987-7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-334",
+      "identity": "doi:10.1186/s13059-026-04017-x",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-335",
+      "identity": "doi:10.1038/s41467-026-74126-5",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-336",
+      "identity": "doi:10.1038/s41586-024-07973-1",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-337",
+      "identity": "doi:10.1038/s41586-025-08993-1",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-338",
+      "identity": "doi:10.1038/s41593-025-01986-3",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-339",
+      "identity": "doi:10.1038/s41593-026-02231-1",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-340",
+      "identity": "doi:10.1038/s41593-026-02230-2",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-341",
+      "identity": "doi:10.1038/s41583-025-01012-2",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-342",
+      "identity": "doi:10.1038/s41467-024-44871-6",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-343",
+      "identity": "doi:10.1038/s41593-026-02357-2",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-344",
+      "identity": "doi:10.1016/j.nlm.2025.108057",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-345",
+      "identity": "doi:10.1126/science.aaj2038",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-346",
+      "identity": "doi:10.1038/nbt.4079",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-347",
+      "identity": "doi:10.1093/bioinformatics/btaf618",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-348",
+      "identity": "doi:10.1093/nargab/lqab126",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-349",
+      "identity": "usenix:osdi04:li-j",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-350",
+      "identity": "doi:10.1016/j.ic.2018.03.004",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-351",
+      "identity": "doi:10.1016/j.jisa.2026.104444",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-352",
+      "identity": "doi:10.1145/2213977.2213987",
+      "alternate_identities": [
+        "arxiv:1105.5933"
+      ]
+    },
+    {
+      "id": "LIT-353",
+      "identity": "doi:10.1145/2897518.2897556",
+      "alternate_identities": [
+        "arxiv:1512.01293"
+      ]
+    },
+    {
+      "id": "LIT-354",
+      "identity": "doi:10.1016/0022-0000(89)90034-2",
+      "alternate_identities": [
+        "doi:10.1145/12130.12142"
+      ]
+    },
+    {
+      "id": "LIT-355",
+      "identity": "arxiv:2608.25206",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-356",
+      "identity": "doi:10.1016/j.future.2024.107629",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-357",
+      "identity": "arxiv:2610.06783",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-358",
+      "identity": "doi:10.1109/SP61157.2025.00247",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-359",
+      "identity": "arxiv:2507.22265",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-360",
+      "identity": "arxiv:2609.38772",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-361",
+      "identity": "arxiv:2603.00428",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-362",
+      "identity": "arxiv:2602.23282",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-363",
+      "identity": "arxiv:2605.03274",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-364",
+      "identity": "arxiv:2608.12990",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-365",
+      "identity": "doi:10.1073/pnas.2004821117",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-366",
+      "identity": "doi:10.1007/s00222-014-0562-8",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-367",
+      "identity": "doi:10.1090/S0894-0347-2014-00816-X",
+      "alternate_identities": [
+        "arxiv:1204.6530"
+      ]
+    },
+    {
+      "id": "LIT-368",
+      "identity": "doi:10.1007/s00493-026-00214-1",
+      "alternate_identities": [
+        "arxiv:2408.06617"
+      ]
+    },
+    {
+      "id": "LIT-369",
+      "identity": "arxiv:1801.04584",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-370",
+      "identity": "doi:10.1137/21M1428431",
+      "alternate_identities": [
+        "doi:10.1007/978-3-030-84259-8_20"
+      ]
+    },
+    {
+      "id": "LIT-371",
+      "identity": "arxiv:1704.06185",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-372",
+      "identity": "arxiv:2608.19172",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-373",
+      "identity": "doi:10.4230/LIPIcs.CCC.2026.41",
+      "alternate_identities": [
+        "arxiv:2609.18024"
+      ]
+    },
+    {
+      "id": "LIT-374",
+      "identity": "doi:10.1016/j.ffa.2024.102569",
+      "alternate_identities": [
+        "arxiv:2312.02397"
+      ]
+    },
+    {
+      "id": "LIT-375",
+      "identity": "doi:10.1007/s10623-024-01489-5",
+      "alternate_identities": [
+        "arxiv:2401.10523"
+      ]
+    },
+    {
+      "id": "LIT-376",
+      "identity": "doi:10.1016/j.ffa.2025.102746",
+      "alternate_identities": [
+        "arxiv:2505.03671"
+      ]
+    },
+    {
+      "id": "LIT-377",
+      "identity": "doi:10.1112/blms.70382",
+      "alternate_identities": [
+        "arxiv:2510.07225"
+      ]
+    },
+    {
+      "id": "LIT-378",
+      "identity": "doi:10.1101/gr.276607.122",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-379",
+      "identity": "doi:10.3389/fgene.2025.1679660",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-380",
+      "identity": "doi:10.18653/v1/2024.acl-long.8",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-381",
+      "identity": "doi:10.18653/v1/2024.findings-emnlp.543",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-382",
+      "identity": "publisher:aclanthology:2025-neusymbridge-1-2",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-383",
+      "identity": "arxiv:2507.23581",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-384",
+      "identity": "doi:10.5281/zenodo.21039806",
+      "alternate_identities": [
+        "arxiv:2509.16780"
+      ]
+    },
+    {
+      "id": "LIT-385",
+      "identity": "doi:10.1145/3798129.3800774",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-386",
+      "identity": "arxiv:2505.12891",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-387",
+      "identity": "doi:10.64898/2026.03.26.714584",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-388",
+      "identity": "publisher:pmlr-v306-wittig26a",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-389",
+      "identity": "publisher:pmlr-v306-fetrat-qharabagh26a",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-390",
+      "identity": "publisher:pmlr-v306-zhu26e",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-391",
+      "identity": "publisher:pmlr-v306-koke26a",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-392",
+      "identity": "publisher:pmlr-v306-li26ig",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-393",
+      "identity": "publisher:pmlr-v306-ye26f",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-394",
+      "identity": "publisher:pmlr-v306-john26a",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-395",
+      "identity": "publisher:pmlr-v306-de-castelli26a",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-396",
+      "identity": "publisher:pmlr-v306-wang26ip",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-397",
+      "identity": "publisher:pmlr-v306-shi26n",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-398",
+      "identity": "doi:10.1137/1.9781611978971.5",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-399",
+      "identity": "doi:10.1137/1.9781611978971.7",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-400",
+      "identity": "doi:10.1137/1.9781611978971.67",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-401",
+      "identity": "doi:10.1137/1.9781611978971.11",
+      "alternate_identities": []
+    },
+    {
+      "id": "LIT-402",
+      "identity": "publisher:eccc-tr26-129",
+      "alternate_identities": []
+    }
+  ]
+}

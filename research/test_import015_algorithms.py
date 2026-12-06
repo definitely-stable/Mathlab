@@ -19,10 +19,10 @@ class Import015Tests(unittest.TestCase):
 
     def test_five_new_canonical_records(self):
         entries=self.data["entries"]
-        self.assertEqual(len(entries),401)
-        self.assertEqual(len({e["id"] for e in entries}),401)
-        self.assertEqual(len({e["identity"].lower() for e in entries}),401)
-        self.assertEqual({e["id"] for e in entries if int(e["id"][4:])>=398},set(IDS))
+        self.assertEqual(len(entries),409)
+        self.assertEqual(len({e["id"] for e in entries}),409)
+        self.assertEqual(len({e["identity"].lower() for e in entries}),409)
+        self.assertEqual({e["id"] for e in entries if 398 <= int(e["id"][4:]) <= 402},set(IDS))
         self.assertEqual(len({e["track"] for e in entries}),22)
         self.assertEqual(valid(self.data,self.registry),[])
 

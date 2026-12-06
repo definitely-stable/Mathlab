@@ -2,7 +2,7 @@
 
 > Generated from `literature.json` by `research/literature.py`. Редактировать следует только JSON.
 
-Срез: **2026-10-11** · **401** проверенных ссылок на первичные публикации/авторские рукописи.
+Срез: **2026-12-06** · **409** проверенных ссылок на первичные публикации/авторские рукописи.
 
 **Критически важно:** проверенная библиография или авторский abstract не равны независимо проверенному доказательству, статистическому результату либо научной новизне. Точные условия — в каждой записи.
 
@@ -10,7 +10,7 @@
 
 | Направление | Записей |
 | --- | ---: |
-| [Кодирование, ограниченная поддержка, экстремальные границы](#sparse-coding) | 24 |
+| [Кодирование, ограниченная поддержка, экстремальные границы](#sparse-coding) | 25 |
 | [Динамические структуры, каноничность и локальность правок](#dynamic-data-structures) | 38 |
 | [Инкрементальные вычисления и сертификаты](#incremental-computation) | 25 |
 | [DELSK: поиск delta-базы, сжатие, признаки](#delta-base-selection) | 15 |
@@ -18,7 +18,7 @@
 | [Сжатые структуры, индексация строк и нижние границы](#compressed-indexing) | 20 |
 | [Онлайн-оптимизация, конкурентные оценки и барьеры](#online-optimization) | 12 |
 | [Кэширование, online paging, консистентность и память](#caching) | 7 |
-| [Динамические графы, гиперграфы и sparsification](#graph-algorithms) | 63 |
+| [Динамические графы, гиперграфы и sparsification](#graph-algorithms) | 68 |
 | [DNA, пангеномы, de Bruijn и sequence graph индексы](#genomic-graphs) | 19 |
 | [Когнитивные карты, гиппокамп, engram и биологическая память](#biological-memory) | 10 |
 | [Молекулярная запись в DNA, кодирование и графовая реконструкция](#molecular-dna-storage) | 5 |
@@ -26,7 +26,7 @@
 | [Графовая память агентов, темпоральность и эволюция знаний](#agent-memory) | 30 |
 | [Графовые зависимости шагов рассуждения, DAG-планирование](#graph-reasoning) | 3 |
 | [Теория обучения графовым алгоритмам, перенос GFM и устойчивость представлений](#graph-learning-theory) | 7 |
-| [Алгебраические алгоритмы, subset sum и разреженные матрицы](#algebraic-algorithms) | 17 |
+| [Алгебраические алгоритмы, subset sum и разреженные матрицы](#algebraic-algorithms) | 19 |
 | [Машинные доказательства, сертификаты и верификация](#proof-certification) | 30 |
 | [Нижние границы доказательств, IPS/PIT и сертификаты](#proof-complexity) | 13 |
 | [Алгебраические схемы, математика и нижние границы](#algebraic-complexity) | 4 |
@@ -353,6 +353,19 @@ Naor и Verstraëte (Combinatorica 2008) исследуют верхние оц�
 **Связь с исследованиями →** [ML-001](INDEX.md#ml-001), [ML-002](INDEX.md#ml-002)
 
 **Происхождение цитаты / пересечения →** [MATHLAB:docs/research/RESEARCH-LITERATURE-011-EXTERNAL-PDF-AUDIT-2026.md](https://github.com/definitely-stable/Mathlab/blob/af1f18470d46fb6068e5c51fb16224abb4cfb093/docs/research/RESEARCH-LITERATURE-011-EXTERNAL-PDF-AUDIT-2026.md) (model_overlap)
+
+### LIT-409
+**[Explicit Capacity-Achieving Quantum LDPC Codes List Decodable in Near-linear Time](https://arxiv.org/abs/2609.40313)** (2026)
+
+Препринт v1 от 30.09.2026 заявляет явные quantum LDPC codes со списочным декодированием близко к quantum Singleton bound и почти линейным временем; SODA 2027 to appear.
+
+**Ограничение:** GIO #797: AEL-усиление и weak regularity не дают автоматической CSS конструкции из GQ. Проверять GF2 commutation, bounded weights, distance и модель декодирования; не приравнивать GF5 signed trades к logical operators.
+
+**Идентичность:** `arxiv:2609.40313` · **Авторы:** William Gay, Fernando Granha Jeronimo, Abhi Shukul · **Проверка:** `primary_abstract_checked` · **Доказательство:** НЕ перепроверено · **Бенчмарк:** НЕ воспроизведён.
+
+**Связь с исследованиями →** [ML-001](INDEX.md#ml-001), [ML-002](INDEX.md#ml-002)
+
+**Происхождение цитаты / пересечения →** [MATHLAB:docs/research/catalog/FRONTIER-2026.md](https://github.com/definitely-stable/Mathlab/blob/0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c/docs/research/catalog/FRONTIER-2026.md) (model_overlap)
 
 
 ## dynamic-data-structures
@@ -2980,6 +2993,71 @@ SODA 2026: вложение взвешенного ориентированно�
 
 **Происхождение цитаты / пересечения →** [MATHLAB:docs/research/RESEARCH-LITERATURE-015-2026-DAG-LZ77-AUTOMATA.md](https://github.com/definitely-stable/Mathlab/blob/808a07737c891d6d602ce999ab0b51f0042c4686/docs/research/RESEARCH-LITERATURE-015-2026-DAG-LZ77-AUTOMATA.md) (model_overlap)
 
+### LIT-404
+**[Conflict-free hypergraph matchings](https://doi.org/10.1112/jlms.12899)** (2022)
+
+Для почти регулярного равномерного гиперграфа с малыми кодегри и допустимой системой конфликтов авторы получают почти совершенную свободную от конфликтов упаковку. Препринт 2022, журнальная версия 2024.
+
+**Ограничение:** GIO #792/#795: сначала доказать near-regularity, codegree и conflict-system inequalities для actual six-ID family. Resilience и линейная упаковка не влекут покрытие 1-o(1).
+
+**Идентичность:** `doi:10.1112/jlms.12899` · **Также:** arxiv:2205.05564, doi:10.1137/1.9781611977554.ch115 · **Авторы:** Stefan Glock, Felix Joos, Jaehoon Kim, Marcus Kühn, Lyuben Lichev · **Проверка:** `publisher_abstract_checked` · **Доказательство:** НЕ перепроверено · **Бенчмарк:** НЕ воспроизведён.
+
+**Связь с исследованиями →** [ML-002](INDEX.md#ml-002), [ML-009](INDEX.md#ml-009)
+
+**Происхождение цитаты / пересечения →** [MATHLAB:docs/research/catalog/FRONTIER-2026.md](https://github.com/definitely-stable/Mathlab/blob/0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c/docs/research/catalog/FRONTIER-2026.md) (model_overlap)
+
+### LIT-405
+**[Independent Sets in Hypergraphs](https://arxiv.org/abs/2409.19908)** (2024)
+
+Версия v3 от 16.12.2025: обобщение метода Shearer на локально разреженные равномерные гиперграфы, оценка независимости порядка n(log d/d)^{1/r} в соответствующем режиме.
+
+**Ограничение:** Отличается от классической одноимённой работы LIT-367 Balogh–Morris–Samotij (2015). Для #794 mixed 4/6 нужны отдельные предпосылки; лог-фактор не улучшает степенной показатель.
+
+**Идентичность:** `arxiv:2409.19908` · **Авторы:** Jacques Verstraete, Chase Wilson · **Проверка:** `primary_abstract_checked` · **Доказательство:** НЕ перепроверено · **Бенчмарк:** НЕ воспроизведён.
+
+**Связь с исследованиями →** [ML-002](INDEX.md#ml-002), [ML-009](INDEX.md#ml-009)
+
+**Происхождение цитаты / пересечения →** [MATHLAB:docs/research/catalog/FRONTIER-2026.md](https://github.com/definitely-stable/Mathlab/blob/0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c/docs/research/catalog/FRONTIER-2026.md) (model_overlap)
+
+### LIT-406
+**[Supersaturation for Hypergraph-Weighted Independent Sets](https://arxiv.org/abs/2607.14022)** (2026)
+
+Авторская аннотация формулирует задачу F-независимых множеств, размер которых измеряется числом индуцированных рёбер H на общем множестве вершин.
+
+**Ограничение:** GIO #794/#795: задать F как запрещённые события, H как сохраняемую структуру, проверить условия отдельной теоремы. Не утверждать валидность конкретных оценок без полного source review; authors/version metadata требует уточнения.
+
+**Идентичность:** `arxiv:2607.14022` · **Проверка:** `primary_abstract_checked` · **Доказательство:** НЕ перепроверено · **Бенчмарк:** НЕ воспроизведён.
+
+**Связь с исследованиями →** [ML-002](INDEX.md#ml-002), [ML-009](INDEX.md#ml-009)
+
+**Происхождение цитаты / пересечения →** [MATHLAB:docs/research/catalog/FRONTIER-2026.md](https://github.com/definitely-stable/Mathlab/blob/0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c/docs/research/catalog/FRONTIER-2026.md) (model_overlap)
+
+### LIT-407
+**[Primitive flag-transitive generalized quadrangles](https://arxiv.org/abs/2610.38819)** (2026)
+
+Авторы заявляют завершение классификационного результата Кантора в классе flag-transitive GQ с примитивным действием на точках и прямых, в частности закрытие почти простых групп типа Ли.
+
+**Ограничение:** GIO #793: класс ограничен группой автоморфизмов; не классификация всех GQ и не доказательство абстрактного T3. Не заменять дефект проекций групповой симметрией.
+
+**Идентичность:** `arxiv:2610.38819` · **Авторы:** Timothy C. Burness, Tao Feng, Jianbing Lu · **Проверка:** `primary_abstract_checked` · **Доказательство:** НЕ перепроверено · **Бенчмарк:** НЕ воспроизведён.
+
+**Связь с исследованиями →** [ML-002](INDEX.md#ml-002), [ML-010](INDEX.md#ml-010)
+
+**Происхождение цитаты / пересечения →** [MATHLAB:docs/research/catalog/FRONTIER-2026.md](https://github.com/definitely-stable/Mathlab/blob/0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c/docs/research/catalog/FRONTIER-2026.md) (model_overlap)
+
+### LIT-410
+**[A streamlined proof of the Kakeya set conjecture in $\mathbb{R}^3$](https://arxiv.org/abs/2601.14411)** (2026)
+
+Препринт v2 от 11.10.2026: упрощённое доказательство трёхмерной задачи Какея, Mathematika to appear.
+
+**Ограничение:** GIO #793: только методологическое пересечение через multiscale и HEAVY/LOW. Евклидова оценка размерности не доказывает дискретный Gram envelope.
+
+**Идентичность:** `arxiv:2601.14411` · **Авторы:** Larry Guth, Hong Wang, Joshua Zahl · **Проверка:** `primary_abstract_checked` · **Доказательство:** НЕ перепроверено · **Бенчмарк:** НЕ воспроизведён.
+
+**Связь с исследованиями →** [ML-004](INDEX.md#ml-004), [ML-005](INDEX.md#ml-005)
+
+**Происхождение цитаты / пересечения →** [MATHLAB:docs/research/catalog/FRONTIER-2026.md](https://github.com/definitely-stable/Mathlab/blob/0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c/docs/research/catalog/FRONTIER-2026.md) (model_overlap)
+
 
 ## genomic-graphs
 *DNA, пангеномы, de Bruijn и sequence graph индексы*
@@ -4666,6 +4744,32 @@ SODA 2026: разрешимость вопроса о детерминизаци
 **Связь с исследованиями →** [ML-004](INDEX.md#ml-004), [OM-129](INDEX.md#om-129)
 
 **Происхождение цитаты / пересечения →** [MATHLAB:docs/research/RESEARCH-LITERATURE-015-2026-DAG-LZ77-AUTOMATA.md](https://github.com/definitely-stable/Mathlab/blob/808a07737c891d6d602ce999ab0b51f0042c4686/docs/research/RESEARCH-LITERATURE-015-2026-DAG-LZ77-AUTOMATA.md) (model_overlap)
+
+### LIT-403
+**[Marton’s conjecture in abelian groups with bounded torsion](https://doi.org/10.5802/afst.1839)** (2024)
+
+Для конечного непустого A в абелевой группе кручения t, |A+A|≤K|A|: покрытие не более (2K)^{O(t³)} смежными классами подгруппы размера ≤|A|. Препринт 2024, журнал 2026.
+
+**Ограничение:** GIO #794: фиксировать t=5 и измерять малое удвоение конкретного локального множества; signed nontrivial energy или произвольный набор столбцов не дают гипотезу автоматически. Не доказано улучшение ASET.
+
+**Идентичность:** `doi:10.5802/afst.1839` · **Также:** arxiv:2404.02244 · **Авторы:** W. Timothy Gowers, Ben Green, Freddie Manners, Terence Tao · **Проверка:** `publisher_abstract_checked` · **Доказательство:** НЕ перепроверено · **Бенчмарк:** НЕ воспроизведён.
+
+**Связь с исследованиями →** [ML-002](INDEX.md#ml-002), [ML-007](INDEX.md#ml-007)
+
+**Происхождение цитаты / пересечения →** [MATHLAB:docs/research/catalog/FRONTIER-2026.md](https://github.com/definitely-stable/Mathlab/blob/0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c/docs/research/catalog/FRONTIER-2026.md) (model_overlap)
+
+### LIT-408
+**[The sum-product conjecture is false for real numbers](https://arxiv.org/abs/2605.28781)** (2026)
+
+Препринт v1 от 27.05.2026: конструкции A⊂R из алгебраических целых с max(|A+A|,|AA|)≤|A|^{2-c}; авторы также заявляют аналоги в других полях.
+
+**Ограничение:** GIO #794: не переносить growing field или алгебраические целые на фиксированную GF(5), checksum и support-4. Нужна явная редукция и полная проверка all-order signed trades.
+
+**Идентичность:** `arxiv:2605.28781` · **Авторы:** Thomas F Bloom, Will Sawin, Carl Schildkraut, Dmitrii Zhelezov · **Проверка:** `primary_abstract_checked` · **Доказательство:** НЕ перепроверено · **Бенчмарк:** НЕ воспроизведён.
+
+**Связь с исследованиями →** [ML-002](INDEX.md#ml-002), [ML-007](INDEX.md#ml-007)
+
+**Происхождение цитаты / пересечения →** [MATHLAB:docs/research/catalog/FRONTIER-2026.md](https://github.com/definitely-stable/Mathlab/blob/0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c/docs/research/catalog/FRONTIER-2026.md) (model_overlap)
 
 
 ## proof-certification

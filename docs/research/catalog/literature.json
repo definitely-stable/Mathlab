@@ -1,6 +1,6 @@
 {
   "schema": "mathlab.external-literature.v1",
-  "snapshot_date": "2026-10-11",
+  "snapshot_date": "2026-12-06",
   "collection": "Curated primary literature mentioned by or model-overlapping Mathlab, DELSK and DeltaMeter; not independently proved",
   "source_snapshots": {
     "MATHLAB": {
@@ -11636,6 +11636,265 @@
           "kind": "model_overlap",
           "path": "docs/research/RESEARCH-LITERATURE-015-2026-DAG-LZ77-AUTOMATA.md",
           "source_sha": "808a07737c891d6d602ce999ab0b51f0042c4686"
+        }
+      ]
+    },
+    {
+      "id": "LIT-403",
+      "identity": "doi:10.5802/afst.1839",
+      "year": 2024,
+      "title": "Marton’s conjecture in abelian groups with bounded torsion",
+      "track": "algebraic-algorithms",
+      "authors": [
+        "W. Timothy Gowers",
+        "Ben Green",
+        "Freddie Manners",
+        "Terence Tao"
+      ],
+      "maps_to": [
+        "ML-002",
+        "ML-007"
+      ],
+      "summary_ru": "Для конечного непустого A в абелевой группе кручения t, |A+A|≤K|A|: покрытие не более (2K)^{O(t³)} смежными классами подгруппы размера ≤|A|. Препринт 2024, журнал 2026.",
+      "limits_ru": "GIO #794: фиксировать t=5 и измерять малое удвоение конкретного локального множества; signed nontrivial energy или произвольный набор столбцов не дают гипотезу автоматически. Не доказано улучшение ASET.",
+      "primary_url": "https://doi.org/10.5802/afst.1839",
+      "alternate_identities": [
+        "arxiv:2404.02244"
+      ],
+      "venue": "Annales de la Faculté des Sciences de Toulouse (2026)",
+      "verification": "publisher_abstract_checked",
+      "full_proof_verified": false,
+      "independent_reproduction": false,
+      "mentioned_in": [
+        {
+          "repo": "MATHLAB",
+          "path": "docs/research/catalog/FRONTIER-2026.md",
+          "kind": "model_overlap",
+          "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c"
+        }
+      ]
+    },
+    {
+      "id": "LIT-404",
+      "identity": "doi:10.1112/jlms.12899",
+      "year": 2022,
+      "title": "Conflict-free hypergraph matchings",
+      "track": "graph-algorithms",
+      "authors": [
+        "Stefan Glock",
+        "Felix Joos",
+        "Jaehoon Kim",
+        "Marcus Kühn",
+        "Lyuben Lichev"
+      ],
+      "maps_to": [
+        "ML-002",
+        "ML-009"
+      ],
+      "summary_ru": "Для почти регулярного равномерного гиперграфа с малыми кодегри и допустимой системой конфликтов авторы получают почти совершенную свободную от конфликтов упаковку. Препринт 2022, журнальная версия 2024.",
+      "limits_ru": "GIO #792/#795: сначала доказать near-regularity, codegree и conflict-system inequalities для actual six-ID family. Resilience и линейная упаковка не влекут покрытие 1-o(1).",
+      "primary_url": "https://doi.org/10.1112/jlms.12899",
+      "alternate_identities": [
+        "arxiv:2205.05564",
+        "doi:10.1137/1.9781611977554.ch115"
+      ],
+      "venue": "Journal of the London Mathematical Society (2024)",
+      "verification": "publisher_abstract_checked",
+      "full_proof_verified": false,
+      "independent_reproduction": false,
+      "mentioned_in": [
+        {
+          "repo": "MATHLAB",
+          "path": "docs/research/catalog/FRONTIER-2026.md",
+          "kind": "model_overlap",
+          "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c"
+        }
+      ]
+    },
+    {
+      "id": "LIT-405",
+      "identity": "arxiv:2409.19908",
+      "year": 2024,
+      "title": "Independent Sets in Hypergraphs",
+      "track": "graph-algorithms",
+      "authors": [
+        "Jacques Verstraete",
+        "Chase Wilson"
+      ],
+      "maps_to": [
+        "ML-002",
+        "ML-009"
+      ],
+      "summary_ru": "Версия v3 от 16.12.2025: обобщение метода Shearer на локально разреженные равномерные гиперграфы, оценка независимости порядка n(log d/d)^{1/r} в соответствующем режиме.",
+      "limits_ru": "Отличается от классической одноимённой работы LIT-367 Balogh–Morris–Samotij (2015). Для #794 mixed 4/6 нужны отдельные предпосылки; лог-фактор не улучшает степенной показатель.",
+      "primary_url": "https://arxiv.org/abs/2409.19908",
+      "alternate_identities": [],
+      "venue": "arXiv v3 (2025)",
+      "verification": "primary_abstract_checked",
+      "full_proof_verified": false,
+      "independent_reproduction": false,
+      "mentioned_in": [
+        {
+          "repo": "MATHLAB",
+          "path": "docs/research/catalog/FRONTIER-2026.md",
+          "kind": "model_overlap",
+          "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c"
+        }
+      ]
+    },
+    {
+      "id": "LIT-406",
+      "identity": "arxiv:2607.14022",
+      "year": 2026,
+      "title": "Supersaturation for Hypergraph-Weighted Independent Sets",
+      "track": "graph-algorithms",
+      "maps_to": [
+        "ML-002",
+        "ML-009"
+      ],
+      "summary_ru": "Авторская аннотация формулирует задачу F-независимых множеств, размер которых измеряется числом индуцированных рёбер H на общем множестве вершин.",
+      "limits_ru": "GIO #794/#795: задать F как запрещённые события, H как сохраняемую структуру, проверить условия отдельной теоремы. Не утверждать валидность конкретных оценок без полного source review; authors/version metadata требует уточнения.",
+      "primary_url": "https://arxiv.org/abs/2607.14022",
+      "alternate_identities": [],
+      "venue": "arXiv (2026)",
+      "verification": "primary_abstract_checked",
+      "full_proof_verified": false,
+      "independent_reproduction": false,
+      "mentioned_in": [
+        {
+          "repo": "MATHLAB",
+          "path": "docs/research/catalog/FRONTIER-2026.md",
+          "kind": "model_overlap",
+          "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c"
+        }
+      ]
+    },
+    {
+      "id": "LIT-407",
+      "identity": "arxiv:2610.38819",
+      "year": 2026,
+      "title": "Primitive flag-transitive generalized quadrangles",
+      "track": "graph-algorithms",
+      "authors": [
+        "Timothy C. Burness",
+        "Tao Feng",
+        "Jianbing Lu"
+      ],
+      "maps_to": [
+        "ML-002",
+        "ML-010"
+      ],
+      "summary_ru": "Авторы заявляют завершение классификационного результата Кантора в классе flag-transitive GQ с примитивным действием на точках и прямых, в частности закрытие почти простых групп типа Ли.",
+      "limits_ru": "GIO #793: класс ограничен группой автоморфизмов; не классификация всех GQ и не доказательство абстрактного T3. Не заменять дефект проекций групповой симметрией.",
+      "primary_url": "https://arxiv.org/abs/2610.38819",
+      "alternate_identities": [],
+      "venue": "arXiv (2026)",
+      "verification": "primary_abstract_checked",
+      "full_proof_verified": false,
+      "independent_reproduction": false,
+      "mentioned_in": [
+        {
+          "repo": "MATHLAB",
+          "path": "docs/research/catalog/FRONTIER-2026.md",
+          "kind": "model_overlap",
+          "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c"
+        }
+      ]
+    },
+    {
+      "id": "LIT-408",
+      "identity": "arxiv:2605.28781",
+      "year": 2026,
+      "title": "The sum-product conjecture is false for real numbers",
+      "track": "algebraic-algorithms",
+      "authors": [
+        "Thomas F Bloom",
+        "Will Sawin",
+        "Carl Schildkraut",
+        "Dmitrii Zhelezov"
+      ],
+      "maps_to": [
+        "ML-002",
+        "ML-007"
+      ],
+      "summary_ru": "Препринт v1 от 27.05.2026: конструкции A⊂R из алгебраических целых с max(|A+A|,|AA|)≤|A|^{2-c}; авторы также заявляют аналоги в других полях.",
+      "limits_ru": "GIO #794: не переносить growing field или алгебраические целые на фиксированную GF(5), checksum и support-4. Нужна явная редукция и полная проверка all-order signed trades.",
+      "primary_url": "https://arxiv.org/abs/2605.28781",
+      "alternate_identities": [],
+      "venue": "arXiv v1 (2026)",
+      "verification": "primary_abstract_checked",
+      "full_proof_verified": false,
+      "independent_reproduction": false,
+      "mentioned_in": [
+        {
+          "repo": "MATHLAB",
+          "path": "docs/research/catalog/FRONTIER-2026.md",
+          "kind": "model_overlap",
+          "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c"
+        }
+      ]
+    },
+    {
+      "id": "LIT-409",
+      "identity": "arxiv:2609.40313",
+      "year": 2026,
+      "title": "Explicit Capacity-Achieving Quantum LDPC Codes List Decodable in Near-linear Time",
+      "track": "sparse-coding",
+      "authors": [
+        "William Gay",
+        "Fernando Granha Jeronimo",
+        "Abhi Shukul"
+      ],
+      "maps_to": [
+        "ML-001",
+        "ML-002"
+      ],
+      "summary_ru": "Препринт v1 от 30.09.2026 заявляет явные quantum LDPC codes со списочным декодированием близко к quantum Singleton bound и почти линейным временем; SODA 2027 to appear.",
+      "limits_ru": "GIO #797: AEL-усиление и weak regularity не дают автоматической CSS конструкции из GQ. Проверять GF2 commutation, bounded weights, distance и модель декодирования; не приравнивать GF5 signed trades к logical operators.",
+      "primary_url": "https://arxiv.org/abs/2609.40313",
+      "alternate_identities": [],
+      "venue": "arXiv v1 (2026), SODA 2027 to appear",
+      "verification": "primary_abstract_checked",
+      "full_proof_verified": false,
+      "independent_reproduction": false,
+      "mentioned_in": [
+        {
+          "repo": "MATHLAB",
+          "path": "docs/research/catalog/FRONTIER-2026.md",
+          "kind": "model_overlap",
+          "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c"
+        }
+      ]
+    },
+    {
+      "id": "LIT-410",
+      "identity": "arxiv:2601.14411",
+      "year": 2026,
+      "title": "A streamlined proof of the Kakeya set conjecture in $\\mathbb{R}^3$",
+      "track": "graph-algorithms",
+      "authors": [
+        "Larry Guth",
+        "Hong Wang",
+        "Joshua Zahl"
+      ],
+      "maps_to": [
+        "ML-004",
+        "ML-005"
+      ],
+      "summary_ru": "Препринт v2 от 11.10.2026: упрощённое доказательство трёхмерной задачи Какея, Mathematika to appear.",
+      "limits_ru": "GIO #793: только методологическое пересечение через multiscale и HEAVY/LOW. Евклидова оценка размерности не доказывает дискретный Gram envelope.",
+      "primary_url": "https://arxiv.org/abs/2601.14411",
+      "alternate_identities": [],
+      "venue": "arXiv v2 (2026), Mathematika to appear",
+      "verification": "primary_abstract_checked",
+      "full_proof_verified": false,
+      "independent_reproduction": false,
+      "mentioned_in": [
+        {
+          "repo": "MATHLAB",
+          "path": "docs/research/catalog/FRONTIER-2026.md",
+          "kind": "model_overlap",
+          "source_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c"
         }
       ]
     }
