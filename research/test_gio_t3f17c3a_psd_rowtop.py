@@ -46,6 +46,25 @@ class TestPSDRowTop(unittest.TestCase):
         Wneg=[[F(1) if i==j else F(-9) for j in range(4)] for i in range(4)]
         self.assertEqual(subset_top(Wneg,4),8)
 
+    def test_saturated_support_exact_capacity(self):
+        # All unordered pairs saturate the exact row capacity, including a=2.
+        # The subtraction is per symbol fibre, not once after the sum.
+        for a in range(2,8):
+            labels=list(combinations(range(a),2))
+            n=len(labels)
+            for i,pair in enumerate(labels):
+                support={j for j,other in enumerate(labels)
+                         if i!=j and set(pair)&set(other)}
+                counts=[sum(j!=i and x in other for j,other in enumerate(labels))
+                        for x in pair]
+                self.assertEqual(counts,[a-2,a-2])
+                self.assertEqual(len(support),sum(counts))
+                self.assertEqual(len(support),2*(a-2))
+            W=[[F(0) if i==j else F(1) for j in range(n)] for i in range(n)]
+            self.assertEqual(pairings(W,labels),n*2*(a-2))
+            self.assertEqual(F(row_top_local_energy(W,a)["exact_rowtop_energy"]),
+                             n*2*(a-2))
+
     def test_exact_psd_dominance_with_signed_entries(self):
         W=[[F(3) if i==j else F(-1,3) for j in range(4)] for i in range(4)]
         B=subset_top(W,4)

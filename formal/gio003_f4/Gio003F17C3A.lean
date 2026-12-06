@@ -90,7 +90,7 @@ theorem off_support_cap (R : Finset U) (label : U → Finset X)
   calc
     _ ≤ ((label q).biUnion T).card := Finset.card_le_card hsub
     _ ≤ ∑ x ∈ label q, (T x).card := Finset.card_biUnion_le
-    _ ≤ ∑ _x ∈ label q, Fintype.card X-2 := Finset.sum_le_sum hc
+    _ ≤ ∑ _x ∈ label q, (Fintype.card X-2) := Finset.sum_le_sum hc
     _ = _ := by simp [hp q hq]
 
 end Generic
