@@ -1,0 +1,44 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-INCREMENTAL",
+  "parent_sha": "2cf5508ac8fb2a59de76c6eb1e70e7424ced21ae",
+  "related_issues": [
+    793,
+    794,
+    795,
+    169,
+    176
+  ],
+  "status": "RESEARCH_INPUT",
+  "source_gate": "self-contained exact prefix theorem and finite certificates; no external theorem",
+  "results": [
+    {
+      "id": "PREFIX",
+      "statement": "exact iff x+I1 disjoint I2 and x+I2 disjoint I3; distinct supports and checksum separate cardinalities"
+    },
+    {
+      "id": "COMPLEXITY",
+      "statement": "at most 51*(C(N,2)+C(N,3)) membership queries, O(N^3) exact-key memory, expected constant hash membership not worst-case time guarantee"
+    },
+    {
+      "id": "W33",
+      "statement": "160/160 flags, GF5^20; 669920 distinct triples, zero duplicates; local exact verification",
+      "certificate": "frontier-2026-c3-incremental-witnesses.json"
+    },
+    {
+      "id": "W34",
+      "statement": "425/425 flags, GF5^28; 12704100 distinct triples, zero duplicates; local exact verification",
+      "certificate": "frontier-2026-c3-incremental-witnesses.json"
+    }
+  ],
+  "blockers": [
+    "large-index memory W38",
+    "uniform extendibility or global repair",
+    "asymptotic exponent",
+    "hosted exact-head CI and independent review"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
