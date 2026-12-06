@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C2 — robust owner hypergraphs and codegree gates
+
+[Hybrid saturation, bounded-degree extraction, iid count and obstruction](FRONTIER-2026-C2.md) · [machine method card](frontier-2026-c2.json). RESEARCH_INPUT; original six-ID M=Omega(r^6), Delta1=O(r^2), independent GF5 count tail exp(-Omega(r^4)); abstract regular block counterexample blocks resilience-only higher codegrees; D6 and residual BBo role bounds conditional. Mixed anchors/containers OPEN. Parent #857 CI SUCCESS, acceptance pending.
+
 ## Frontier 2026 C1-local — hypercontractivity and exact projection lift
 
 [Classical GF5 specialization and projection proof](FRONTIER-2026-C1-LOCAL.md) · [machine method card](frontier-2026-c1-local.json). RESEARCH_INPUT; E2<=16^w n² independent of coordinate load, weighted multiplicities, checksum-based balanced lift, <=4 classes per typed star. Fixed-K route STOP for growing bounded-weight distinct sets; weighted/dense embeddings OPEN. Parent #855 CI SUCCESS, acceptance pending. No new ASET exponent.
