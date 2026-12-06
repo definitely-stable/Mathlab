@@ -1,0 +1,100 @@
+name: gio003-g6f17c3b-centered-overlap
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f17c3b-centered-overlap
+    paths:
+      - 'formal/gio003_f4/Gio003F17C3B.lean'
+      - 'research/test_gio_t3f17c3b_centered_overlap.py'
+      - 'docs/research/GIO-003-G6F17C3B-LEAN-CENTERED-OVERLAP.md'
+      - '.github/workflows/gio003-g6f17c3b-centered-overlap.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F17C3B.lean'
+      - 'research/test_gio_t3f17c3b_centered_overlap.py'
+      - 'docs/research/GIO-003-G6F17C3B-LEAN-CENTERED-OVERLAP.md'
+      - '.github/workflows/gio003-g6f17c3b-centered-overlap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-centered-overlap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F17C3B.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F17-C3B theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f17c3b-elan-init.sh
+          sh /tmp/gio003-f17c3b-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check original centered overlap transfer
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C 16A 16B 16C 16D 16E1 16E2 16F 17A 17B 17C1 17C2 17C3A; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F17C3B.lean | tee gio003-f17c3b-axioms.log
+          for theorem in \
+            delta_sum \
+            center_left_mul \
+            center_right_mul \
+            centered_cutoff_entry \
+            regular_center_decomposition \
+            pairing_congr_on \
+            pairing_add \
+            pairing_sub \
+            pairing_smul \
+            pairing_constant \
+            pairing_diagonal \
+            fiber_square_sharp \
+            principal_pairing_cap \
+            center_pairing_cap \
+            regular_overlap_cap \
+            overlap_scale; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f17c3b-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f17c3b-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f17c3b-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["delta_sum","center_left_mul","center_right_mul","centered_cutoff_entry","regular_center_decomposition","pairing_congr_on","pairing_add","pairing_sub","pairing_smul","pairing_constant","pairing_diagonal","fiber_square_sharp","principal_pairing_cap","center_pairing_cap","regular_overlap_cap","overlap_scale"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F17C3B_CENTERED_OVERLAP
+      - name: Independent original centered overlap transfer tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f17c3b_centered_overlap.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f17c3b-centered-overlap-kernel-axioms
+          path: formal/gio003_f4/gio003-f17c3b-axioms.log
+          retention-days: 90
