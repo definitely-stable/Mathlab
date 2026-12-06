@@ -1,0 +1,98 @@
+name: gio003-g6f17c2-incidence-kernel
+
+on:
+  push:
+    branches:
+      - research/gio003-g6f17c2-incidence-kernel
+    paths:
+      - 'formal/gio003_f4/Gio003F17C2.lean'
+      - 'research/test_gio_t3f17c2_incidence_kernel.py'
+      - 'docs/research/GIO-003-G6F17C2-LEAN-INCIDENCE-KERNEL.md'
+      - '.github/workflows/gio003-g6f17c2-incidence-kernel.yml'
+  pull_request:
+    paths:
+      - 'formal/gio003_f4/Gio003F17C2.lean'
+      - 'research/test_gio_t3f17c2_incidence_kernel.py'
+      - 'docs/research/GIO-003-G6F17C2-LEAN-INCIDENCE-KERNEL.md'
+      - '.github/workflows/gio003-g6f17c2-incidence-kernel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check-incidence-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject admitted declarations and user-defined axioms
+        shell: bash
+        run: |
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' formal/gio003_f4/Gio003F17C2.lean; then
+            echo 'Forbidden proof hole or Mathlab axiom in F17-C2 theorem'
+            exit 1
+          fi
+      - name: Install exact Lean 4.34.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/gio003-f17c2-elan-init.sh
+          sh /tmp/gio003-f17c2-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.0
+      - name: Kernel-check original incidence kernel
+        working-directory: formal/gio003_f4
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build Gio003F4
+          for dep in 5 6 7 8 9 10 11 12A 12B 13A 13B 13C1 13C1B 13C2 14A 14B 14C 15A 15B 15C 16A 16B 16C 16D 16E1 16E2 16F 17A 17B 17C1; do
+            lake env lean -o .lake/build/lib/lean/Gio003F${dep}.olean Gio003F${dep}.lean
+          done
+          lake env lean Gio003F17C2.lean | tee gio003-f17c2-axioms.log
+          for theorem in \
+            no_four_dual \
+            no_six_dual \
+            unique_join \
+            common_kernel_card \
+            diagonal_common_cap \
+            triangle_on_join \
+            adjacent_common_cap \
+            nonadjacent_join_injective \
+            nonadjacent_common_cap \
+            common_kernel_envelope \
+            point_kernel_from_incidence \
+            line_kernel_from_incidence \
+            point_gram_from_incidence \
+            line_gram_from_incidence; do
+            grep -Eq "$theorem' (depends on axioms:|does not depend on any axioms)" gio003-f17c2-axioms.log
+          done
+          if grep -E 'sorryAx|unknown constant|error:' gio003-f17c2-axioms.log; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("gio003-f17c2-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = set(["no_four_dual","no_six_dual","unique_join","common_kernel_card","diagonal_common_cap","triangle_on_join","adjacent_common_cap","nonadjacent_join_injective","nonadjacent_common_cap","common_kernel_envelope","point_kernel_from_incidence","line_kernel_from_incidence","point_gram_from_incidence","line_gram_from_incidence"])
+          found = {name.rsplit('.', 1)[-1] for name in re.findall(r"'([^']+)' does not depend on any axioms", lines)}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", lines, re.S):
+              found.add(name.rsplit(".", 1)[-1])
+              extra = set(x.strip() for x in body.split(",") if x.strip()) - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {extra}")
+          if found != expected:
+              raise SystemExit(f"Axiom ledger mismatch: missing={expected-found}, extra={found-expected}")
+          PY
+          echo PASS_GIO003_G6F17C2_INCIDENCE_KERNEL
+      - name: Independent original incidence kernel tests
+        run: python3 -m unittest discover -s research -p test_gio_t3f17c2_incidence_kernel.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio003-g6f17c2-incidence-kernel-kernel-axioms
+          path: formal/gio003_f4/gio003-f17c2-axioms.log
+          retention-days: 90
