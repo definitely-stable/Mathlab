@@ -1,0 +1,848 @@
+{
+  "schema": "mathlab.frontier-intake.v1",
+  "snapshot": "2026-12-06",
+  "base_main_sha": "f42aa108a2f9e15dadebf5c45fa4923cc435742b",
+  "scope": "Bibliography intake / transfer roadmap; no theorem acceptance",
+  "entries": [
+    {
+      "id": "F26-RH",
+      "title": "Гипотеза Римана",
+      "track": "number-theory",
+      "priority": "P2",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://www.claymath.org/news/millennium-prize-problems-update/",
+      "issues": [
+        794
+      ],
+      "summary_ru": "Официальное сообщение CMI от 04.12.2026 о формально проверенном заявлении; оценка продолжается.",
+      "gate_ru": "Не использовать как аксиому; проверить точное statement и kernel, затем необходимость RH для параметров.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-GRH",
+      "title": "GRH для функций Дирихле и общих L-функций",
+      "track": "number-theory",
+      "priority": "P2",
+      "evidence": "WATCH_ONLY",
+      "source": "https://www.claymath.org/news/millennium-prize-problems-update/",
+      "issues": [
+        794
+      ],
+      "summary_ru": "Различать заявленный Dirichlet scope и общие L-функции.",
+      "gate_ru": "Найти первичный statement отдельно; не выводить GRH из RH.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-NS",
+      "title": "Навье–Стокс",
+      "track": "analysis",
+      "priority": "P3",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://www.claymath.org/news/millennium-prize-problems-update/",
+      "issues": [],
+      "summary_ru": "CMI рассматривает заявления о сингулярности.",
+      "gate_ru": "Только методология масштабов; нет редукции к GIO.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-PNP",
+      "title": "P versus NP",
+      "track": "complexity",
+      "priority": "P1",
+      "evidence": "OPEN_PROBLEM",
+      "source": "https://www.claymath.org/millennium-problems/",
+      "issues": [
+        794,
+        105
+      ],
+      "summary_ru": "Сложность булевых вычислений.",
+      "gate_ru": "Для явного CSP доказать membership и редукцию, не выводить NP-hardness из размера поиска.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "RESEARCH_QUESTION_ONLY"
+    },
+    {
+      "id": "F26-BSD",
+      "title": "Бёрч–Свиннертон-Дайер",
+      "track": "number-theory",
+      "priority": "P3",
+      "evidence": "OPEN_PROBLEM",
+      "source": "https://www.claymath.org/millennium-problems/",
+      "issues": [],
+      "summary_ru": "Арифметическая геометрия.",
+      "gate_ru": "Найти конкретную конструкцию, которая требует BSD; иначе DEFER.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "RESEARCH_QUESTION_ONLY"
+    },
+    {
+      "id": "F26-HODGE",
+      "title": "Гипотеза Ходжа",
+      "track": "geometry",
+      "priority": "P3",
+      "evidence": "OPEN_PROBLEM",
+      "source": "https://www.claymath.org/millennium-problems/",
+      "issues": [],
+      "summary_ru": "Алгебраические циклы.",
+      "gate_ru": "Нет переноса к конечным инцидентным системам.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "RESEARCH_QUESTION_ONLY"
+    },
+    {
+      "id": "F26-YM",
+      "title": "Янг–Миллс и массовая щель",
+      "track": "analysis",
+      "priority": "P3",
+      "evidence": "OPEN_PROBLEM",
+      "source": "https://www.claymath.org/millennium-problems/",
+      "issues": [],
+      "summary_ru": "Полная задача открыта; частичные заявления не равны массовой щели.",
+      "gate_ru": "Отдельно проверять существование и gap, не смешивать графовый спектр.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "RESEARCH_QUESTION_ONLY"
+    },
+    {
+      "id": "F26-POINCARE",
+      "title": "Гипотеза Пуанкаре",
+      "track": "geometry",
+      "priority": "P3",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": "https://www.claymath.org/millennium-problems/",
+      "issues": [],
+      "summary_ru": "Решённая задача; поток Риччи.",
+      "gate_ru": "Только методологическое сопоставление инвариантов.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-SIDORENKO",
+      "title": "Контрпример Сидоренко",
+      "track": "extremal",
+      "priority": "P0",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/math/blob/main/history.md",
+      "issues": [
+        793,
+        795
+      ],
+      "summary_ru": "Заявленный контрпример для произвольных двудольных H.",
+      "gate_ru": "Проверить авторский H, target density и сертификат; отрицательный контроль, не отменяет C6.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-DEGENERACY",
+      "title": "Дегенерация и компактность экстремальных чисел",
+      "track": "extremal",
+      "priority": "P0",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/ten-proofs",
+      "issues": [
+        793,
+        795
+      ],
+      "summary_ru": "Контрпримеры к общим степенным утверждениям.",
+      "gate_ru": "Проверить exact forbidden family, quantifiers и показатель; не выводить bounds лишь из вырожденности.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-PFR",
+      "title": "Marton / Polynomial Freiman–Ruzsa, bounded torsion",
+      "track": "additive",
+      "priority": "P0",
+      "evidence": "PRIMARY_METADATA",
+      "source": "https://doi.org/10.5802/afst.1839",
+      "issues": [
+        794
+      ],
+      "summary_ru": "Малое удвоение в группах ограниченного кручения, в том числе GF(5)^m.",
+      "gate_ru": "Найти локальный A с |A+A|<=K|A|; проверить количественную зависимость от K; не применять к произвольной signed energy.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CANDIDATE_DEDUP_BEFORE_PROMOTION"
+    },
+    {
+      "id": "F26-UNIT",
+      "title": "Единичные расстояния Эрдёша",
+      "track": "geometry",
+      "priority": "P2",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/",
+      "issues": [
+        793,
+        794
+      ],
+      "summary_ru": "Алгебраическая конструкция многих единичных расстояний.",
+      "gate_ru": "Извлечь применимую дискретную конструкцию, проверить girth/проекции и алфавиты.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-SUMPRODUCT",
+      "title": "Sum-product над R и другими полями",
+      "track": "additive",
+      "priority": "P1",
+      "evidence": "PRIMARY_METADATA",
+      "source": "https://arxiv.org/abs/2605.28781",
+      "issues": [
+        794
+      ],
+      "summary_ru": "Bloom–Sawin–Schildkraut–Zhelezov; авторский препринт.",
+      "gate_ru": "Проверить fixed-characteristic, growing field vs GF(5), support и checksum; не переносить контрпример автоматически.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CANDIDATE_DEDUP_BEFORE_PROMOTION"
+    },
+    {
+      "id": "F26-KAKEYA3",
+      "title": "Какея R^3",
+      "track": "geometry",
+      "priority": "P2",
+      "evidence": "PRIMARY_METADATA",
+      "source": "https://arxiv.org/abs/2601.14411",
+      "issues": [
+        793
+      ],
+      "summary_ru": "Guth–Wang–Zahl streamlined proof.",
+      "gate_ru": "Многомасштабное разбиение HEAVY/LOW как аналогия, не теорема для GQ.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CANDIDATE_DEDUP_BEFORE_PROMOTION"
+    },
+    {
+      "id": "F26-KAKEYA4",
+      "title": "Какея R^4 и максимальная R^3",
+      "track": "geometry",
+      "priority": "P3",
+      "evidence": "WATCH_ONLY",
+      "source": "https://github.com/openai/math/blob/main/history.md",
+      "issues": [
+        793
+      ],
+      "summary_ru": "Свежие заявления требуют точного источника и проверки статуса.",
+      "gate_ru": "Не импортировать как доказанную дискретную оценку.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-KLS",
+      "title": "Kannan–Lovasz–Simonovits",
+      "track": "probability",
+      "priority": "P2",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://www.microsoft.com/en-us/research/blog/solving-a-31-year-old-grand-challenge-in-mathematics-the-kls-conjecture/",
+      "issues": [
+        794
+      ],
+      "summary_ru": "Авторское институциональное сообщение о доказательстве, версия 04.10.2026.",
+      "gate_ru": "Нужна log-concavity и правильная мера; дискретная GF5 palette не удовлетворяет автоматически.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-SUNFLOWER",
+      "title": "Экспоненциальная граница подсолнечников",
+      "track": "hypergraph",
+      "priority": "P1",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md",
+      "issues": [
+        792,
+        794
+      ],
+      "summary_ru": "Заявленная экспоненциальная зависимость для растущей uniformity.",
+      "gate_ru": "Для фиксированных шестёрок сначала классическая лемма; для GIO-k заново проверить checksum при k>=5.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-CODES",
+      "title": "Новые двоичные и сферические границы / MRRW",
+      "track": "coding",
+      "priority": "P1",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/ten-proofs",
+      "issues": [
+        95,
+        797
+      ],
+      "summary_ru": "Авторские формальные артефакты.",
+      "gate_ru": "Установить reduction ASET signed vs arbitrary codeword distance, направление неравенства.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-SPHERES",
+      "title": "Упаковка сфер, Delsarte / Cohn–Elkies",
+      "track": "coding",
+      "priority": "P2",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/ten-proofs",
+      "issues": [
+        795
+      ],
+      "summary_ru": "Новые заявленные оценки плюс классический LP baseline.",
+      "gate_ru": "Определить положительно определённое ядро для sparse signed model; не переносить Euclidean packing bound.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-VPVNP",
+      "title": "VP versus VNP",
+      "track": "complexity",
+      "priority": "P1",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/README.md",
+      "issues": [
+        794,
+        105
+      ],
+      "summary_ru": "Заявленное разделение арифметических классов.",
+      "gate_ru": "Задать family, field, degree, representation и p-reduction; не выводить P!=NP.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-MM",
+      "title": "Показатель матричного умножения 9/4",
+      "track": "complexity",
+      "priority": "P2",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md",
+      "issues": [
+        793
+      ],
+      "summary_ru": "Заявление о точном арифметическом показателе.",
+      "gate_ru": "Проверить field и division-free scope, отдельно sparse Gram и реальную стоимость.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-LP",
+      "title": "Сильно полиномиальное LP",
+      "track": "optimization",
+      "priority": "P1",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/README.md",
+      "issues": [
+        792,
+        795,
+        105
+      ],
+      "summary_ru": "Заявленный алгоритм, рациональный формальный scope требует проверки.",
+      "gate_ru": "Использовать обычный primal/dual certificate сейчас; не выводить integer programming tractability.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-RAMSEY",
+      "title": "Многоцветные числа Рамсея и новые границы",
+      "track": "extremal",
+      "priority": "P1",
+      "evidence": "WATCH_ONLY",
+      "source": "https://github.com/openai/math/blob/main/history.md",
+      "issues": [
+        793,
+        794
+      ],
+      "summary_ru": "Открытый класс задач; конкретные улучшения надо идентифицировать.",
+      "gate_ru": "Раскраска должна кодировать исходные флаги, опоры и коэффициенты; Ramsey не гарантирует signed trade.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-LANGLANDS",
+      "title": "Геометрическая программа Ленглендса",
+      "track": "geometry",
+      "priority": "P3",
+      "evidence": "WATCH_ONLY",
+      "source": null,
+      "issues": [],
+      "summary_ru": "Развитие 2024–2026; отдельная библиография.",
+      "gate_ru": "Нет известной прямой модели переноса.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-CVP",
+      "title": "Closest Vector Problem и решётки",
+      "track": "complexity",
+      "priority": "P2",
+      "evidence": "WATCH_ONLY",
+      "source": "https://github.com/openai/ten-proofs",
+      "issues": [
+        794
+      ],
+      "summary_ru": "Новые заявления о сложности, уточнить норму и модель.",
+      "gate_ru": "Задать embedding GF5 в lattice с точным modulo и знаками; не смешивать approximation factors.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-EHRHART",
+      "title": "Гипотеза объёма Эрхарта",
+      "track": "geometry",
+      "priority": "P3",
+      "evidence": "WATCH_ONLY",
+      "source": "https://github.com/openai/ten-proofs",
+      "issues": [],
+      "summary_ru": "Авторский результат требует идентификации.",
+      "gate_ru": "Нет прямой редукции.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-SOFIC",
+      "title": "Несофические группы",
+      "track": "algebra",
+      "priority": "P3",
+      "evidence": "WATCH_ONLY",
+      "source": "https://github.com/openai/math/blob/main/history.md",
+      "issues": [],
+      "summary_ru": "Статус и exact construction требуют отдельного первоисточника.",
+      "gate_ru": "Не считать графовые приближения GIO эквивалентными soficity.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-CONNES",
+      "title": "Жёсткость Конна",
+      "track": "algebra",
+      "priority": "P3",
+      "evidence": "WATCH_ONLY",
+      "source": "https://github.com/openai/math/blob/main/history.md",
+      "issues": [],
+      "summary_ru": "Уточнить конкретную гипотезу (не embedding conjecture).",
+      "gate_ru": "Не переносить operator-algebra statements в конечные графы.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-QREPEAT",
+      "title": "Квантовое параллельное повторение",
+      "track": "coding",
+      "priority": "P3",
+      "evidence": "WATCH_ONLY",
+      "source": "https://github.com/openai/math/blob/main/history.md",
+      "issues": [
+        797
+      ],
+      "summary_ru": "Отдельно идентифицировать theorem и game model.",
+      "gate_ru": "Не выводить расстояние CSS из parallel repetition.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-QLDPC",
+      "title": "Explicit Capacity-Achieving Quantum LDPC Codes List Decodable in Near-linear Time",
+      "track": "coding",
+      "priority": "P1",
+      "evidence": "PRIMARY_METADATA",
+      "source": "https://arxiv.org/abs/2609.40313",
+      "issues": [
+        797
+      ],
+      "summary_ru": "Gay–Jeronimo–Shukul; авторский препринт.",
+      "gate_ru": "Сначала CSS orthogonality, bounded check weight, actual decoder/noise model; expander transfer отдельный.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CANDIDATE_DEDUP_BEFORE_PROMOTION"
+    },
+    {
+      "id": "F26-CONTAINERS",
+      "title": "Optimal hypergraph container lemma",
+      "track": "hypergraph",
+      "priority": "P0",
+      "evidence": "EXISTING_LIT",
+      "source": "https://doi.org/10.1007/s00493-026-00214-1",
+      "issues": [
+        251,
+        794
+      ],
+      "summary_ru": "LIT-368; также классика LIT-366/367/369.",
+      "gate_ru": "Проверить second moment и uniformity; mixed 4/6 не считать автоматически uniform.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [
+        "LIT-366",
+        "LIT-367",
+        "LIT-368",
+        "LIT-369"
+      ],
+      "disposition": "REUSE"
+    },
+    {
+      "id": "F26-INDEP",
+      "title": "Independent sets in hypergraphs: современные локальные оценки",
+      "track": "hypergraph",
+      "priority": "P0",
+      "evidence": "WATCH_ONLY",
+      "source": "https://arxiv.org/abs/2409.19908",
+      "issues": [
+        794
+      ],
+      "summary_ru": "Не путать с классической одноимённой LIT-367 (2015).",
+      "gate_ru": "Проверить идентичность arXiv и конкретный theorem; лог-фактор не улучшает показатель.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "SOURCE_AUDIT_REQUIRED"
+    },
+    {
+      "id": "F26-MATCH",
+      "title": "Conflict-free hypergraph matchings",
+      "track": "hypergraph",
+      "priority": "P0",
+      "evidence": "PRIMARY_METADATA",
+      "source": "https://doi.org/10.1112/jlms.12899",
+      "issues": [
+        792,
+        795
+      ],
+      "summary_ru": "Glock–Joos–Kim–Kühn–Lichev; опубликовано.",
+      "gate_ru": "Требуются degree/codegree и conflict-system inequalities; resilience даёт linear packing, не almost-perfect.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CANDIDATE_DEDUP_BEFORE_PROMOTION"
+    },
+    {
+      "id": "F26-WEIGHTED",
+      "title": "Supersaturation for Hypergraph-Weighted Independent Sets",
+      "track": "hypergraph",
+      "priority": "P0",
+      "evidence": "PRIMARY_METADATA",
+      "source": "https://arxiv.org/abs/2607.14022",
+      "issues": [
+        794,
+        795
+      ],
+      "summary_ru": "Авторский abstract: две гиперграфовые структуры на одном V.",
+      "gate_ru": "Вывести exact F,H и проверяемые условия; не смешивать weighted counts и distinct sixsets.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CANDIDATE_DEDUP_BEFORE_PROMOTION"
+    },
+    {
+      "id": "F26-GQ",
+      "title": "Primitive flag-transitive generalized quadrangles",
+      "track": "geometry",
+      "priority": "P0",
+      "evidence": "PRIMARY_METADATA",
+      "source": "https://arxiv.org/abs/2610.38819",
+      "issues": [
+        793
+      ],
+      "summary_ru": "Авторский препринт о примитивном flag-transitive классе.",
+      "gate_ru": "Не универсальная классификация GQ; T3 требует не-GQ examples.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CANDIDATE_DEDUP_BEFORE_PROMOTION"
+    },
+    {
+      "id": "F26-ZARANK",
+      "title": "Заранкевич / Kővári–Sós–Turán",
+      "track": "extremal",
+      "priority": "P0",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        793,
+        795
+      ],
+      "summary_ru": "Общая точная экстремальная задача открыта; классическая верхняя оценка.",
+      "gate_ru": "Проверить banned graph на физическом простом графе, затем source-ID inverse.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-TURAN",
+      "title": "Рациональные показатели Турана",
+      "track": "extremal",
+      "priority": "P1",
+      "evidence": "OPEN_PROBLEM",
+      "source": null,
+      "issues": [
+        95,
+        795
+      ],
+      "summary_ru": "Различать одиночный H и конечное семейство.",
+      "gate_ru": "ASET signed hypergraph не тождественен ex(n,H).",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "RESEARCH_QUESTION_ONLY"
+    },
+    {
+      "id": "F26-BES",
+      "title": "Браун–Эрдёш–Шош",
+      "track": "hypergraph",
+      "priority": "P1",
+      "evidence": "OPEN_PROBLEM",
+      "source": null,
+      "issues": [
+        793,
+        795
+      ],
+      "summary_ru": "Семейство экстремальных конфигураций.",
+      "gate_ru": "Проверить число вершин/рёбер и линейность; не отождествлять с six-owner motif.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "RESEARCH_QUESTION_ONLY"
+    },
+    {
+      "id": "F26-BH",
+      "title": "B_h / Sidon / cap sets",
+      "track": "additive",
+      "priority": "P1",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        95,
+        794
+      ],
+      "summary_ru": "Известные конструкции и открытые оптимальные параметры.",
+      "gate_ru": "Различать повторения и subset sums, support, field и checksum.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-PRIMES",
+      "title": "Простые близнецы и бинарный Гольдбах",
+      "track": "number-theory",
+      "priority": "P3",
+      "evidence": "OPEN_PROBLEM",
+      "source": null,
+      "issues": [],
+      "summary_ru": "Открытые классические задачи.",
+      "gate_ru": "Нет необходимой связи с GIO.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "RESEARCH_QUESTION_ONLY"
+    },
+    {
+      "id": "F26-COLLATZ",
+      "title": "Коллатц",
+      "track": "dynamics",
+      "priority": "P3",
+      "evidence": "OPEN_PROBLEM",
+      "source": null,
+      "issues": [],
+      "summary_ru": "Открытая задача.",
+      "gate_ru": "Нет переноса.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "RESEARCH_QUESTION_ONLY"
+    },
+    {
+      "id": "F26-EXPECT",
+      "title": "Integral vs fractional expectation thresholds",
+      "track": "probability",
+      "priority": "P1",
+      "evidence": "AUTHOR_CLAIM",
+      "source": "https://github.com/openai/math/blob/main/preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026/README.md",
+      "issues": [
+        792,
+        794
+      ],
+      "summary_ru": "Заявленное усиление пороговых теорем.",
+      "gate_ru": "Задать monotone property и probability space, проверить exact statement.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "QUARANTINE_CLAIM"
+    },
+    {
+      "id": "F26-SPECTRAL",
+      "title": "Gram, girth, Moore defect, Weil / Ramanujan",
+      "track": "geometry",
+      "priority": "P0",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        793
+      ],
+      "summary_ru": "Классические локальные тождества и finite-field spectral theory.",
+      "gate_ru": "Привязать original kernel, вывести second-walk, PSD и defect; не заменять T3 готовой теоремой.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-FOURIER",
+      "title": "Конечный Fourier / additive energy / BSG",
+      "track": "additive",
+      "priority": "P0",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        794
+      ],
+      "summary_ru": "Характерная ортогональность для полного multiset energy.",
+      "gate_ru": "Отдельно исключать повторения и signed support; не обещать эффективный full 5^m transform.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-LLL",
+      "title": "Janson, LLL, Moser–Tardos, nibble",
+      "track": "probability",
+      "priority": "P0",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        792,
+        794
+      ],
+      "summary_ru": "Различные модели вероятности и зависимостей.",
+      "gate_ru": "Построить literal dependency graph; проверить lopsidedness, codegrees и event probabilities.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-DYNAMIC",
+      "title": "Cell-probe / dynamic lower bounds / proof complexity",
+      "track": "complexity",
+      "priority": "P1",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        105,
+        223,
+        140
+      ],
+      "summary_ru": "Классические и уже каталогизированные модели.",
+      "gate_ru": "Same-transcript charged costs, trusted state, historical queries; не переносить арифметическую complexity напрямую.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-RESOURCE",
+      "title": "Дробные упаковки, LP/SDP, allocation",
+      "track": "optimization",
+      "priority": "P1",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        795,
+        105
+      ],
+      "summary_ru": "Primal/dual LP; конфликты как hyperedges.",
+      "gate_ru": "Проверить модель размещения и integral gap; LP dual сертификат не решает ILP.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-CSS",
+      "title": "CSS, HGP, balanced/lifted products, Tanner codes",
+      "track": "coding",
+      "priority": "P1",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        797
+      ],
+      "summary_ru": "Классические и современные конструкции.",
+      "gate_ru": "Проверить H_X H_Z^T=0, rate, distance, constant weight и модель GF2.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    },
+    {
+      "id": "F26-FORMAL",
+      "title": "Lean / kernel / proof provenance",
+      "track": "verification",
+      "priority": "P0",
+      "evidence": "CLASSICAL_BASELINE",
+      "source": null,
+      "issues": [
+        796,
+        793,
+        474
+      ],
+      "summary_ru": "Различать theorem statement, axioms, kernel и внешнее научное рецензирование.",
+      "gate_ru": "Pin revision, inspect exact statement and axioms, independent checker, no sorry or imported hidden premises.",
+      "full_proof_verified": false,
+      "transfer_verified": false,
+      "canonical_lit": [],
+      "disposition": "CLASSICAL_METHOD_ONLY"
+    }
+  ]
+}

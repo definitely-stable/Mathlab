@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 — staged external mathematics intake
+
+[Карта современных результатов и переносов](FRONTIER-2026.md) · [machine-readable intake](frontier-2026.json). 06.12.2026: 49 тематических записей, включая открытые задачи и классические методы; не 49 новых доказанных теорем. Существующие LIT-366..369 переиспользованы; canonical promotion только после dedup и source review. No GIO theorem promotion.
+
 ## IMPORT-015 — SODA/ECCC 2026 DAG embeddings, LZ77 and proof complexity
 
 [Scientific audit](../RESEARCH-LITERATURE-015-2026-DAG-LZ77-AUTOMATA.md) · [typed edges](../IMPORT-015-ALGORITHM-RELATIONS.json) · [issue #343](https://github.com/definitely-stable/Mathlab/issues/343). Stacked on IMPORT-014: five new LIT-398..402, **396→401**, 22 tracks unchanged. Existing LIT-258 excluded. Publisher abstracts and ECCC metadata checked; no independently verified proofs.
