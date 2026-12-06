@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C2-D6-general — critical-density obstruction and arc books
+
+[Abstract entropy NO-GO and literal conditional D6 arc-book gate](FRONTIER-2026-C2-D6-GENERAL.md) · [machine method card](frontier-2026-c2-d6-general.json). RESEARCH_INPUT; fixed-clone girth-eight base defeats graph-only subexponential constant-shrink containers (not GIO counterexample); actual distinct arc loss/gap-product gate, all six target exponents conditional on good mass. Ordinary HEAVY/large-D6 remain OPEN. Parent #863 CI SUCCESS.
+
 ## Frontier 2026 C2-D6 — concentrated HEAVY block containers
 
 [Original owner lift, adaptive Morris–Saxton + Theorem C, block product](FRONTIER-2026-C2-D6-HEAVY.md) · [machine method card](frontier-2026-c2-d6-heavy.json). RESEARCH_INPUT; conditional |Q|=O(r^(3-epsilon)) and E_Q>=r^4/8, structural log count O(r^(4-epsilon/2) log r), shrink Omega(r^4). Ordinary HEAVY and large-D6 OPEN; parent #861 acceptance pending.

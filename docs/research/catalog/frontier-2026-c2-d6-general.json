@@ -1,0 +1,61 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C2-D6-GENERAL",
+  "parent_sha": "a0fcf2052856a70fcebd093caba34713e2091d8a",
+  "related_issues": [
+    791,
+    792,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "scope": "abstract graph obstruction; literal D6 conditional arc gate",
+  "sources": [
+    {
+      "identity": "arxiv:1309.2927",
+      "verification": "primary_abstract_metadata_checked"
+    },
+    {
+      "lit_id": "LIT-368",
+      "verification": "publisher_abstract_metadata_checked",
+      "theorem_transfer": "conditional inherited gate"
+    }
+  ],
+  "results": [
+    {
+      "id": "BLOWUP",
+      "statement": "fixed b>=3 clones of actual girth-eight GQ base; n=Theta(r^3), m=Theta(r^4), degree=O(r), alpha arbitrary large fixed"
+    },
+    {
+      "id": "ROBUST",
+      "statement": "deletion <=floor(m0/4) leaves >=ceil(v/2)*binom(floor((r+1)/2),3) distinct C6"
+    },
+    {
+      "id": "PAIR-STOP",
+      "statement": "every C6 repeats a bundle; Delta2>=2h/((b^2-1)m), average local order-2 contribution bounded below"
+    },
+    {
+      "id": "ENTROPY-STOP",
+      "statement": "one-per-bundle transversal C6-free; constant eta shrink needs >=exp(eta*m0) containers"
+    },
+    {
+      "id": "ARC-LOSS",
+      "statement": "frozen distinct oriented arc books; retain >=h-sum_l floor(W_l/2), W_l=sum_bad P_l*P_(6-l)"
+    },
+    {
+      "id": "ARC-CODEGREES",
+      "statement": "Delta_j<=(6)_j 4^j max gap-product; caps u^l, u=floor(r^(2/5)), yield all target exponents if good mass Omega(r^6)"
+    }
+  ],
+  "blockers": [
+    "abstract blowup not GIO representation",
+    "uniform good-cycle mass in ordinary HEAVY/large-D6",
+    "actual coefficient transfer",
+    "independent review"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
