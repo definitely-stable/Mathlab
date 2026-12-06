@@ -2,7 +2,7 @@
 
 > Generated from `literature.json` and `registry.json`. Связи обозначают релевантность, но не логическое следствие.
 
-**401** работ сопоставлены с **39** внутренними исследованиями.
+**409** работ сопоставлены с **40** внутренними исследованиями.
 
 [Основной индекс литературы](LITERATURE.md) · [Индекс исследований](INDEX.md)
 
@@ -171,6 +171,7 @@
 - [LIT-362](LITERATURE.md#lit-362) — Largest Sidon subsets in weak Sidon sets (2026; primary_abstract_checked)
 - [LIT-365](LITERATURE.md#lit-365) — HEDGES error-correcting code for DNA storage corrects indels and allows sequence constraints (2020; publisher_abstract_checked)
 - [LIT-376](LITERATURE.md#lit-376) — The Erdős-Rado sunflower problem for vector spaces (2025; publisher_abstract_checked)
+- [LIT-409](LITERATURE.md#lit-409) — Explicit Capacity-Achieving Quantum LDPC Codes List Decodable in Near-linear Time (2026; primary_abstract_checked)
 
 ## ML-002
 
@@ -223,6 +224,13 @@
 - [LIT-375](LITERATURE.md#lit-375) — A common generalization of hypercube partitions and ovoids in polar spaces (2024; publisher_abstract_checked)
 - [LIT-376](LITERATURE.md#lit-376) — The Erdős-Rado sunflower problem for vector spaces (2025; publisher_abstract_checked)
 - [LIT-377](LITERATURE.md#lit-377) — Fractional clique decompositions of dense hypergraphs (2025; publisher_abstract_checked)
+- [LIT-403](LITERATURE.md#lit-403) — Marton’s conjecture in abelian groups with bounded torsion (2024; publisher_abstract_checked)
+- [LIT-404](LITERATURE.md#lit-404) — Conflict-free hypergraph matchings (2022; publisher_abstract_checked)
+- [LIT-405](LITERATURE.md#lit-405) — Independent Sets in Hypergraphs (2024; primary_abstract_checked)
+- [LIT-406](LITERATURE.md#lit-406) — Supersaturation for Hypergraph-Weighted Independent Sets (2026; primary_abstract_checked)
+- [LIT-407](LITERATURE.md#lit-407) — Primitive flag-transitive generalized quadrangles (2026; primary_abstract_checked)
+- [LIT-408](LITERATURE.md#lit-408) — The sum-product conjecture is false for real numbers (2026; primary_abstract_checked)
+- [LIT-409](LITERATURE.md#lit-409) — Explicit Capacity-Achieving Quantum LDPC Codes List Decodable in Near-linear Time (2026; primary_abstract_checked)
 
 ## ML-003
 
@@ -563,6 +571,7 @@
 - [LIT-400](LITERATURE.md#lit-400) — The Complexity of Dynamic LZ77 is \(\tilde \Theta(n^{2/3})\) (2026; publisher_abstract_checked)
 - [LIT-401](LITERATURE.md#lit-401) — Determinization of Min-Plus Weighted Automata is Decidable (2026; publisher_abstract_checked)
 - [LIT-402](LITERATURE.md#lit-402) — Monotone circuit lower bounds from spread matchings (2026; primary_abstract_checked)
+- [LIT-410](LITERATURE.md#lit-410) — A streamlined proof of the Kakeya set conjecture in $\mathbb{R}^3$ (2026; primary_abstract_checked)
 
 ## ML-005
 
@@ -599,6 +608,7 @@
 - [LIT-125](LITERATURE.md#lit-125) — The BLAKE3 Hashing Framework (C2SP v1.0.0) (2024; publisher_full_text_spotchecked)
 - [LIT-126](LITERATURE.md#lit-126) — Logarithmic-Time Internal Pattern Matching Queries in Compressed and Dynamic Texts (2026; publisher_full_text_spotchecked)
 - [LIT-402](LITERATURE.md#lit-402) — Monotone circuit lower bounds from spread matchings (2026; primary_abstract_checked)
+- [LIT-410](LITERATURE.md#lit-410) — A streamlined proof of the Kakeya set conjecture in $\mathbb{R}^3$ (2026; primary_abstract_checked)
 
 ## ML-006
 
@@ -815,6 +825,8 @@
 - [LIT-192](LITERATURE.md#lit-192) — Fully Dynamic Algorithms for Coloring Triangle-Free Graphs (2026; publisher_abstract_checked)
 - [LIT-194](LITERATURE.md#lit-194) — Multiplicative Error Set System Sparsification: A Simpler Proof via Chain Length Contraction (2026; publisher_abstract_checked)
 - [LIT-196](LITERATURE.md#lit-196) — Fully Dynamic Spectral and Cut Sparsifiers for Directed Graphs (2026; publisher_abstract_checked)
+- [LIT-403](LITERATURE.md#lit-403) — Marton’s conjecture in abelian groups with bounded torsion (2024; publisher_abstract_checked)
+- [LIT-408](LITERATURE.md#lit-408) — The sum-product conjecture is false for real numbers (2026; primary_abstract_checked)
 
 ## ML-008
 
@@ -822,6 +834,14 @@
 
 - [LIT-002](LITERATURE.md#lit-002) — Location-correcting codes (1996; publisher_bibliography_checked)
 - [LIT-063](LITERATURE.md#lit-063) — PBLean: Pseudo-Boolean Proof Certificates for Lean 4 (2026; primary_abstract_checked)
+
+## ML-009
+
+**[ASET G2B-A: замороженный протокол гиперграфового оракула](INDEX.md#ml-009)**
+
+- [LIT-404](LITERATURE.md#lit-404) — Conflict-free hypergraph matchings (2022; publisher_abstract_checked)
+- [LIT-405](LITERATURE.md#lit-405) — Independent Sets in Hypergraphs (2024; primary_abstract_checked)
+- [LIT-406](LITERATURE.md#lit-406) — Supersaturation for Hypergraph-Weighted Independent Sets (2026; primary_abstract_checked)
 
 ## ML-010
 
@@ -836,6 +856,7 @@
 - [LIT-036](LITERATURE.md#lit-036) — On Constant-Weight Binary B2-Sequences (2023; primary_abstract_checked)
 - [LIT-043](LITERATURE.md#lit-043) — Sparse Parity-Check Matrices over GF(q) (2005; publisher_abstract_checked)
 - [LIT-083](LITERATURE.md#lit-083) — Combinatorial Bounds for List Recovery via Discrete Brascamp-Lieb Inequalities (2026; publisher_abstract_checked)
+- [LIT-407](LITERATURE.md#lit-407) — Primitive flag-transitive generalized quadrangles (2026; primary_abstract_checked)
 
 ## ML-011
 

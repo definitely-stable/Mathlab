@@ -1,0 +1,74 @@
+{
+  "schema": "mathlab.frontier-promotion.v1",
+  "parent_sha": "0be0ffe3938fb174cda9c86b9fa3ef2c9a6d984c",
+  "previous_count": 401,
+  "new_count": 409,
+  "records": [
+    {
+      "frontier_id": "F26-PFR",
+      "lit_id": "LIT-403",
+      "identity": "doi:10.5802/afst.1839",
+      "full_proof_verified": false,
+      "transfer_verified": false
+    },
+    {
+      "frontier_id": "F26-MATCH",
+      "lit_id": "LIT-404",
+      "identity": "doi:10.1112/jlms.12899",
+      "full_proof_verified": false,
+      "transfer_verified": false
+    },
+    {
+      "frontier_id": "F26-INDEP",
+      "lit_id": "LIT-405",
+      "identity": "arxiv:2409.19908",
+      "full_proof_verified": false,
+      "transfer_verified": false
+    },
+    {
+      "frontier_id": "F26-WEIGHTED",
+      "lit_id": "LIT-406",
+      "identity": "arxiv:2607.14022",
+      "full_proof_verified": false,
+      "transfer_verified": false
+    },
+    {
+      "frontier_id": "F26-GQ",
+      "lit_id": "LIT-407",
+      "identity": "arxiv:2610.38819",
+      "full_proof_verified": false,
+      "transfer_verified": false
+    },
+    {
+      "frontier_id": "F26-SUMPRODUCT",
+      "lit_id": "LIT-408",
+      "identity": "arxiv:2605.28781",
+      "full_proof_verified": false,
+      "transfer_verified": false
+    },
+    {
+      "frontier_id": "F26-QLDPC",
+      "lit_id": "LIT-409",
+      "identity": "arxiv:2609.40313",
+      "full_proof_verified": false,
+      "transfer_verified": false
+    },
+    {
+      "frontier_id": "F26-KAKEYA3",
+      "lit_id": "LIT-410",
+      "identity": "arxiv:2601.14411",
+      "full_proof_verified": false,
+      "transfer_verified": false
+    }
+  ],
+  "reuse": [
+    "LIT-366",
+    "LIT-367",
+    "LIT-368",
+    "LIT-369"
+  ],
+  "checked_open_bibliography_prs": [
+    132,
+    250
+  ]
+}

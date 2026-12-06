@@ -62,6 +62,15 @@ PUBLICATION_STAGES = {"peer_reviewed_proceedings", "author_preprint"}
 PRIORITIES = {"A", "B"}
 
 SOURCE_TITLE_PINS = {
+    # Frontier 2026 B: metadata-checked original identities.
+    "doi:10.5802/afst.1839": "Marton’s conjecture in abelian groups with bounded torsion",
+    "doi:10.1112/jlms.12899": "Conflict-free hypergraph matchings",
+    "arxiv:2409.19908": "Independent Sets in Hypergraphs",
+    "arxiv:2607.14022": "Supersaturation for Hypergraph-Weighted Independent Sets",
+    "arxiv:2610.38819": "Primitive flag-transitive generalized quadrangles",
+    "arxiv:2605.28781": "The sum-product conjecture is false for real numbers",
+    "arxiv:2609.40313": "Explicit Capacity-Achieving Quantum LDPC Codes List Decodable in Near-linear Time",
+    "arxiv:2601.14411": "A streamlined proof of the Kakeya set conjecture in $\\mathbb{R}^3$",
     # IMPORT-015 2026 publisher titles.
     "doi:10.1137/1.9781611978971.5": "Stochastic Embedding of Digraphs into DAGs",
     "doi:10.1137/1.9781611978971.7": "From Incremental Transitive Cover to Strongly Polynomial Maximum Flow",
