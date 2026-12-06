@@ -1,0 +1,50 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C2-ANCHOR",
+  "parent_sha": "076016771ba68bd359d85bf8141311bf9ad47462",
+  "related_issues": [
+    791,
+    792,
+    793,
+    794,
+    795
+  ],
+  "status": "RESEARCH_INPUT",
+  "source": "GIO-001-RESILIENCE and GIO-003-GENERALIZED-INCIDENCE, inherited small-D6 LOW moment only",
+  "results": [
+    {
+      "id": "ENDPOINT-MOMENT",
+      "statement": "sum_(q,z) B(q,z)^2 <= ||P3||_F^2"
+    },
+    {
+      "id": "ENDPOINT-SIMPLE",
+      "statement": "one original witness per occupied endpoint; |F|>=ceil(E^2/Q), Omega(r^6) in small-D6 LOW"
+    },
+    {
+      "id": "ANCHOR-EXACT",
+      "statement": "single=3st; same-line pair=2t; same-point pair=2s; disjoint pair=one cross incidence or zero; triple<=1"
+    },
+    {
+      "id": "RESIDUAL",
+      "statement": "R1<=6d^2; R2<=max(2d,16); R3<=1"
+    },
+    {
+      "id": "MIXED",
+      "statement": "Delta_j<=sum binom(j,a) min(R_a,A_(j-a)), j<=5; Delta6<=1"
+    },
+    {
+      "id": "LOW-TARGET",
+      "statement": "Delta_j exponents <= (2,2,1,1,0,0); only (1,1) and (2,2) mixed roles block sufficient target (2,8/5,6/5,4/5,2/5,0)"
+    }
+  ],
+  "blockers": [
+    "mixed (1,1)",
+    "mixed (2,2)",
+    "HEAVY/large-D6 route",
+    "full external container hypothesis audit"
+  ],
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}

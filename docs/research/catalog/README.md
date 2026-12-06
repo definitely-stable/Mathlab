@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C2-next — endpoint-simple BBo and mixed codegrees
+
+[Exact source-anchor extension and LOW endpoint selection proof](FRONTIER-2026-C2-ANCHOR.md) · [machine method card](frontier-2026-c2-anchor.json). RESEARCH_INPUT; one-per-endpoint preserves Omega(r^6) in small-D6 LOW, R1<=6d², R2<=max(2d,16), R3<=1; total exponents (2,2,1,1,0,0), mixed (1,1)/(2,2) and HEAVY/large-D6 OPEN. Parent #859 CI SUCCESS, acceptance pending.
+
 ## Frontier 2026 C2 — robust owner hypergraphs and codegree gates
 
 [Hybrid saturation, bounded-degree extraction, iid count and obstruction](FRONTIER-2026-C2.md) · [machine method card](frontier-2026-c2.json). RESEARCH_INPUT; original six-ID M=Omega(r^6), Delta1=O(r^2), independent GF5 count tail exp(-Omega(r^4)); abstract regular block counterexample blocks resilience-only higher codegrees; D6 and residual BBo role bounds conditional. Mixed anchors/containers OPEN. Parent #857 CI SUCCESS, acceptance pending.
