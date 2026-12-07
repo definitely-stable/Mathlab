@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-batched-palette — exact projected forbidden-pattern extraction
+
+[Batch projection theorem and finite comparisons](FRONTIER-2026-C3-BATCHED-PALETTE.md) · [machine method card with exact masks](frontier-2026-c3-batched-palette.json). RESEARCH_INPUT; complete forbidden palette without triple index, fibre <=125, exact adaptive pivot, 153/153 independent finite classifications match. Native hosted acceptance pending, no full W38 or speedup claim. Parent #877 CI SUCCESS.
+
 ## Frontier 2026 C3-compressed-index — exact pair-only extension and bounded W38 prefix
 
 [Pair-only theorem and finite replay](FRONTIER-2026-C3-COMPRESSED-INDEX.md) · [machine method card and W38 prefix certificate](frontier-2026-c3-compressed-index.json). RESEARCH_INPUT; quadratic pair records, exact pivot postings, W33/W34 local byte-identical replay, W38 first 425/5265 only with independent sorting; full W38 time and verifier remain OPEN. Parent #875 CI SUCCESS.

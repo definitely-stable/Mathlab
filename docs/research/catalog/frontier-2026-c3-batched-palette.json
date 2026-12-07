@@ -1,0 +1,145 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-BATCHED-PALETTE",
+  "parent_sha": "df156ed67837a0beeb2e8ba4ad7a082f600dbfd0",
+  "related_issues": [
+    793,
+    794,
+    795,
+    169,
+    176
+  ],
+  "status": "RESEARCH_INPUT",
+  "results": [
+    {
+      "id": "EXACT-BATCH",
+      "statement": "project outside new support S; q-c and q+c-p recover all forbidden palette patterns from exact pair groups with distinct original IDs, conditional on valid prefix"
+    },
+    {
+      "id": "FIBRE",
+      "statement": "each projected pair group <=5^3=125 by checksum and full pair uniqueness"
+    },
+    {
+      "id": "PIVOT",
+      "statement": "R=symmetric difference of support(p) and S; shortest posting suffices, empty R fallback <=125 pair rows; posting visits <=D*C(n,2)+125*n"
+    },
+    {
+      "id": "OBSERVATIONS",
+      "statement": "all 153 candidate classifications match independent stored-triple oracle in three frozen W32/W33 queries; no runtime comparison"
+    }
+  ],
+  "observations": [
+    {
+      "kind": "W32",
+      "old": 44,
+      "pair_keys": 946,
+      "projection_keys": 939,
+      "max_fibre": 2,
+      "posting_visits": 13278,
+      "projection_lookups": 13201,
+      "fibre_rows": 240,
+      "stored_index_queries": 36177,
+      "forbidden": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        10,
+        12,
+        15,
+        18,
+        19,
+        20,
+        22,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        37,
+        43,
+        45,
+        48,
+        49,
+        50
+      ],
+      "next_pattern": 13
+    },
+    {
+      "kind": "W33",
+      "old": 79,
+      "pair_keys": 3081,
+      "projection_keys": 3080,
+      "max_fibre": 2,
+      "posting_visits": 26726,
+      "projection_lookups": 24995,
+      "fibre_rows": 5,
+      "stored_index_queries": 159364,
+      "forbidden": [
+        25,
+        27
+      ],
+      "next_pattern": 34
+    },
+    {
+      "kind": "W33",
+      "old": 159,
+      "pair_keys": 12561,
+      "projection_keys": 12554,
+      "max_fibre": 2,
+      "posting_visits": 299910,
+      "projection_lookups": 296533,
+      "fibre_rows": 147,
+      "stored_index_queries": 460294,
+      "forbidden": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        29,
+        31,
+        33,
+        35,
+        37,
+        38,
+        41,
+        43,
+        45
+      ],
+      "next_pattern": 48
+    }
+  ],
+  "evidence": "independent JavaScript finite literal geometry and exact radix-five comparison; committed native code pending hosted execution",
+  "blockers": [
+    "full W38 construction and scalable verification",
+    "hybrid dispatch runtime measurements",
+    "all-order prefix extendibility",
+    "independent review and hosted CI"
+  ],
+  "no_new_aset_exponent": true,
+  "no_full_w38_claim": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
