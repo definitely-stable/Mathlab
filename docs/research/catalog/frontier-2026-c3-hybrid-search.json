@@ -1,0 +1,152 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-HYBRID-SEARCH",
+  "parent_sha": "1a513457cfc235267dd3870a8d6c5e6e9ebe046c",
+  "related_issues": [
+    793,
+    794,
+    795,
+    169,
+    176
+  ],
+  "status": "RESEARCH_INPUT",
+  "threshold": 2,
+  "work_definition": {
+    "direct": [
+      "singleton target",
+      "triple target",
+      "posting visit"
+    ],
+    "batch": [
+      "projected pair record",
+      "singleton target",
+      "pair target",
+      "pivot visit",
+      "fibre row"
+    ],
+    "excluded": [
+      "shared index insertion",
+      "input/output",
+      "cursor allocation",
+      "hash probe and rehash cost"
+    ]
+  },
+  "results": [
+    {
+      "id": "EXACT-CHOICE",
+      "statement": "complete direct/batch/hybrid queries choose identical first allowed pattern or known blocked support; fixed-priority induction gives identical completed construction paths"
+    },
+    {
+      "id": "CREDIT",
+      "statement": "resume a single batch cursor with d-b credit after each rejected direct pattern past threshold; d<=D,b<=B,b<=d; H<=min(2D,D+B) in charged units"
+    },
+    {
+      "id": "FINITE",
+      "statement": "independent exact radix-five direct classifications and #878 batch counts; six deterministic schedules include negative stress case; no wall-time result"
+    }
+  ],
+  "observations": [
+    {
+      "kind": "W32",
+      "old": 44,
+      "ascending": {
+        "selected": 6,
+        "direct_trials": 7,
+        "direct_work": 37910,
+        "batch_work": 15454,
+        "hybrid_direct": 18733,
+        "hybrid_batch": 15454,
+        "hybrid_work": 34187,
+        "hybrid_trials": 3,
+        "started": 1,
+        "completed": 1,
+        "resumes": 2
+      },
+      "blocked_first": {
+        "selected": 6,
+        "direct_trials": 30,
+        "direct_work": 212046,
+        "batch_work": 15454,
+        "hybrid_direct": 18733,
+        "hybrid_batch": 15454,
+        "hybrid_work": 34187,
+        "hybrid_trials": 3,
+        "started": 1,
+        "completed": 1,
+        "resumes": 2
+      }
+    },
+    {
+      "kind": "W33",
+      "old": 79,
+      "ascending": {
+        "selected": 0,
+        "direct_trials": 1,
+        "direct_work": 27695,
+        "batch_work": 32972,
+        "hybrid_direct": 27695,
+        "hybrid_batch": 0,
+        "hybrid_work": 27695,
+        "hybrid_trials": 1,
+        "started": 0,
+        "completed": 0,
+        "resumes": 0
+      },
+      "blocked_first": {
+        "selected": 0,
+        "direct_trials": 3,
+        "direct_work": 52450,
+        "batch_work": 32972,
+        "hybrid_direct": 52450,
+        "hybrid_batch": 24755,
+        "hybrid_work": 77205,
+        "hybrid_trials": 3,
+        "started": 1,
+        "completed": 0,
+        "resumes": 1
+      }
+    },
+    {
+      "kind": "W33",
+      "old": 159,
+      "ascending": {
+        "selected": 0,
+        "direct_trials": 1,
+        "direct_work": 292280,
+        "batch_work": 325338,
+        "hybrid_direct": 292280,
+        "hybrid_batch": 0,
+        "hybrid_work": 292280,
+        "hybrid_trials": 1,
+        "started": 0,
+        "completed": 0,
+        "resumes": 0
+      },
+      "blocked_first": {
+        "selected": 0,
+        "direct_trials": 28,
+        "direct_work": 3649733,
+        "batch_work": 325338,
+        "hybrid_direct": 332344,
+        "hybrid_batch": 325338,
+        "hybrid_work": 657682,
+        "hybrid_trials": 3,
+        "started": 1,
+        "completed": 1,
+        "resumes": 2
+      }
+    }
+  ],
+  "evidence": "independent JavaScript exact finite W32/W33 query work and arithmetic schedule simulation, committed native code pending hosted execution",
+  "blockers": [
+    "hosted exact-head CI and independent review",
+    "full W38 verifier and actual construction",
+    "measured runtime and threshold tuning",
+    "asymptotic extendibility"
+  ],
+  "no_full_w38_claim": true,
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
