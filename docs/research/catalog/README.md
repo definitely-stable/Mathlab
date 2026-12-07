@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-multi-pivot — exact typed cover and GQ posting bound
+
+[Typed pivot theorem, counted-work bound and finite comparisons](FRONTIER-2026-C3-MULTI-PIVOT.md) · [machine method card with frozen masks and ledgers](frontier-2026-c3-multi-pivot.json). RESEARCH_INPUT; four mandatory typed coordinates imply a complete six-pair cover, typed residual gates, GQ counted-work upper O(r^13), 153/153 independent decisions, no native runtime or full W38 claim. Parent #880 CI SUCCESS; hosted acceptance pending.
+
 ## Frontier 2026 C3-W38-verifier — exact signature-partitioned subset-sum verification
 
 [Partition theorem, bounded payload and diagnostic plan](FRONTIER-2026-C3-W38-VERIFIER.md) · [machine method card with frozen counts](frontier-2026-c3-w38-verifier.json). RESEARCH_INPUT; pair-ID routing and one bucket of exact radix-five keys, preflight resource gates, independent counts for existing witnesses and full W38 diagnostic only. Parent #879 CI SUCCESS; native hosted acceptance pending; no full W38 witness or measured RSS claim.
