@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-hybrid-search — resumable credit-funded exact palette search
+
+[Hybrid correctness, work bound and finite comparisons](FRONTIER-2026-C3-HYBRID-SEARCH.md) · [machine method card with six work ledgers](frontier-2026-c3-hybrid-search.json). RESEARCH_INPUT; same exact priority decision, H<=min(2D,D+B) charged work, one resumable batch cursor, UNKNOWN budget stop; positive and negative finite stress controls, no elapsed-time or full W38 claim. Parent #878 CI SUCCESS; hosted native acceptance pending.
+
 ## Frontier 2026 C3-batched-palette — exact projected forbidden-pattern extraction
 
 [Batch projection theorem and finite comparisons](FRONTIER-2026-C3-BATCHED-PALETTE.md) · [machine method card with exact masks](frontier-2026-c3-batched-palette.json). RESEARCH_INPUT; complete forbidden palette without triple index, fibre <=125, exact adaptive pivot, 153/153 independent finite classifications match. Native hosted acceptance pending, no full W38 or speedup claim. Parent #877 CI SUCCESS.
