@@ -1,0 +1,172 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-MULTI-PIVOT",
+  "parent_sha": "de37b16df1129454088887e77055f50dad84122f",
+  "related_issues": [
+    793,
+    794,
+    795,
+    169,
+    176
+  ],
+  "status": "RESEARCH_INPUT",
+  "results": [
+    {
+      "id": "TYPED-COVER",
+      "statement": "four nonzero target coordinates in one type force a representing triple to contain an owner covering a pair; six disjoint pair postings are complete; saturation at typed weight six permits literal value filtering"
+    },
+    {
+      "id": "TYPED-RESIDUAL",
+      "statement": "wt_A(t-e)=w_A+2-u_A-z_A must be <=4 for both types; exact full residual equality and distinct original IDs still required"
+    },
+    {
+      "id": "GQ-BOUND",
+      "statement": "K=O_b(r), D=O_b(r^(5/2)), per pattern visits <=6K*C(n,2)+3nD^2; sum counted-work upper O_b(r^13) versus baseline O_b(r^(29/2)); no elapsed-time or acceptance guarantee"
+    },
+    {
+      "id": "FINITE",
+      "statement": "independent JS exact 153/153 masks and operation ledgers on three frozen actual prefixes; committed native code pending hosted execution"
+    }
+  ],
+  "observations": [
+    {
+      "kind": "W32",
+      "old": 44,
+      "ambient": 12,
+      "forbidden": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        10,
+        12,
+        15,
+        18,
+        19,
+        20,
+        22,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        37,
+        43,
+        45,
+        48,
+        49,
+        50
+      ],
+      "baseline": {
+        "allowed": 22,
+        "targets": 33954,
+        "visits": 474526,
+        "lookups": 227843,
+        "typed_reject": 0,
+        "pair_pivot": 0,
+        "pair_gate": 2202
+      },
+      "multi": {
+        "allowed": 22,
+        "targets": 33954,
+        "visits": 450587,
+        "lookups": 152683,
+        "typed_reject": 71514,
+        "pair_pivot": 770,
+        "pair_gate": 2202
+      }
+    },
+    {
+      "kind": "W33",
+      "old": 79,
+      "ambient": 20,
+      "forbidden": [
+        25,
+        27
+      ],
+      "baseline": {
+        "allowed": 49,
+        "targets": 153681,
+        "visits": 1236617,
+        "lookups": 211262,
+        "typed_reject": 0,
+        "pair_pivot": 0,
+        "pair_gate": 4029
+      },
+      "multi": {
+        "allowed": 49,
+        "targets": 153681,
+        "visits": 780255,
+        "lookups": 135943,
+        "typed_reject": 74587,
+        "pair_pivot": 81749,
+        "pair_gate": 4029
+      }
+    },
+    {
+      "kind": "W33",
+      "old": 159,
+      "ambient": 20,
+      "forbidden": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        29,
+        31,
+        33,
+        35,
+        37,
+        38,
+        41,
+        43,
+        45
+      ],
+      "baseline": {
+        "allowed": 24,
+        "targets": 445971,
+        "visits": 9948489,
+        "lookups": 1383424,
+        "typed_reject": 0,
+        "pair_pivot": 0,
+        "pair_gate": 8109
+      },
+      "multi": {
+        "allowed": 24,
+        "targets": 445971,
+        "visits": 5951087,
+        "lookups": 1029527,
+        "typed_reject": 591906,
+        "pair_pivot": 325444,
+        "pair_gate": 8109
+      }
+    }
+  ],
+  "evidence": "independent JavaScript exact finite prime-field reconstruction and radix-five query comparison; native execution pending",
+  "no_full_w38_claim": true,
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}
