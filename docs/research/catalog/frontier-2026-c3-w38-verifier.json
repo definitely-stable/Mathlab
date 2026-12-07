@@ -1,0 +1,394 @@
+{
+  "schema": "mathlab.frontier-method.v1",
+  "id": "F26-C3-W38-VERIFIER",
+  "parent_sha": "72b8ab269d0bdd79556b80fa6d17ebad28423f2a",
+  "related_issues": [
+    793,
+    794,
+    795,
+    169,
+    176
+  ],
+  "status": "RESEARCH_INPUT",
+  "results": [
+    {
+      "id": "EXACT-PARTITION",
+      "statement": "equal full GF5 sums necessarily share linear signature, exact per-bucket full-key sorting suffices, h=0 valid"
+    },
+    {
+      "id": "PAIR-ID-ROUTING",
+      "statement": "pair group at b-sigma(v_k), packed j*n+i<k*n enumerates every triple with largest owner k exactly once"
+    },
+    {
+      "id": "RESOURCE-PLAN",
+      "statement": "4*C(n,2)+32*M payload bytes, exact preflight bucket counts; PLAN_ONLY and UNKNOWN certify no uniqueness"
+    },
+    {
+      "id": "FINITE",
+      "statement": "independent JS streaming subset-signature census on existing W32/W33/W34/W38-prefix and full W38 diagnostic assignment; committed native code pending hosted execution"
+    }
+  ],
+  "observations": [
+    {
+      "kind": "W32",
+      "n": 45,
+      "ambient": 12,
+      "h": 2,
+      "buckets": 25,
+      "totals": [
+        45,
+        990,
+        14190
+      ],
+      "maximum": [
+        4,
+        51,
+        601
+      ],
+      "nonempty": [
+        19,
+        25,
+        25
+      ],
+      "checksum": [
+        621,
+        12889,
+        184031
+      ]
+    },
+    {
+      "kind": "W32",
+      "n": 45,
+      "ambient": 12,
+      "h": 3,
+      "buckets": 125,
+      "totals": [
+        45,
+        990,
+        14190
+      ],
+      "maximum": [
+        3,
+        15,
+        137
+      ],
+      "nonempty": [
+        38,
+        125,
+        125
+      ],
+      "checksum": [
+        3096,
+        61039,
+        897381
+      ]
+    },
+    {
+      "kind": "W32",
+      "n": 45,
+      "ambient": 12,
+      "h": 4,
+      "buckets": 625,
+      "totals": [
+        45,
+        990,
+        14190
+      ],
+      "maximum": [
+        2,
+        7,
+        40
+      ],
+      "nonempty": [
+        42,
+        481,
+        625
+      ],
+      "checksum": [
+        14596,
+        309539,
+        4439506
+      ]
+    },
+    {
+      "kind": "W33",
+      "n": 160,
+      "ambient": 20,
+      "h": 2,
+      "buckets": 25,
+      "totals": [
+        160,
+        12720,
+        669920
+      ],
+      "maximum": [
+        11,
+        541,
+        26974
+      ],
+      "nonempty": [
+        25,
+        25,
+        25
+      ],
+      "checksum": [
+        2202,
+        164803,
+        8713537
+      ]
+    },
+    {
+      "kind": "W33",
+      "n": 160,
+      "ambient": 20,
+      "h": 3,
+      "buckets": 125,
+      "totals": [
+        160,
+        12720,
+        669920
+      ],
+      "maximum": [
+        5,
+        135,
+        5558
+      ],
+      "nonempty": [
+        90,
+        125,
+        125
+      ],
+      "checksum": [
+        11552,
+        799828,
+        42127387
+      ]
+    },
+    {
+      "kind": "W33",
+      "n": 160,
+      "ambient": 20,
+      "h": 4,
+      "buckets": 625,
+      "totals": [
+        160,
+        12720,
+        669920
+      ],
+      "maximum": [
+        3,
+        41,
+        1200
+      ],
+      "nonempty": [
+        133,
+        625,
+        625
+      ],
+      "checksum": [
+        50677,
+        3991328,
+        209580262
+      ]
+    },
+    {
+      "kind": "W34",
+      "n": 425,
+      "ambient": 28,
+      "h": 2,
+      "buckets": 25,
+      "totals": [
+        425,
+        90100,
+        12704100
+      ],
+      "maximum": [
+        24,
+        3751,
+        510182
+      ],
+      "nonempty": [
+        25,
+        25,
+        25
+      ],
+      "checksum": [
+        5299,
+        1168511,
+        165132739
+      ]
+    },
+    {
+      "kind": "W34",
+      "n": 425,
+      "ambient": 28,
+      "h": 3,
+      "buckets": 125,
+      "totals": [
+        425,
+        90100,
+        12704100
+      ],
+      "maximum": [
+        9,
+        787,
+        102602
+      ],
+      "nonempty": [
+        124,
+        125,
+        125
+      ],
+      "checksum": [
+        26449,
+        5670861,
+        800307639
+      ]
+    },
+    {
+      "kind": "W34",
+      "n": 425,
+      "ambient": 28,
+      "h": 4,
+      "buckets": 625,
+      "totals": [
+        425,
+        90100,
+        12704100
+      ],
+      "maximum": [
+        5,
+        178,
+        20807
+      ],
+      "nonempty": [
+        299,
+        625,
+        625
+      ],
+      "checksum": [
+        134324,
+        28193611,
+        976309868
+      ]
+    },
+    {
+      "kind": "W38-prefix",
+      "n": 425,
+      "ambient": 70,
+      "h": 2,
+      "buckets": 25,
+      "totals": [
+        425,
+        90100,
+        12704100
+      ],
+      "maximum": [
+        27,
+        3702,
+        509093
+      ],
+      "nonempty": [
+        25,
+        25,
+        25
+      ],
+      "checksum": [
+        5380,
+        1172895,
+        165151725
+      ]
+    },
+    {
+      "kind": "W38-prefix",
+      "n": 425,
+      "ambient": 70,
+      "h": 3,
+      "buckets": 125,
+      "totals": [
+        425,
+        90100,
+        12704100
+      ],
+      "maximum": [
+        9,
+        773,
+        102210
+      ],
+      "nonempty": [
+        123,
+        125,
+        125
+      ],
+      "checksum": [
+        26630,
+        5689145,
+        800357850
+      ]
+    },
+    {
+      "kind": "W38-prefix",
+      "n": 425,
+      "ambient": 70,
+      "h": 4,
+      "buckets": 625,
+      "totals": [
+        425,
+        90100,
+        12704100
+      ],
+      "maximum": [
+        4,
+        180,
+        20723
+      ],
+      "nonempty": [
+        311,
+        625,
+        625
+      ],
+      "checksum": [
+        136005,
+        28244770,
+        975908454
+      ]
+    }
+  ],
+  "full_w38_diagnostic": {
+    "kind": "W38",
+    "scope": "ALL_ORIGINAL_SUPPORTS_DIAGNOSTIC_ONLY",
+    "assignment": "all 1111, not a witness",
+    "n": 5265,
+    "ambient": 70,
+    "h": 5,
+    "buckets": 3125,
+    "totals": [
+      5265,
+      13857480,
+      24310639080
+    ],
+    "maximum": [
+      7,
+      4648,
+      7789344
+    ],
+    "nonempty": [
+      2529,
+      3125,
+      3125
+    ],
+    "checksum": [
+      8248412,
+      659144276,
+      537408108
+    ],
+    "pair_id_payload_bytes": 55429920,
+    "peak_full_key_payload_bytes": 249259008
+  },
+  "evidence": "independent JavaScript exact finite reconstruction and streaming DP counts; no local native execution or full W38 assignment",
+  "no_full_w38_claim": true,
+  "no_new_aset_exponent": true,
+  "no_external_proof_reproduction": true,
+  "no_lean_certification": true,
+  "acceptance": "PENDING_HOSTED_CI_AND_PARENT"
+}

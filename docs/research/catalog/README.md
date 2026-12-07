@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-W38-verifier — exact signature-partitioned subset-sum verification
+
+[Partition theorem, bounded payload and diagnostic plan](FRONTIER-2026-C3-W38-VERIFIER.md) · [machine method card with frozen counts](frontier-2026-c3-w38-verifier.json). RESEARCH_INPUT; pair-ID routing and one bucket of exact radix-five keys, preflight resource gates, independent counts for existing witnesses and full W38 diagnostic only. Parent #879 CI SUCCESS; native hosted acceptance pending; no full W38 witness or measured RSS claim.
+
 ## Frontier 2026 C3-hybrid-search — resumable credit-funded exact palette search
 
 [Hybrid correctness, work bound and finite comparisons](FRONTIER-2026-C3-HYBRID-SEARCH.md) · [machine method card with six work ledgers](frontier-2026-c3-hybrid-search.json). RESEARCH_INPUT; same exact priority decision, H<=min(2D,D+B) charged work, one resumable batch cursor, UNKNOWN budget stop; positive and negative finite stress controls, no elapsed-time or full W38 claim. Parent #878 CI SUCCESS; hosted native acceptance pending.
