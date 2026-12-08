@@ -100,6 +100,26 @@ and old prefix validity use frozen earlier independently verified fixtures.
 The hosted outputs include the entire 16-mask projection/cancellation
 ledger. New tests and hosted runs pending at PR creation.
 
+Independent finite receipts from a separate JS PG(3,2)/PG(3,3) reconstruction:
+full original radix-five integer pair and triple dictionaries, all 125
+checksum-four differences queried, actual original owner overlap counted.
+All 16 masks of both raw and exact support ledgers are frozen in the tests.
+The aggregate disjoint masses are:
+
+| Geometry | Old n | Partial M2 | Partial M3 | Full M2 | Full M3 | Raw Q3(S) | Forbidden full values |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| W32 | 44 | 1 | 53 | 2 | 37 | 213 | 29 |
+| W33 | 79 | 0 | 1 | 0 | 2 | 3 | 2 |
+| W33 | 159 | 1 | 85 | 0 | 37 | 278 | 27 |
+
+At W33 n159, the raw Q3(S)=278 includes 156 overlap hits and 85
+partial-support disjoint hits; only 37 are full-support disjoint hits.
+The quotient mass alone therefore overstates full-support pressure.
+The exact full-support mass (37) gives at least 14 allowed palette values;
+actual distinct forbidden count 27 gives 24. This is finite evidence for
+the need to separate overlap, support and residue saturation, not an
+asymptotic proof or a W38 independent receipt.
+
 Independent local GF8 reconstruction of correlated supports finds no
 globally unique coordinate at the W38 target positions n=425,768,832,
 896,960,1024: respective old degree rows (137,11,26,19),

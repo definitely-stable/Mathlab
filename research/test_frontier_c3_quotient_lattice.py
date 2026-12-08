@@ -113,6 +113,28 @@ class FrontierC3QuotientLattice(unittest.TestCase):
                 self.assertEqual(q["forbidden"],z["forbidden"])
                 self.assertEqual(q["subsets"],(n,comb(n,2),comb(n,3)))
                 self.assertLessEqual(q["guaranteed_allowed"],len(q["allowed"]))
+                # Independently reconstructed PG(3,q), exact full radix-five
+                # pair/triple dictionaries, querying all 125 residues. No
+                # projected joins or native implementation shared.
+                receipts={
+                    ("W32",44):(
+                        (0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3),
+                        (0,1,1,4,0,6,2,18,2,3,5,20,5,19,58,213),
+                        (0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2),
+                        (0,1,1,2,0,5,1,8,2,0,2,12,3,8,8,37)),
+                    ("W33",79):(
+                        (0,)*16,
+                        (0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3),
+                        (0,)*16,
+                        (0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2)),
+                    ("W33",159):(
+                        (0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1),
+                        (0,3,1,7,0,8,6,32,3,10,8,31,5,192,23,278),
+                        (0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0),
+                        (0,3,1,3,0,5,5,15,3,4,4,13,2,19,8,37))}
+                receipt=receipts.get((g["kind"],n))
+                if receipt is not None:
+                    self.assertEqual(q["raw_projection"]+q["exact_support"],receipt)
                 if n<len(I):self.assertIn(I[n],q["allowed"])
                 print("QUOTIENT",g["kind"],n,json.dumps(dict(
                     subsets=q["subsets"],joins=q["joins"],
