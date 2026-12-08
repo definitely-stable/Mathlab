@@ -1,0 +1,40 @@
+name: frontier-c3-w38-durable
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_w38_durable.py'
+      - 'research/test_frontier_c3_w38_durable.py'
+      - 'research/frontier_c3_w38_progressive.py'
+      - 'research/frontier_c3_multi_pivot.cpp'
+      - 'research/frontier_c3_w38_verifier.cpp'
+      - '.github/workflows/frontier-c3-w38-durable.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  durable-w38:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Persistence fault controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_w38_durable.py'
+      - name: Real strict continuation and separately verified restart
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_w38_durable.py --checkpoint frontier-output/checkpoint.json --target 769 --chunk 1 --max-segments 1 | tee frontier-output/first.json
+          python -c "import json; z=json.load(open('frontier-output/first.json')); assert (z['status'],z['prefix_length'])==('COMPLETE',769),z"
+          python research/frontier_c3_w38_durable.py --checkpoint frontier-output/checkpoint.json --target 832 --chunk 16 --max-segments 4 | tee frontier-output/second.json
+          python -c "import json; z=json.load(open('frontier-output/second.json')); c=json.load(open('frontier-output/checkpoint.json')); assert 769<=z['prefix_length']<=832 and z['prefix_length']==c['prefix_length'] and z['assignment_sha256']==c['assignment_sha256'],z"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-durable-evidence
+          path: |
+            frontier-output/checkpoint.json
+            frontier-output/first.json
+            frontier-output/second.json
+          if-no-files-found: error
