@@ -14,6 +14,8 @@ from frontier_c3_forbidden_spectrum import spectrum, compile_native
 from frontier_c3_w38_verifier import native as full, compile_native as compile_full
 from frontier_c3_compressed_index import geometry_text
 from math import comb
+from hashlib import sha256
+from frontier_c3_incremental import assignment_text
 
 
 def repair(program, dim, supports, indices, patterns=None, mutable=None,
@@ -119,7 +121,7 @@ def qualified(program, oracle, geometry, indices, directory,
     def verify(g,A):
         k=len(A)
         z=full(oracle,g,A,directory,h=4,bucket_cap=500_000,
-               sum_cap=200_000_000,pair_cap=523_776,plan_cap=640_000,
+               sum_cap=200_000_000,pair_cap=comb(1025,2),plan_cap=625*1025,
                timeout=timeout)
         if z["status"]!="VERIFIED" or z["checked"]!=tuple(comb(k,j) for j in (1,2,3)):
             raise ArithmeticError("full independent certificate required: "+z["status"])
@@ -138,10 +140,32 @@ def qualified(program, oracle, geometry, indices, directory,
     return z
 
 
-def demo(directory):
-    """Genuine W32 forced-forbidden target; W38 frozen prefix separate diagnostic."""
-    from gio_generalized_gq import model
+def hosted1024():
+    """Frozen #887 artifact receipt, reconstructed against original #882 geometry."""
     from frontier_c3_w38_progressive import frozen
+    root=Path(__file__).resolve().parents[1]
+    c=json.loads((root/"docs/research/catalog/frontier-2026-c3-w38-1024-receipt.json").read_text())
+    g,A=frozen()
+    I=A+tuple(c["suffix_palette_indices"])
+    def digest(s): return sha256(s.encode("ascii")).hexdigest()
+    if (c["scope"]!="FIRST_ORIGINAL_FLAGS_ONLY" or c["anchor_length"]!=768
+            or c["prefix_length"]!=1024 or len(I)!=1024
+            or any(type(i) is not int or not 0<=i<51 for i in I)
+            or c["full_source_sha256"]!=digest(geometry_text(g))
+            or c["sum_counts"]!=[comb(1024,k) for k in (1,2,3)]
+            or [q["n"] for q in c["checkpoints"]]!=[832,896,960,1024]):
+        raise ArithmeticError("invalid hosted receipt")
+    for q in c["checkpoints"]:
+        n=q["n"]
+        if (digest(geometry_text(g,range(n)))!=q["source"]
+                or digest(assignment_text(I[:n]))!=q["assignment"]):
+            raise ArithmeticError("hosted checkpoint digest mismatch")
+    return g,I
+
+
+def demo(directory):
+    """Genuine W32 forced-forbidden target; actual hosted W38-1024 diagnostic."""
+    from gio_generalized_gq import model
     root=Path(__file__).resolve().parents[1]
     a=tuple(json.loads((root/"docs/research/catalog/frontier-2026-c3-magnitude-w32.json").read_text())["palette_indices"])
     exe=compile_native(directory); oracle=compile_full(directory)
@@ -154,20 +178,33 @@ def demo(directory):
     # Try forced forbidden values, not the trivially available original value.
     p=min(q["forbidden"],key=lambda j:(sum(q["counts"][j]),j))
     z=qualified(exe,oracle,geo,a[:44],directory,patterns=(p,),max_calls=32)
-    # W38 forced forbidden case: only the last 64 old owners are mutable;
-    # preserves first 704, but never changes the frozen 768 certificate itself.
-    h,I=frozen(); geo38=geometry_text(h,range(769))
+    # Freshly qualify the actual 1024 receipt before any conditional query.
+    h,I=hosted1024()
+    base=full(oracle,geometry_text(h,range(1024)),I,directory,h=4,
+              bucket_cap=500_000,sum_cap=200_000_000,pair_cap=comb(1025,2),
+              plan_cap=625*1025,timeout=180)
+    expected=tuple(comb(1024,k) for k in (1,2,3))
+    if base["status"]!="VERIFIED" or base["checked"]!=expected:
+        raise ArithmeticError("hosted 1024 full verification failed")
+    geo38=geometry_text(h,range(1025))
     S38=tuple(tuple(map(int,s.split())) for s in geo38.splitlines()[1:])
-    q38=spectrum(exe,70,S38,I)
+    w38=dict(base_checked=base["checked"],initial_forbidden=None,
+             eligible_forced_values=None,result=None,protected=960)
+    try:
+        q38=spectrum(exe,70,S38,I,budget=1_000_000_000,timeout=90)
+    except subprocess.TimeoutExpired:
+        w38["diagnostic_status"]="TIMEOUT"
+        return dict(w32=z,w38=w38)
+    w38["diagnostic_status"]=q38["status"]
     if q38["status"]!="COMPLETE":
-        raise ArithmeticError("W38 spectrum incomplete")
+        return dict(w32=z,w38=w38)
     bad=q38["forbidden"]
-    eligible=[j for j in bad if any(704<=i<768 for side in q38["witnesses"][j] for i in side)]
-    w38=dict(initial_forbidden=len(bad),eligible_forced_values=len(eligible),result=None)
+    eligible=[j for j in bad if any(960<=i<1024 for side in q38["witnesses"][j] for i in side)]
+    w38.update(initial_forbidden=len(bad),eligible_forced_values=len(eligible))
     if eligible:
         p38=min(eligible,key=lambda j:(sum(q38["counts"][j]),j))
         w38["result"]=qualified(exe,oracle,geo38,I,directory,patterns=(p38,),
-                               mutable=range(704,768),max_calls=12,timeout=180)
+                               mutable=range(960,1024),max_calls=6,timeout=90)
     return dict(w32=z,w38=w38)
 
 
