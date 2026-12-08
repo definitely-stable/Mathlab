@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-transversal — lazy exact bounded collision hitting sets
+
+[Transversal theorem, finite obstruction and W38 diagnostic](FRONTIER-2026-C3-TRANSVERSAL.md). RESEARCH_INPUT; complete minimal deletion sets via exact spectrum separation on certified prefix, rank at most five, scoped UNKNOWN, packing lower bound; synthetic double D6 tau=2 control, 25 pairs. Deletion not coefficient repair. Parent #888 CI SUCCESS; independent review and new hosted verification pending.
+
 ## Frontier 2026 C3-single-repair — exact witness-pruned coefficient repair
 
 [Radius-one theorem, exact repair and original hosted W38-1024 audit](FRONTIER-2026-C3-SINGLE-REPAIR.md) · [1024 receipt](frontier-2026-c3-w38-1024-receipt.json). RESEARCH_INPUT; at most five candidate victims per forced forbidden pattern, conditional exact deletion/reinsertion search and independent full verification. Protected suffix experiment pending. No new 1025 certificate or ASET exponent.
