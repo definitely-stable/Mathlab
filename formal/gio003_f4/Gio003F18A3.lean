@@ -81,7 +81,8 @@ theorem mem_left_anchor (I : Finset (P × L)) (a e : P × L) (ha : a ∈ I) :
     obtain ⟨z,hz,he⟩ := Finset.mem_image.mp hm
     obtain ⟨hne,hpl⟩ := (mem_other_points I a p).mp hp
     obtain ⟨hnz,hpz⟩ := (mem_other_lines I (p,a.2) z).mp hz
-    have hq : a.1=e.1 := congrArg Prod.fst he
+    have hq := congrArg (fun w : P × L => w.1) he
+    change a.1=e.1 at hq
     have hl : z=e.2 := congrArg Prod.snd he
     refine ⟨hq.symm,p,?_⟩
     rw [← hq,← hl]
@@ -102,7 +103,8 @@ theorem mem_right_anchor (I : Finset (P × L)) (a e : P × L) (ha : a ∈ I) :
     obtain ⟨hne,hpl⟩ := (mem_other_lines I a l).mp hl
     obtain ⟨hnq,hql⟩ := (mem_other_points I (a.1,l) q).mp hq
     have hp : q=e.1 := congrArg Prod.fst he
-    have hz : a.2=e.2 := congrArg Prod.snd he
+    have hz := congrArg (fun w : P × L => w.2) he
+    change a.2=e.2 at hz
     refine ⟨hz.symm,l,?_⟩
     rw [← hp,← hz]
     exact ⟨hnq,hne,hql,hpl,ha⟩
@@ -257,12 +259,12 @@ theorem mem_ordered_pairs {U : Type*} [DecidableEq U] (S : Finset U) (x y : U) :
   · intro h
     obtain ⟨a,ha,hm⟩ := Finset.mem_biUnion.mp h
     obtain ⟨b,hb,he⟩ := Finset.mem_image.mp hm
-    obtain ⟨hn,hb⟩ := Finset.mem_erase.mp hb
+    obtain ⟨hn,hbS⟩ := Finset.mem_erase.mp hb
     have hx : a=x := congrArg Prod.fst he
     have hy : b=y := congrArg Prod.snd he
     subst a
     subst b
-    exact ⟨ha,hb,hn.symm⟩
+    exact ⟨ha,hbS,hn.symm⟩
   · rintro ⟨hx,hy,hn⟩
     exact Finset.mem_biUnion.mpr ⟨x,hx,Finset.mem_image.mpr
       ⟨y,Finset.mem_erase.mpr ⟨hn.symm,hy⟩,rfl⟩⟩

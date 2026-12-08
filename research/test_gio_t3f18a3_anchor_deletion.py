@@ -81,6 +81,35 @@ class TestAnchorDeletion(unittest.TestCase):
                 s,t=src["s"],src["t"]
                 self.assertEqual(len(verify(flags,flags[1:],maps["f"],maps["g"])),3*s*t)
 
+    def test_coordinate_projection_and_erase_membership(self):
+        # The endpoint and fixed anchor differ as pairs even though
+        # the relevant coordinate agrees. Asymmetric, named factors.
+        flags={(10,100),(20,100),(20,200)}
+        e=(10,200)
+        left,middle,right=anchor_buckets(flags)
+        self.assertNotEqual(e,(10,100))
+        self.assertNotEqual(e,(20,200))
+        self.assertEqual(left[10,100],{e})
+        self.assertEqual(middle[20,100],{e})
+        self.assertEqual(right[20,200],{e})
+        self.assertEqual(e[0],10)
+        self.assertEqual(e[1],200)
+        self.assertNotIn(e,flags)
+        for mask in range(16):
+            S={x for x in range(4) if mask>>x&1}
+            from_erase={(x,y) for x in S for y in S-{x}}
+            oracle={(x,y) for x,y in product(range(4),repeat=2)
+                    if x in S and y in S and x!=y}
+            self.assertEqual(from_erase,oracle)
+            self.assertEqual(len(from_erase),len(S)*max(0,len(S)-1))
+            self.assertTrue(all(x in S and y in S and x!=y for x,y in from_erase))
+        f={10:(0,1)}
+        g={200:(2,3)}
+        corners=physical({e},f,g)
+        self.assertEqual(corners,{((0,2),(1,3)),((0,3),(1,2)),
+                                  ((1,2),(0,3)),((1,3),(0,2))})
+        self.assertTrue(all(u[0]!=v[0] and u[1]!=v[1] for u,v in corners))
+
     def test_corner_lift_and_material_uniqueness(self):
         f=[(0,1),(0,1)];g=[(0,1),(0,1)]
         self.assertEqual(len(physical({(0,0)},f,g)),4)
