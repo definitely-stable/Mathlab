@@ -27,7 +27,22 @@ a_i belongs to {b_j,c_j} nor a_j belongs to {b_i,c_i}, then the equal old triple
 second. This contradicts old triple uniqueness. Thus each unordered pair of
 trades is covered by at least one directed containment. Each trade has at
 most two outgoing containments. For t>0, binom(t,2)<=2t, hence t<=5.
-No field-specific sharpness, attainment or worldwide priority asserted.
+**GF(5) strengthening: M2 <= 4.** If t=5 then all ten possible outgoing
+containments are used, every pair is covered exactly once, and both positive
+owners of each trade are among the other four negative owners. These
+containments form a regular tournament on five vertices (outdegree 2).
+It is the cyclic tournament up to relabelling: label vertex 0's two
+outneighbors 1,2 with 1->2. Vertex 2 must point to both remaining vertices;
+name them 3,4 so 1->3, 4->1. Vertex 3 must point to 0 and 4; vertex 4
+points to 0 and 1. This gives i->i+1,i+2 modulo five.
+Set b_i=a_i-x in the additive GF(5) vector space, and let T shift the five
+indices cyclically. The five equations imply (I-T-T^2)b=0. The operators
+commute, and in characteristic 5, (I-T-T^2)^5=I-T^5-T^10=-I,
+since T^5=I. Thus b=0, implying all a_i=x, impossible.
+So t=5 is excluded. The code enforces the stronger GF(5) bound.
+Independent exhaustive test enumerates all 1024 labelled tournaments and
+checks the 24 regular cases by modular Gaussian elimination.
+No sharpness, attainment or worldwide priority asserted.
 
 **Raw overlap ledger.** Let H3 count pairs (P,Q) of old two-sets P and old
 three-sets Q with x+sum(P)=sum(Q), without requiring disjointness. For n>=3,
@@ -70,6 +85,21 @@ identity, and inherited complete masks. Small zero-projection case and empty
 prefix, malformed support and zero-budget controls. W38 frozen 425 and 768
 prefix diagnostics compare inherited masks and emit complete spectra; the
 full W38 multiplicities are not independently enumerated by the cubic oracle.
+An independent JS exact-integer radix-five census reconstructed PG(3,2) and
+PG(3,3) from the literal isotropic lines and fixed correlated maps; used the
+frozen assignment indices and checked all old pairs/triples and each of the
+51 new values, including actual owner overlap. These finite outputs are
+frozen regression receipts, not hosted CI or W38 multiplicity evidence:
+
+| Geometry | Old n | Forbidden | Allowed | Sum M2 | Sum M3 | Sum H3 | max M2 | max M3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| W32 | 44 | 29 | 22 | 2 | 37 | 119 | 1 | 2 |
+| W33 | 79 | 2 | 49 | 0 | 2 | 2 | 0 | 1 |
+| W33 | 159 | 27 | 24 | 0 | 37 | 37 | 0 | 3 |
+
+The exact selected frozen value is allowed in each case. The first example
+demonstrates that raw triple hits may substantially overcount disjoint
+six-owner trades (119 versus 37). Counts for W38 await hosted native results.
 No W38 extension beyond 768, full-domain UNSAT, asymptotic transfer, main/GIO
 mutation or literature promotion. Next: use actual spectra to decide whether
 the bottleneck is coefficient-value saturation or work, then persistent

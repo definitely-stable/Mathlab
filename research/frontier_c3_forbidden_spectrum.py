@@ -55,7 +55,7 @@ def spectrum(program,dim,supports,indices,budget=1_000_000_000,timeout=180):
     counts=[(0,0)]*51; witnesses={}
     for line in lines[1:]:
         j,m2,m3,k,*ids=map(int,line.split())
-        if not (0<=j<51 and j not in witnesses and 0<=m2<=5 and 0<=m3
+        if not (0<=j<51 and j not in witnesses and 0<=m2<=4 and 0<=m3
                 and m2+m3>0 and m3+max(0,n-3)*m2<=comb(n,2)
                 and k in (2,3) and (m2 if k==2 else m3)>0
                 and len(ids)==2*k-1 and len(set(ids))==len(ids)

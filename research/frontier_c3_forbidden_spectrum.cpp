@@ -107,7 +107,7 @@ int main(int argc,char**argv){try{
         }
     }catch(const Limit&){std::cout<<"UNKNOWN\n";return 0;}
     for(int j=0;j<51;j++){
-        if(m2[j]>5 || m3[j]+W(std::max(0,n-3))*m2[j]>W(n)*W(std::max(0,n-1))/2)
+        if(m2[j]>4 || m3[j]+W(std::max(0,n-3))*m2[j]>W(n)*W(std::max(0,n-1))/2)
             throw std::runtime_error("prefix spectrum bound failed");
     }
     std::cout<<"COMPLETE "<<bad.size()<<' '<<groups.size()<<' '<<max_fibre<<' '<<visits<<' '<<lookups<<' '<<fibres<<'\n';

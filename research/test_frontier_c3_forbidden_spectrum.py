@@ -78,11 +78,50 @@ class FrontierC3ForbiddenSpectrum(unittest.TestCase):
                 self.assertEqual(z["status"],"COMPLETE")
                 self.assertEqual(z["counts"],expected)
                 self.assertEqual(raw,tuple(b+(n-3)*a for a,b in expected))
+                # Frozen independently reconstructed PG(3,q), exact radix-five
+                # integer census (JS); counts, not a sampled or fitted statistic.
+                receipt={("W32",44):(29,2,37,119,1,2),
+                         ("W33",79):(2,0,2,2,0,1),
+                         ("W33",159):(27,0,37,37,0,3)}
+                self.assertEqual((len(z["forbidden"]),z["total2"],z["total3"],sum(raw),
+                                  max(a for a,b in expected),max(b for a,b in expected)),
+                                 receipt[kind,n])
                 self.assertTrue(z["forbidden"])
                 self.assertIn(I[n],z["allowed"])
                 self.assertEqual(z["forbidden"],native_batch(batch,dim,S,I[:n])["forbidden"])
                 print("SPECTRUM",kind,n,"forbidden",len(z["forbidden"]),
                       "M2",z["total2"],"M3",z["total3"],"counts",z["counts"],flush=True)
+
+    def test_gf5_regular_tournament_kill_gate(self):
+        # Independent exhaustive falsifier for the equality case of M2<=5:
+        # all labelled 5-owner tournaments with outdegree 2 are nonsingular I-A.
+        edges=tuple(combinations(range(5),2))
+        regular=0
+        for mask in range(1<<len(edges)):
+            A=[[0]*5 for _ in range(5)]
+            for k,(i,j) in enumerate(edges):
+                if mask>>k&1:
+                    A[i][j]=1
+                else:
+                    A[j][i]=1
+            if any(sum(row)!=2 for row in A):
+                continue
+            regular+=1
+            M=[[(int(i==j)-A[i][j])%5 for j in range(5)] for i in range(5)]
+            rank=0
+            for j in range(5):
+                pivot=next((k for k in range(rank,5) if M[k][j]),None)
+                if pivot is None:
+                    continue
+                M[rank],M[pivot]=M[pivot],M[rank]
+                inv=pow(M[rank][j],-1,5)
+                M[rank]=[(x*inv)%5 for x in M[rank]]
+                for k in range(rank+1,5):
+                    a=M[k][j]
+                    M[k]=[(x-a*y)%5 for x,y in zip(M[k],M[rank])]
+                rank+=1
+            self.assertEqual(rank,5)
+        self.assertEqual(regular,24)
 
     def test_empty_overlap_and_budget(self):
         S=((0,1,2,3),(0,1,4,5),(6,7,8,9),(2,3,4,5))
