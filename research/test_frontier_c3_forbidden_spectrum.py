@@ -94,7 +94,17 @@ class FrontierC3ForbiddenSpectrum(unittest.TestCase):
                 expected,raw=literal(10,S[:n+1],I[:n])
                 self.assertEqual(z["counts"],expected)
                 self.assertEqual(raw,tuple(b+max(0,n-3)*a for a,b in expected))
-            self.assertGreater(sum(a for a,b in expected),0)
+            # Positive literal control: x+a=b+c; free d extends it to a raw
+            # 3v3 hit but cannot create a disjoint 3v3 trade with only four old IDs.
+            T=((0,1,2,3),(0,1,4,5),(2,3,6,7),(8,9,10,11),(4,5,6,7))
+            j=P.index((1,1,1,1))
+            known=(j,)*4
+            q=spectrum(exe,12,T,known)
+            counts,hits=literal(12,T,known)
+            self.assertEqual(q["counts"],counts)
+            self.assertEqual(counts[j],(1,0))
+            self.assertEqual(hits[j],1)
+            self.assertIn(j,q["forbidden"])
             stop=spectrum(exe,10,S,I,budget=0)
             self.assertEqual(stop,dict(status="UNKNOWN",counts=None,forbidden=None,allowed=None))
             with self.assertRaises(ValueError):
