@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-W38-progressive — exact 768-owner contiguous extension
+
+[Experiment, strict resume and verification](FRONTIER-2026-C3-W38-PROGRESSIVE.md) · [frozen appended coefficients and digests](frontier-2026-c3-w38-progressive.json). RESEARCH_INPUT; local independent native search and sorting verified first 768/5265 flags, all first 425 coefficients unchanged; 1024 attempt timed out with no new certificate. Hosted acceptance pending; no full W38 or ASET claim.
+
 ## Frontier 2026 C3-multi-pivot — exact typed cover and GQ posting bound
 
 [Typed pivot theorem, counted-work bound and finite comparisons](FRONTIER-2026-C3-MULTI-PIVOT.md) · [machine method card with frozen masks and ledgers](frontier-2026-c3-multi-pivot.json). RESEARCH_INPUT; four mandatory typed coordinates imply a complete six-pair cover, typed residual gates, GQ counted-work upper O(r^13), 153/153 independent decisions, no native runtime or full W38 claim. Parent #880 CI SUCCESS; hosted acceptance pending.

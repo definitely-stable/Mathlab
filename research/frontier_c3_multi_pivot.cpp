@@ -135,7 +135,7 @@ struct Index {
 int main(int argc,char**argv){try{
     if(argc!=4)throw std::runtime_error("scope mode budget required");
     std::string scope=argv[1],mode=argv[2],arg=argv[3];
-    if((scope!="query"&&scope!="construct")||(mode!="base"&&mode!="multi")||arg.empty()||arg.find_first_not_of("0123456789")!=std::string::npos)throw std::runtime_error("invalid arguments");
+    if((scope!="query"&&scope!="construct"&&scope!="extend")||(mode!="base"&&mode!="multi")||arg.empty()||arg.find_first_not_of("0123456789")!=std::string::npos)throw std::runtime_error("invalid arguments");
     W budget=std::stoull(arg);int n,d,cut;
     if(!(std::cin>>n>>d>>cut)||n<1||n>5265||d<4||d>128||cut<2||cut>d-2)throw std::runtime_error("bounded typed geometry required");
     std::vector<Row>S(n),P;std::set<Row> seen;
@@ -145,7 +145,25 @@ int main(int argc,char**argv){try{
     for(int a=1;a<=4;a++)for(int b=1;b<=4;b++)for(int c=1;c<=4;c++)for(int e=1;e<=4;e++)if((a+b+c+e)%5==4)P.push_back({a,b,c,e});
     if(P.size()!=51)throw std::runtime_error("palette");
     Index I(d,n,budget,cut,mode=="multi");std::vector<int> answer(n,-1);int processed=0;std::string status="COMPLETE";
-    if(scope=="query"){
+    if(scope=="extend"){
+        // The supplied frozen prefix must already have been independently verified.
+        // Never skip an owner: returned coefficients are a contiguous prefix.
+        int m;if(!(std::cin>>m)||m<0||m>n)throw std::runtime_error("prefix length");
+        std::mt19937 rng(0);
+        auto priority=[&](){std::vector<int> order(51);std::iota(order.begin(),order.end(),0);
+            std::shuffle(order.begin(),order.end(),rng);return order;};
+        for(int i=0;i<m;i++){
+            int j;if(!(std::cin>>j)||j<0||j>=51)throw std::runtime_error("prefix pattern");
+            I.append(S[i],P[j],i);answer[i]=j;++processed;
+            (void)priority(); // absolute owner position, including frozen rows
+        }
+        std::string extra;if(std::cin>>extra)throw std::runtime_error("unexpected data");
+        try{for(int i=m;i<n;i++){
+            int chosen=-1;for(int j:priority())if(I.accepts(S[i],P[j])){chosen=j;break;}
+            if(chosen<0){status="BLOCKED";break;}
+            I.append(S[i],P[chosen],i);answer[i]=chosen;++processed;
+        }}catch(const Limit&){status="UNKNOWN";}
+    }else if(scope=="query"){
         for(int i=0;i<n-1;i++){int j;if(!(std::cin>>j)||j<0||j>=51)throw std::runtime_error("prefix pattern");
             I.append(S[i],P[j],i);answer[i]=j;++processed;}
         int pattern;if(!(std::cin>>pattern)||pattern<0||pattern>=51)throw std::runtime_error("query pattern");
