@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-W38-delta — hosted 832 and conditional incremental verification
+
+[Delta partition theorem, artifact audit and qualification](FRONTIER-2026-C3-W38-DELTA.md) · [frozen 832 receipt](frontier-2026-c3-w38-832.json). RESEARCH_INPUT; original hosted 832 confirmed, sort only new exact keys, scan old keys in nonempty delta buckets, conditional on separately certified unchanged old prefix. No overall cubic-work improvement claimed; full verifier remains publication gate. Hosted comparison and 896/960/1024 continuation pending.
+
 ## Frontier 2026 C3-W38-durable — independent verified atomic checkpoints
 
 [Checkpoint protocol, fault controls and hosted continuation](FRONTIER-2026-C3-W38-DURABLE.md). RESEARCH_INPUT; anchored at frozen 768, strict segments, independent full-prefix verification before atomic publication, explicit timeout and restart semantics. Hosted experiment to 832 pending; no new certificate or ASET exponent. Parent #882 CI SUCCESS, independent review pending.
