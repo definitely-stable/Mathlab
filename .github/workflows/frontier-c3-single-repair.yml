@@ -1,0 +1,34 @@
+name: frontier-c3-single-repair
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_single_repair.py'
+      - 'research/test_frontier_c3_single_repair.py'
+      - 'research/frontier_c3_forbidden_spectrum*'
+      - 'docs/research/catalog/frontier-2026-c3-w38-1024-receipt.json'
+      - '.github/workflows/frontier-c3-single-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exhaustive small-instance repair and literal GQ controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_single_repair.py'
+      - name: Verified hosted 1024 receipt and protected-suffix repair experiment
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_single_repair.py | tee frontier-output/repair.json
+          python -c "import json; z=json.load(open('frontier-output/repair.json')); assert z['w32']['status']=='VERIFIED_REPAIR' and z['w38']['base_checked']==[1024,523776,178433024],z; a=z['w38']['result']; assert a is None or a['status'] in ('VERIFIED_REPAIR','NO_REPAIR','UNKNOWN'),z"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-single-repair-evidence
+          path: frontier-output/repair.json
+          if-no-files-found: error

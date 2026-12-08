@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-single-repair — exact witness-pruned coefficient repair
+
+[Radius-one theorem, exact repair and original hosted W38-1024 audit](FRONTIER-2026-C3-SINGLE-REPAIR.md) · [1024 receipt](frontier-2026-c3-w38-1024-receipt.json). RESEARCH_INPUT; at most five candidate victims per forced forbidden pattern, conditional exact deletion/reinsertion search and independent full verification. Protected suffix experiment pending. No new 1025 certificate or ASET exponent.
+
 ## Frontier 2026 C3-W38-progressive — exact 768-owner contiguous extension
 
 [Experiment, strict resume and verification](FRONTIER-2026-C3-W38-PROGRESSIVE.md) · [frozen appended coefficients and digests](frontier-2026-c3-w38-progressive.json). RESEARCH_INPUT; local independent native search and sorting verified first 768/5265 flags, all first 425 coefficients unchanged; 1024 attempt timed out with no new certificate. Hosted acceptance pending; no full W38 or ASET claim.
