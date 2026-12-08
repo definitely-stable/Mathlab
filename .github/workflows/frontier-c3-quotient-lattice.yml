@@ -1,0 +1,21 @@
+name: frontier-c3-quotient-lattice
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_quotient_lattice*'
+      - 'research/test_frontier_c3_quotient_lattice.py'
+      - 'docs/research/catalog/FRONTIER-2026-C3-QUOTIENT-LATTICE.md'
+      - '.github/workflows/frontier-c3-quotient-lattice.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quotient-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python -m unittest discover -s research -p 'test_frontier_c3_quotient_lattice.py' -v
