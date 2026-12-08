@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-W38-durable — independent verified atomic checkpoints
+
+[Checkpoint protocol, fault controls and hosted continuation](FRONTIER-2026-C3-W38-DURABLE.md). RESEARCH_INPUT; anchored at frozen 768, strict segments, independent full-prefix verification before atomic publication, explicit timeout and restart semantics. Hosted experiment to 832 pending; no new certificate or ASET exponent. Parent #882 CI SUCCESS, independent review pending.
+
 ## Frontier 2026 C3-W38-progressive — exact 768-owner contiguous extension
 
 [Experiment, strict resume and verification](FRONTIER-2026-C3-W38-PROGRESSIVE.md) · [frozen appended coefficients and digests](frontier-2026-c3-w38-progressive.json). RESEARCH_INPUT; local independent native search and sorting verified first 768/5265 flags, all first 425 coefficients unchanged; 1024 attempt timed out with no new certificate. Hosted acceptance pending; no full W38 or ASET claim.
