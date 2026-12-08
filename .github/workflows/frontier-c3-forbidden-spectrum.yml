@@ -1,0 +1,21 @@
+name: frontier-c3-forbidden-spectrum
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_forbidden_spectrum*'
+      - 'research/test_frontier_c3_forbidden_spectrum.py'
+      - 'docs/research/catalog/FRONTIER-2026-C3-FORBIDDEN-SPECTRUM.md'
+      - '.github/workflows/frontier-c3-forbidden-spectrum.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-spectrum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python -m unittest discover -s research -p 'test_frontier_c3_forbidden_spectrum.py' -v
