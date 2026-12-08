@@ -1,0 +1,50 @@
+name: frontier-c3-w38-delta
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_w38_delta*'
+      - 'research/test_frontier_c3_w38_delta.py'
+      - 'docs/research/catalog/frontier-2026-c3-w38-832.json'
+      - '.github/workflows/frontier-c3-w38-delta.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  delta-and-continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Independent dense oracle and resource gates
+        run: python -m unittest discover -s research -p 'test_frontier_c3_w38_delta.py'
+      - name: Qualify original hosted 832 with full and conditional delta verification
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_w38_delta.py --checkpoint frontier-output/checkpoint.json | tee frontier-output/qualification.json
+          cp frontier-output/checkpoint.json frontier-output/frozen832.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-832-qualification
+          path: frontier-output/
+          if-no-files-found: error
+      - name: Bounded independently full-verified continuation from 832 toward 1024
+        run: |
+          set -euo pipefail
+          python research/frontier_c3_w38_durable.py --checkpoint frontier-output/checkpoint.json --target 896 --chunk 32 --max-segments 2 | tee frontier-output/extension896.json
+          python -c "import json; z=json.load(open('frontier-output/extension896.json')); assert 832<=z['prefix_length']<=896,z"
+          cp frontier-output/checkpoint.json frontier-output/after896.json
+          python research/frontier_c3_w38_durable.py --checkpoint frontier-output/checkpoint.json --target 960 --chunk 32 --max-segments 4 | tee frontier-output/extension960.json
+          python -c "import json; a=json.load(open('frontier-output/after896.json')); b=json.load(open('frontier-output/checkpoint.json')); assert b['indices'][:len(a['indices'])]==a['indices'] and len(b['indices'])<=960"
+          cp frontier-output/checkpoint.json frontier-output/after960.json
+          python research/frontier_c3_w38_durable.py --checkpoint frontier-output/checkpoint.json --target 1024 --chunk 32 --max-segments 4 | tee frontier-output/extension1024.json
+          python -c "import json; a=json.load(open('frontier-output/after960.json')); b=json.load(open('frontier-output/checkpoint.json')); z=json.load(open('frontier-output/extension1024.json')); assert b['indices'][:len(a['indices'])]==a['indices'] and len(b['indices'])<=1024 and len(b['indices'])==z['prefix_length'] and b['assignment_sha256']==z['assignment_sha256']"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-w38-delta-continuation
+          path: frontier-output/
+          if-no-files-found: warn
