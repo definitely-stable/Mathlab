@@ -11,7 +11,7 @@ from frontier_c3_conflict_palette import palette
 from frontier_c3_incremental import _vector
 from frontier_c3_forbidden_spectrum import compile_native, spectrum
 from frontier_c3_w38_verifier import compile_native as compile_full
-from frontier_c3_single_repair import repair, qualified
+from frontier_c3_single_repair import repair, qualified, hosted1024
 from frontier_c3_compressed_index import geometry_text
 from gio_generalized_gq import model
 
@@ -47,6 +47,10 @@ def exhaustive(dim,S,I,T,M):
 
 
 class FrontierC3SingleRepair(unittest.TestCase):
+    def test_exact_hosted_receipt(self):
+        g,I=hosted1024()
+        self.assertEqual((len(g['flags']),len(I)),(5265,1024))
+
     def test_radius_one_matches_exhaustive_rectangle(self):
         I=(0,)*3
         with TemporaryDirectory() as work:
