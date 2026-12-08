@@ -83,6 +83,21 @@ class FrontierC3W38Delta(unittest.TestCase):
             self.assertEqual(delta(exe,geo,I,I,work)["status"],"DELTA_VERIFIED")
             self.assertEqual(full(oracle,geo,I,work)["status"],"COLLISION")
 
+    def test_genuine_d6_three_sum_collision(self):
+        from gio_resilience import source_first_d6
+        g=model("W32","correlated")
+        ids=min(source_first_d6(g,set(range(len(g["flags"])))))
+        geo=geometry_text(g,ids)
+        I=(0,)*6
+        with TemporaryDirectory() as work:
+            exe=compile_delta(work);oracle=compile_full(work)
+            self.assertEqual(full(oracle,geo,I,work)["witness"]["order"],3)
+            for m in (1,5):
+                self.assertFalse(dense(geo,I,m))
+                z=delta(exe,geo,I[:m],I,work,h=4)
+                self.assertEqual((z["status"],z["witness"]["order"]),("COLLISION",3))
+                self.assertEqual(set(z["witness"]["left"]+z["witness"]["right"]),set(range(6)))
+
     def test_budget_and_identity_gates(self):
         geo="3 12\n0 1 2 3\n4 5 6 7\n8 9 10 11\n"
         I=(0,)*3
