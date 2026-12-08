@@ -1,0 +1,52 @@
+name: frontier-c3-transversal
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_transversal.py'
+      - 'research/test_frontier_c3_transversal.py'
+      - 'research/frontier_c3_forbidden_spectrum*'
+      - 'research/frontier_c3_single_repair.py'
+      - '.github/workflows/frontier-c3-transversal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-transversal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dense exhaustive transversal and locked-witness controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_transversal.py'
+      - name: Independently qualified double D6 obstruction
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_transversal.py repair | tee frontier-output/transversals.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-transversal-obstruction
+          path: frontier-output/transversals.json
+          if-no-files-found: error
+  w38-continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fully verified exact-spectrum continuation from 1024
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_transversal.py advance | tee frontier-output/advance.json
+          python -c "import json,math; z=json.load(open('frontier-output/advance.json')); n=z['prefix_length']; assert 1024<=n<=1032 and z['checked']==[math.comb(n,k) for k in (1,2,3)]; assert z['ledger'] and z['ledger'][0]['allowed']==list(range(51)),z"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-spectrum-continuation
+          path: frontier-output/advance.json
+          if-no-files-found: error
