@@ -1,0 +1,151 @@
+name: frontier-c3-sharded-delta
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_sharded_delta*'
+      - 'research/test_frontier_c3_sharded_delta.py'
+      - 'research/frontier_c3_w38_shard*'
+      - 'research/frontier_c3_adaptive_signature*'
+      - 'research/frontier_c3_w38_progressive.py'
+      - 'docs/research/catalog/frontier-2026-c3-w38-1280-receipt.json'
+      - '.github/workflows/frontier-c3-sharded-delta.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact dense/full delta and invalid anchor controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_sharded_delta.py'
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Full requalification of 1280 and candidate 1344
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_sharded_delta_hosted.py prepare | tee frontier-output/candidate.json
+          python -c "import json; z=json.load(open('frontier-output/candidate.json')); assert z['qualification']=='UNVERIFIED_CANDIDATE' and z['status']=='COMPLETE' and len(z['indices'])==1344 and z['anchor']['status']=='VERIFIED' and z['plan']['status']=='PLAN_FEASIBLE',z"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-w38-1344-delta-candidate
+          path: frontier-output/candidate.json
+          if-no-files-found: warn
+  overlap:
+    needs: [controls, prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1344-delta-candidate
+          path: frontier-input
+      - name: Real overlap full versus delta on 1152 to 1280
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_sharded_delta_hosted.py overlap frontier-input/candidate.json | tee frontier-output/overlap.json
+          python -c "import json; z=json.load(open('frontier-output/overlap.json')); assert z['status']=='AGREEMENT' and z['full']['checked']==z['delta']['checked']==[1280,818560,348706560] and z['delta']['coverage']['fresh']==[128,155584,94565760],z"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-delta-full-overlap
+          path: frontier-output/overlap.json
+          if-no-files-found: error
+  shards:
+    needs: [controls, prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1344-delta-candidate
+          path: frontier-input
+      - name: Sort fresh keys and scan old keys in scheduled ranges
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_sharded_delta_hosted.py shard frontier-input/candidate.json ${{ matrix.worker }} | tee frontier-output/shard.json
+          python -c "import json; z=json.load(open('frontier-output/shard.json')); assert z['status']=='DELTA_SHARD_VERIFIED' and z['coverage']['work']<=200000000,z"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-w38-1344-delta-shard-${{ matrix.worker }}
+          path: frontier-output/shard.json
+          if-no-files-found: warn
+  aggregate:
+    needs: [controls, prepare, overlap, shards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1344-delta-candidate
+          path: frontier-input/candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1344-delta-shard-0
+          path: frontier-input/shard-0
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1344-delta-shard-1
+          path: frontier-input/shard-1
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1344-delta-shard-2
+          path: frontier-input/shard-2
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-delta-full-overlap
+          path: frontier-input/overlap
+      - name: Recompute anchor and all delta rows, compose exact coverage
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_sharded_delta_hosted.py aggregate frontier-input/candidate/candidate.json frontier-input/shard-0/shard.json frontier-input/shard-1/shard.json frontier-input/shard-2/shard.json | tee frontier-output/qualification.json
+          python -c "import json; z=json.load(open('frontier-output/qualification.json')); assert z['status']=='DELTA_VERIFIED' and z['qualification']=='CONDITIONAL_SHARDED_DELTA_EXACT' and z['checked']==[1344,902496,403716544] and z['coverage']['fresh']==[64,83936,55009984] and z['plan']['optimal_max_work']<=200000000,z"
+          cp frontier-input/candidate/candidate.json frontier-output/candidate.json
+          cp frontier-input/overlap/overlap.json frontier-output/overlap.json
+          for i in 0 1 2; do cp "frontier-input/shard-$i/shard.json" "frontier-output/shard-$i.json"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-1344-delta-qualification
+          path: frontier-output/
+          if-no-files-found: error
