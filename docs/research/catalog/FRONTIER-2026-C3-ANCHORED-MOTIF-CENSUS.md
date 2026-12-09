@@ -78,7 +78,13 @@ Input validation and old n<=1024 retained. Independent exhaustive
 subset oracle on W32 (and smaller random fixtures), compare original
 #903 Fourier count, reordering invariance and forced closed-partial
 branch, 63/64 and 127 bit boundaries, exact cap boundaries.
-W32-44 full weighted and every realized event verified. Larger W33
-and W38 finite bounded attempts; UNKNOWN is not a structural bound
-or nonexistence proof. No prefix extension, no main/sibling edits,
+W32-44 full weighted and every realized event verified, exact expected
+10734191276/17596287801 independently reconstructed by JS direct subset
+enumeration. First specialist run 48397559664 confirmed complete larger
+structural censuses, so extend to full weighted W33-79/159 and W38-425/768,
+compare weighted/unweighted literal rows, original Fourier samples, every
+realized event and #902 disjoint HH structural counts. Exact structural
+counts (order2,order3): (24,15120), (3,1292), (23,36242), (10,663),
+(1,314). All retain 20M work/200k motif/50M orbit caps on larger cases.
+UNKNOWN is not a structural bound or nonexistence proof. No prefix extension, no main/sibling edits,
 no dependent global assignment theorem. Independent review required.

@@ -1,5 +1,6 @@
 """Independent exhaustive structural oracle and exact integer Fourier cross-check."""
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations
 from tempfile import TemporaryDirectory
 import json
@@ -12,6 +13,7 @@ from frontier_c3_incremental import Prefix, certificate as incremental
 from frontier_c3_w38_progressive import frozen
 from frontier_c3_exceptional_mass import flow_table, signs, compile_native as compile_events, event_census
 from frontier_c3_anchored_motif_census import compile_native, census, exhaustive, contains_events
+from frontier_c3_geometric_mass import compile_native as compile_partition, partition_census
 from test_frontier_c3_minimal_cover import rows, ROOT
 
 P=palette()
@@ -73,6 +75,8 @@ class FrontierC3AnchoredMotifCensus(unittest.TestCase):
             q=census(exe,dim,g["aP"],S)
             self.assertEqual(q["status"],"COMPLETE")
             self.assertEqual(q["motifs"],exhaustive(S))
+            self.assertEqual(q["counts"],{2:24,3:15120})
+            self.assertEqual(q["expected"],Fraction(10734191276,17596287801))
             for ids in q["motifs"][::max(1,len(q["motifs"])//24)]:
                 self.assertEqual(q["weights"][ids],tuple(flow_table([S[i] for i in ids])["counts"].values()))
             z=event_census(ev,dim,g["aP"],S,I)
@@ -80,20 +84,33 @@ class FrontierC3AnchoredMotifCensus(unittest.TestCase):
             self.assertTrue(contains_events(q,z))
             print("ANCHORED W32 44",json.dumps(show(q)),flush=True)
 
-    def test_genuine_bounded_larger(self):
+    def test_genuine_larger_complete_weighted(self):
+        w33=next(x for x in incremental()["fixtures"] if x["kind"]=="W33")["palette_indices"]
         g,I=frozen()
-        cases=[(model("W33","correlated"),79),(model("W33","correlated"),159),(g,425),(g,768)]
+        cases=[(model("W33","correlated"),79,w33,{2:3,3:1292}),
+               (model("W33","correlated"),159,w33,{2:23,3:36242}),
+               (g,425,I,{2:10,3:663}),(g,768,I,{2:1,3:314})]
         with TemporaryDirectory() as work:
-            exe=compile_native(work)
-            for g,n in cases:
-                dim,S=rows(g,n+1)
-                q=census(exe,dim,g["aP"],S,work_cap=20_000_000,motif_cap=200_000,weighted=False)
-                if q["status"]=="COMPLETE":
-                    self.assertGreater(sum(q["counts"].values()),0)
-                    self.assertIsNone(q["expected"])
-                else:
-                    self.assertEqual(q["status"],"UNKNOWN");self.assertIsNone(q["motifs"])
-                print("ANCHORED",g["kind"],n,json.dumps(show(q)),flush=True)
+            exe=compile_native(work);ev=compile_events(work);part=compile_partition(work)
+            for g,n,I,expected in cases:
+                dim,S=rows(g,n+1);split=g["aP"]
+                q=census(exe,dim,split,S,work_cap=20_000_000,motif_cap=200_000)
+                self.assertEqual(q["status"],"COMPLETE")
+                self.assertEqual(q["counts"],expected)
+                u=census(exe,dim,split,S,work_cap=20_000_000,motif_cap=200_000,weighted=False)
+                self.assertEqual(u["motifs"],q["motifs"])
+                self.assertIsNone(u["expected"])
+                for ids in q["motifs"][::max(1,len(q["motifs"])//16)]:
+                    self.assertEqual(q["weights"][ids],tuple(flow_table([S[i] for i in ids])["counts"].values()))
+                z=event_census(ev,dim,split,S,I[:n])
+                self.assertTrue(contains_events(q,z))
+                p=partition_census(part,dim,split,S,I[:n])
+                self.assertEqual(p["status"],"COMPLETE")
+                for k in (2,3):
+                    self.assertEqual(sum(v for (order,cl,_),v in q["classes"].items() if order==k and cl=="HH"),
+                                     p["orders"][k]["structural_disjoint"])
+                self.assertEqual(sum(q["classes"].values()),3*q["counts"][2]+10*q["counts"][3])
+                print("ANCHORED",g["kind"],n,json.dumps(dict(show(q),realized=z["exact_mass"])),flush=True)
 
 
 if __name__=="__main__":unittest.main()
