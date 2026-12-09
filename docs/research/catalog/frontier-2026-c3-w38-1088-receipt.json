@@ -1,0 +1,75 @@
+{
+  "schema": "frontier-c3-w38-hosted-1088-v1",
+  "scope": "FIRST_ORIGINAL_FLAGS_ONLY",
+  "source_pr": 896,
+  "source_head": "296050670b70fba135d3e6c0693c88ae0d6215ec",
+  "run_id": 48240014490,
+  "job_id": 148085098755,
+  "artifact_id": 16254496491,
+  "artifact_zip_sha256": "70c66d6e1863f94c9d3b312b52b7e1fe6a34dcce0e4b6a73a7ab54d504958522",
+  "anchor_length": 1062,
+  "anchor_assignment_sha256": "5695d7217ad88abc62014ade850aa17d575bb07e117cd981c2b3fed6c18a7877",
+  "prefix_length": 1088,
+  "assignment_sha256": "a65a18643b61cd5bbb05d1b7d8ee8a31eb19c50053bbc14b1fc17cb354e9fe1b",
+  "source_sha256": "cfe9595ea1e67199d1663db843681891633d0a6fe970a96ffc054031303c29b9",
+  "native_source_sha256": "766f6c09993eb59622c5fde55be967bb6276992193800e5d555487f7c540bebc",
+  "sum_counts": [
+    1088,
+    591328,
+    214060736
+  ],
+  "shards": [
+    {
+      "interval": [
+        0,
+        312
+      ],
+      "checked": [
+        548,
+        294910,
+        106862662
+      ]
+    },
+    {
+      "interval": [
+        312,
+        625
+      ],
+      "checked": [
+        540,
+        296418,
+        107198074
+      ]
+    }
+  ],
+  "max_bucket_keys": 343998,
+  "work": 48598040,
+  "suffix_palette_indices": [
+    26,
+    31,
+    26,
+    44,
+    0,
+    37,
+    38,
+    2,
+    9,
+    11,
+    45,
+    14,
+    15,
+    39,
+    35,
+    3,
+    35,
+    30,
+    27,
+    28,
+    0,
+    50,
+    2,
+    46,
+    13,
+    28
+  ]
+}
