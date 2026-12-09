@@ -1,0 +1,123 @@
+{
+  "schema": "frontier-c3-w38-hosted-1344-v1",
+  "scope": "FIRST_ORIGINAL_FLAGS_ONLY",
+  "source_pr": 901,
+  "source_head": "350eb67ec884e1b1c076c32d805fccd1be1724f8",
+  "run_id": 48331001356,
+  "job_id": 148401757919,
+  "artifact_id": 16300325727,
+  "artifact_zip_sha256": "c3781180f781ac92edef05b3aec665a02d1100eb9cca8002a68166902c1ed67e",
+  "anchor_length": 1280,
+  "anchor_assignment_sha256": "46006e6307fd80eb56f71b8359c3da584b4985443453833289fee9caca457066",
+  "anchor_source_sha256": "966ae28b3885295a79868404e3c526c81808a4a7239907b7cc4f757769f74d4f",
+  "prefix_length": 1344,
+  "assignment_sha256": "7749d150501a1c156e6636b6109223dc44181f41f58207ce8305c53ab746547e",
+  "source_sha256": "4ddf7260cab12089023fc88b288fe78d45e18304066bad03bc33baf74ac570fc",
+  "delta_native_source_sha256": "fca52539f1eecbf1650230d3eed29f082cb684d76abc7d37792ddd3dd2d11a1f",
+  "sum_counts": [
+    1344,
+    902496,
+    403716544
+  ],
+  "coverage": {
+    "fresh": [
+      64,
+      83936,
+      55009984
+    ],
+    "scanned": [
+      21,
+      818560,
+      348706560
+    ],
+    "skipped": [
+      1259,
+      0,
+      0
+    ],
+    "work": 404619125
+  },
+  "max_delta_bucket": 18072,
+  "optimal_max_work": 134921803,
+  "ranges": [
+    [
+      0,
+      1041
+    ],
+    [
+      1041,
+      2083
+    ],
+    [
+      2083,
+      3125
+    ]
+  ],
+  "search_work": 175675467,
+  "suffix_palette_indices": [
+    25,
+    27,
+    40,
+    4,
+    32,
+    3,
+    33,
+    30,
+    26,
+    12,
+    9,
+    9,
+    41,
+    47,
+    11,
+    27,
+    23,
+    23,
+    33,
+    31,
+    5,
+    19,
+    21,
+    16,
+    2,
+    15,
+    47,
+    12,
+    49,
+    39,
+    25,
+    44,
+    43,
+    42,
+    50,
+    0,
+    23,
+    49,
+    50,
+    31,
+    1,
+    40,
+    17,
+    50,
+    10,
+    48,
+    33,
+    3,
+    46,
+    46,
+    17,
+    50,
+    19,
+    2,
+    26,
+    48,
+    20,
+    26,
+    37,
+    4,
+    28,
+    49,
+    44,
+    37
+  ]
+}
