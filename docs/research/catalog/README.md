@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-cover-cutoff — lazy exact saturated star selection
+
+[Cutoff theorem, audited #904 and rotated native benchmark](FRONTIER-2026-C3-COVER-CUTOFF.md) · [frozen exact baseline](frontier-2026-c3-cover-cutoff-baseline.json). RESEARCH_INPUT; strict incumbent cutoff with cached edge postings, identical chosen covers, fixed W38-1344 three-mode comparison. Default promotion blocked; new CI and independent review required.
+
 ## Frontier 2026 C3-structural-delta — fixed replay and saturated coefficient-star covers
 
 [Structural replay theorem, exact star cover and fixed W38-1344 A/B](FRONTIER-2026-C3-STRUCTURAL-DELTA.md) · [audited W38-1344 receipt](frontier-2026-c3-w38-1344-receipt.json). RESEARCH_INPUT; trusted verified 1280 anchor, exact fixed-pattern pair dictionary replay, five-list saturated type cover, parent retained on ties, separate selection caps; new native qualification pending. Parent #901 all CI SUCCESS; independent review required.
