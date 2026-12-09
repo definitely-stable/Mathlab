@@ -1,0 +1,52 @@
+name: frontier-c3-cover-cutoff
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_cover_cutoff*'
+      - 'research/test_frontier_c3_cover_cutoff.py'
+      - 'research/frontier_c3_structural_delta*'
+      - 'research/frontier_c3_sharded_delta*'
+      - 'research/frontier_c3_w38_shard*'
+      - 'docs/research/catalog/frontier-2026-c3-cover-cutoff-baseline.json'
+      - '.github/workflows/frontier-c3-cover-cutoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exhaustive exact cutoff and original native differential
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s research -p 'test_frontier_c3_cover_cutoff.py'
+          python -m unittest discover -s research -p 'test_frontier_c3_structural_delta.py'
+  benchmark:
+    needs: controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Full old-anchor verification and rotated fixed replay
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_cover_cutoff_hosted.py | tee frontier-output/cutoff.json
+          python -c "import json; z=json.load(open('frontier-output/cutoff.json')); assert z['status']=='AGREEMENT' and z['qualification']=='CONDITIONAL_STRUCTURAL_EXACT' and z['checked']==[1344,902496,403716544] and z['probe_reduction']>=0 and z['addition_reduction']>=0 and all(len(z['samples_ns'][m])==3 and min(z['samples_ns'][m])>0 for m in ('parent','star','cutoff')),z"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-1344-cover-cutoff
+          path: frontier-output/cutoff.json
+          if-no-files-found: error
