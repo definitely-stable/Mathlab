@@ -1,0 +1,122 @@
+name: frontier-c3-adaptive-signature
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_adaptive_signature*'
+      - 'research/test_frontier_c3_adaptive_signature.py'
+      - 'research/frontier_c3_w38_shard*'
+      - 'research/frontier_c3_weighted_shards*'
+      - 'research/frontier_c3_w38_progressive.py'
+      - 'research/frontier_c3_multi_pivot*'
+      - 'docs/research/catalog/frontier-2026-c3-w38-1152-receipt.json'
+      - '.github/workflows/frontier-c3-adaptive-signature.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Literal h5 routing, exact key and staged fail-closed controls
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s research -p 'test_frontier_c3_adaptive_signature.py'
+          python -m unittest discover -s research -p 'test_frontier_c3_weighted_shards.py'
+          python -m unittest discover -s research -p 'test_frontier_c3_w38_shard.py'
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Requalify 1152, extend in two bounded stages, choose exact dimension
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_adaptive_signature_hosted.py prepare | tee frontier-output/candidate.json
+          python -c "import json; z=json.load(open('frontier-output/candidate.json')); p=z['plan']; assert z['qualification']=='UNVERIFIED_CANDIDATE' and z['status']=='COMPLETE' and len(z['indices'])==1280 and p['status']=='PLAN_FEASIBLE' and p['selected']==5 and p['profiles'][0]['bucket_lower_bound']>500000 and p['profiles'][1]['max_bucket_keys']<=500000 and p['profiles'][1]['optimal_max_sums']<=200000000,z"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-w38-1280-adaptive-candidate
+          path: frontier-output/candidate.json
+          if-no-files-found: warn
+  shards:
+    needs: [controls, prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1280-adaptive-candidate
+          path: frontier-input
+      - name: Recompute plan and verify all keys in scheduled h5 buckets
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_adaptive_signature_hosted.py shard frontier-input/candidate.json ${{ matrix.worker }} | tee frontier-output/shard.json
+          python -c "import json; z=json.load(open('frontier-output/shard.json')); assert z['status']=='SHARD_VERIFIED' and z['identity']['h']==5 and sum(z['checked'])<=200000000,z"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-w38-1280-adaptive-shard-${{ matrix.worker }}
+          path: frontier-output/shard.json
+          if-no-files-found: warn
+  aggregate:
+    needs: [controls, prepare, shards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1280-adaptive-candidate
+          path: frontier-input/candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1280-adaptive-shard-0
+          path: frontier-input/shard-0
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1280-adaptive-shard-1
+          path: frontier-input/shard-1
+      - name: Independent full routing census and exact aggregate
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_adaptive_signature_hosted.py aggregate frontier-input/candidate/candidate.json frontier-input/shard-0/shard.json frontier-input/shard-1/shard.json | tee frontier-output/qualification.json
+          python -c "import json; z=json.load(open('frontier-output/qualification.json')); assert z['status']=='VERIFIED' and z['qualification']=='FULL_ADAPTIVE_SHARDED_EXACT' and z['identity']['h']==5 and z['checked']==[1280,818560,348706560] and z['total_sums']==349526400 and z['max_bucket_keys']<=500000 and z['max_shard_sums']==z['plan']['profiles'][-1]['optimal_max_sums']<=200000000,z"
+          cp frontier-input/candidate/candidate.json frontier-output/candidate.json
+          cp frontier-input/shard-0/shard.json frontier-output/shard-0.json
+          cp frontier-input/shard-1/shard.json frontier-output/shard-1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-1280-adaptive-qualification
+          path: frontier-output/
+          if-no-files-found: error

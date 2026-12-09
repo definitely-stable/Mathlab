@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-adaptive-signature — exact nested routing refinement
+
+[Adaptive signature theorem, 1235 pigeonhole barrier and 1280 experiment](FRONTIER-2026-C3-ADAPTIVE-SIGNATURE.md) · [audited W38-1152 receipt](frontier-2026-c3-w38-1152-receipt.json). RESEARCH_INPUT; choose smallest feasible h in (4,5), verify exact nested census and optimal range plan, unchanged 200M/worker and 500k/bucket; 1280 target not yet verified. Parent #898 all CI SUCCESS; independent review and new CI pending.
+
 ## Frontier 2026 C3-weighted-shards — exact minimax contiguous scheduling
 
 [Weighted partition theorem, original W38-1088 audit and 1152 experiment](FRONTIER-2026-C3-WEIGHTED-SHARDS.md) · [audited W38-1088 receipt](frontier-2026-c3-w38-1088-receipt.json). RESEARCH_INPUT; independent bucket census, exact minimax contiguous range schedule, unchanged per-worker 200M and bucket 500k limits; 1152 target not yet verified. Parent #896 all CI SUCCESS; independent review and new CI pending.
