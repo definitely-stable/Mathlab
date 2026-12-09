@@ -1,0 +1,29 @@
+{
+  "schema": "frontier-c3-w38-hosted-1062-v1",
+  "scope": "FIRST_ORIGINAL_FLAGS_ONLY",
+  "source_pr": 894,
+  "source_head": "506127381041c63f81f13224472cd207e23c97fe",
+  "run_id": 48234423695,
+  "job_id": 148065880627,
+  "artifact_id": 16251991106,
+  "artifact_zip_sha256": "1c15d56aa80efea4661b18cccee69f263f26e92e12eb1ecc6ac0204bd1a5b9db",
+  "anchor_length": 1056,
+  "anchor_assignment_sha256": "3c25457ecf6199e5d2d15819b6f3b571b1aa3b4a5e96fc270dc1022297502101",
+  "prefix_length": 1062,
+  "assignment_sha256": "5695d7217ad88abc62014ade850aa17d575bb07e117cd981c2b3fed6c18a7877",
+  "source_sha256": "17b160eb44fda5f5a2a4058c6f3e59cf0b08f1eaf86c81d476d5eed482539a5a",
+  "sum_counts": [
+    1062,
+    563391,
+    199064820
+  ],
+  "suffix_palette_indices": [
+    24,
+    30,
+    33,
+    48,
+    1,
+    31
+  ],
+  "work": 9818303
+}
