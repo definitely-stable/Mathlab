@@ -1,0 +1,21 @@
+name: frontier-c3-geometric-mass
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_geometric_mass*'
+      - 'research/test_frontier_c3_geometric_mass.py'
+      - 'docs/research/catalog/FRONTIER-2026-C3-GEOMETRIC-MASS.md'
+      - '.github/workflows/frontier-c3-geometric-mass.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometric-mass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python -m unittest discover -s research -p 'test_frontier_c3_geometric_mass.py' -v
