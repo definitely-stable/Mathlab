@@ -34,12 +34,13 @@ def counts(n):
     return tuple(comb(n,k) for k in (1,2,3))
 
 
-def inputs(geometry,indices,h):
+def inputs(geometry,indices,h,*,max_n=MAX_N):
     lines=geometry.splitlines()
     n,d=map(int,lines[0].split())
     S=tuple(tuple(map(int,s.split())) for s in lines[1:])
     I=tuple(indices)
-    if (not 1<=n<=MAX_N or not 4<=d<=84 or len(S)!=n or len(I)!=n
+    if (type(max_n) is not int or not MAX_N<=max_n<=1152
+            or not 1<=n<=max_n or not 4<=d<=84 or len(S)!=n or len(I)!=n
             or len(set(map(frozenset,S)))!=n or any(type(i) is not int or not 0<=i<51 for i in I)
             or type(h) is not int or not 0<=h<=4):
         raise ValueError("invalid bounded original assignment")
@@ -50,8 +51,8 @@ def inputs(geometry,indices,h):
     return n,d,S,I,X
 
 
-def identity(geometry,I,h):
-    n,d,_,I,_=inputs(geometry,I,h)
+def identity(geometry,I,h,*,max_n=MAX_N):
+    n,d,_,I,_=inputs(geometry,I,h,max_n=max_n)
     return dict(schema=SCHEMA,n=n,dim=d,h=h,buckets=5**h,
                 source_sha256=digest(geometry),assignment_sha256=digest(assignment_text(I)),
                 native_source_sha256=sha256((HERE/"frontier_c3_w38_shard.cpp").read_bytes()).hexdigest())
@@ -74,8 +75,8 @@ def caps(bucket_cap,sum_cap,pair_cap,plan_cap):
 
 
 def native(program,geometry,indices,directory,lo,hi,h=H,bucket_cap=BUCKET_CAP,
-           sum_cap=SHARD_SUM_CAP,pair_cap=PAIR_CAP,plan_cap=PLAN_CAP,timeout=180):
-    n,d,S,I,X=inputs(geometry,indices,h)
+           sum_cap=SHARD_SUM_CAP,pair_cap=PAIR_CAP,plan_cap=PLAN_CAP,timeout=180,*,max_n=MAX_N):
+    n,d,S,I,X=inputs(geometry,indices,h,max_n=max_n)
     B=5**h
     limits=caps(bucket_cap,sum_cap,pair_cap,plan_cap)
     if type(lo) is not int or type(hi) is not int or not 0<=lo<hi<=B:
@@ -108,7 +109,7 @@ def native(program,geometry,indices,directory,lo,hi,h=H,bucket_cap=BUCKET_CAP,
             or (selected is not None and any(x>y for x,y in zip(checked,selected)))):
         raise ArithmeticError("invalid shard coverage")
     maximum=None if rows is None else max(max(row) for row in rows)
-    receipt=dict(identity=identity(geometry,I,h),interval=(lo,hi),caps=limits,
+    receipt=dict(identity=identity(geometry,I,h,max_n=max_n),interval=(lo,hi),caps=limits,
                  status=state,reason=reason,checked=checked,rows=rows,witness=None)
     gates={"PAIR_CAP":total[1]>pair_cap,"PLAN_CAP":B*n>plan_cap,
            "BUCKET_CAP":rows is not None and maximum>bucket_cap,
@@ -153,15 +154,15 @@ def partition(ranges,B):
 
 
 def aggregate(geometry,indices,receipts,ranges=RANGES,h=H,bucket_cap=BUCKET_CAP,
-              sum_cap=SHARD_SUM_CAP,pair_cap=PAIR_CAP,plan_cap=PLAN_CAP):
+              sum_cap=SHARD_SUM_CAP,pair_cap=PAIR_CAP,plan_cap=PLAN_CAP,*,max_n=MAX_N):
     """Fail closed on missing/duplicate/foreign/partial receipts.
 
     Independent DP enumerates *counts*, not exact key equality; the latter
     is certified by successful trusted native workers for each whole bucket.
     """
-    n,d,S,I,_=inputs(geometry,indices,h)
+    n,d,S,I,_=inputs(geometry,indices,h,max_n=max_n)
     B=5**h; R=partition(ranges,B)
-    ident=identity(geometry,I,h); limits=caps(bucket_cap,sum_cap,pair_cap,plan_cap)
+    ident=identity(geometry,I,h,max_n=max_n); limits=caps(bucket_cap,sum_cap,pair_cap,plan_cap)
     expected=signature_census(S,I,h,max_updates=2_000_000)
     if tuple(sum(row[k] for row in expected) for k in range(3))!=counts(n):
         raise ArithmeticError("independent census failed")
