@@ -1,0 +1,110 @@
+name: frontier-c3-w38-sharded
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_w38_shard*'
+      - 'research/test_frontier_c3_w38_shard.py'
+      - 'research/frontier_c3_w38_1062.py'
+      - 'research/frontier_c3_w38_verifier*'
+      - 'research/frontier_c3_w38_progressive.py'
+      - 'research/frontier_c3_multi_pivot*'
+      - 'docs/research/catalog/frontier-2026-c3-w38-1062-receipt.json'
+      - '.github/workflows/frontier-c3-w38-sharded.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dense/full differential and fail-closed receipt controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_w38_shard.py'
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reverify frozen 1062 and construct unverified 1088 candidate
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_w38_shard_hosted.py prepare | tee frontier-output/candidate.json
+          python -c "import json; z=json.load(open('frontier-output/candidate.json')); assert z['qualification']=='UNVERIFIED_CANDIDATE' and z['status']=='COMPLETE' and z['identity']['n']==1088,z"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-w38-1088-candidate
+          path: frontier-output/candidate.json
+          if-no-files-found: warn
+  shards:
+    needs: [controls, prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1088-candidate
+          path: frontier-input
+      - name: Exact full-key verification of assigned half-open range
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_w38_shard_hosted.py shard frontier-input/candidate.json ${{ matrix.shard }} | tee frontier-output/shard.json
+          python -c "import json; z=json.load(open('frontier-output/shard.json')); assert z['status']=='SHARD_VERIFIED' and sum(z['checked'])<=200000000,z"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-w38-1088-shard-${{ matrix.shard }}
+          path: frontier-output/shard.json
+          if-no-files-found: warn
+  aggregate:
+    needs: [controls, prepare, shards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1088-candidate
+          path: frontier-input/candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1088-shard-0
+          path: frontier-input/shard-0
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-w38-1088-shard-1
+          path: frontier-input/shard-1
+      - name: Independent bucket census and complete coverage qualification
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_w38_shard_hosted.py aggregate frontier-input/candidate/candidate.json frontier-input/shard-0/shard.json frontier-input/shard-1/shard.json | tee frontier-output/qualification.json
+          python -c "import json; z=json.load(open('frontier-output/qualification.json')); assert z['status']=='VERIFIED' and z['qualification']=='FULL_SHARDED_EXACT' and z['checked']==[1088,591328,214060736] and z['total_sums']==214653152 and z['max_shard_sums']<=200000000,z"
+          cp frontier-input/candidate/candidate.json frontier-output/candidate.json
+          cp frontier-input/shard-0/shard.json frontier-output/shard-0.json
+          cp frontier-input/shard-1/shard.json frontier-output/shard-1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-1088-sharded-qualification
+          path: frontier-output/
+          if-no-files-found: error
