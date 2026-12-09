@@ -39,7 +39,7 @@ def inputs(geometry,indices,h,*,max_n=MAX_N,max_h=4):
     n,d=map(int,lines[0].split())
     S=tuple(tuple(map(int,s.split())) for s in lines[1:])
     I=tuple(indices)
-    if (type(max_n) is not int or not MAX_N<=max_n<=1280
+    if (type(max_n) is not int or not (MAX_N<=max_n<=1152 or max_n==1280)
             or not 1<=n<=max_n or not 4<=d<=84 or len(S)!=n or len(I)!=n
             or len(set(map(frozenset,S)))!=n or any(type(i) is not int or not 0<=i<51 for i in I)
             or type(max_h) is not int or not 4<=max_h<=5
