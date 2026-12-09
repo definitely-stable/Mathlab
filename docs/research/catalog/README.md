@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-sharded-delta — conditional exact delta composition
+
+[Delta composition theorem, full overlap and 1344 experiment](FRONTIER-2026-C3-SHARDED-DELTA.md) · [audited W38-1280 receipt](frontier-2026-c3-w38-1280-receipt.json). RESEARCH_INPUT; trusted fully verified anchor, exact fresh/old/skip bucket census, three scan-weighted ranges, unchanged 200M/worker and 500k delta keys/bucket; 1344 target not yet verified. Parent #900 all CI SUCCESS; independent review and new CI pending.
+
 ## Frontier 2026 C3-adaptive-signature — exact nested routing refinement
 
 [Adaptive signature theorem, 1235 pigeonhole barrier and 1280 experiment](FRONTIER-2026-C3-ADAPTIVE-SIGNATURE.md) · [audited W38-1152 receipt](frontier-2026-c3-w38-1152-receipt.json). RESEARCH_INPUT; choose smallest feasible h in (4,5), verify exact nested census and optimal range plan, unchanged 200M/worker and 500k/bucket; 1280 target not yet verified. Parent #898 all CI SUCCESS; independent review and new CI pending.
