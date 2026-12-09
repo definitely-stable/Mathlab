@@ -1,0 +1,50 @@
+name: frontier-c3-structural-delta
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_structural_delta*'
+      - 'research/test_frontier_c3_structural_delta.py'
+      - 'research/frontier_c3_sharded_delta*'
+      - 'research/frontier_c3_multi_pivot*'
+      - 'research/frontier_c3_w38_shard*'
+      - 'docs/research/catalog/frontier-2026-c3-w38-1344-receipt.json'
+      - '.github/workflows/frontier-c3-structural-delta.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exhaustive star cover, dense collision and fail-closed replay controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_structural_delta.py'
+  fixed-replay:
+    needs: controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Requalify full 1280 anchor and replay identical 1344 assignment in both modes
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_structural_delta_hosted.py | tee frontier-output/structural.json
+          python -c "import json; z=json.load(open('frontier-output/structural.json')); assert z['status']=='AGREEMENT' and z['qualification']=='CONDITIONAL_STRUCTURAL_EXACT' and z['checked']==[1344,902496,403716544] and z['parent']['ledger']['targets']==z['star']['ledger']['targets']==55009984 and z['parent']['ledger']['pair_gate']==z['star']['ledger']['pair_gate']==83936 and len(z['parent']['steps'])==len(z['star']['steps'])==64 and z['visit_reduction']>=0,z"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-w38-1344-structural-replay
+          path: frontier-output/structural.json
+          if-no-files-found: warn

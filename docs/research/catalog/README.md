@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-structural-delta — fixed replay and saturated coefficient-star covers
+
+[Structural replay theorem, exact star cover and fixed W38-1344 A/B](FRONTIER-2026-C3-STRUCTURAL-DELTA.md) · [audited W38-1344 receipt](frontier-2026-c3-w38-1344-receipt.json). RESEARCH_INPUT; trusted verified 1280 anchor, exact fixed-pattern pair dictionary replay, five-list saturated type cover, parent retained on ties, separate selection caps; new native qualification pending. Parent #901 all CI SUCCESS; independent review required.
+
 ## Frontier 2026 C3-sharded-delta — conditional exact delta composition
 
 [Delta composition theorem, full overlap and 1344 experiment](FRONTIER-2026-C3-SHARDED-DELTA.md) · [audited W38-1280 receipt](frontier-2026-c3-w38-1280-receipt.json). RESEARCH_INPUT; trusted fully verified anchor, exact fresh/old/skip bucket census, three scan-weighted ranges, unchanged 200M/worker and 500k delta keys/bucket; 1344 target not yet verified. Parent #900 all CI SUCCESS; independent review and new CI pending.
