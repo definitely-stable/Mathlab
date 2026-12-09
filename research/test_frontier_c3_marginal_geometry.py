@@ -37,18 +37,20 @@ def equivalent(test,q,z):
 
 class FrontierC3MarginalGeometry(unittest.TestCase):
     def test_zero_projection_positive_and_budget(self):
-        # Three old projected columns with values (1,1),(4,4),(2,2)
-        # on the same outside coordinates; first pair gives the zero target.
-        S=((0,2,4,6),(1,2,4,7),(0,2,4,7),(0,1,6,7))
-        I=tuple(P.index(p) for p in ((1,1,1,1),(2,4,4,4),(1,2,2,4)))
+        # First pair projects to zero, as does the old triple (0,2,3).
+        # Independent literal subset census confirms old prefix validity.
+        S=((0,2,4,6),(1,2,4,7),(0,2,4,7),(1,2,4,6),(0,1,6,7))
+        I=tuple(P.index(p) for p in ((1,1,1,1),(2,4,4,4),(1,2,2,4),(4,2,2,1)))
         old=Prefix(8)
-        for i in range(3):
+        for i in range(4):
             self.assertTrue(old.append(i,S[i],P[I[i]])["accepted"])
         with TemporaryDirectory() as work:
             exe=compile_native(work);ref=compile_reference(work)
             q=census(exe,8,4,S,I);z=reference(ref,8,S,I)
             equivalent(self,q,z)
             self.assertEqual(q["zero"],1)
+            self.assertGreaterEqual(q["orders"][3]["raw"],1)
+            self.assertEqual(census(exe,8,4,S,I,matched_cap=0)["status"],"UNKNOWN")
             self.assertEqual(census(exe,8,4,S,I,pair_cap=0)["status"],"UNKNOWN")
             self.assertEqual(census(exe,8,4,S,I,work_cap=0)["status"],"UNKNOWN")
             self.assertEqual(census(exe,8,4,S[-1:],(),pair_cap=0,work_cap=0,
