@@ -1,0 +1,21 @@
+name: frontier-c3-anchored-motif-census
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_anchored_motif_census*'
+      - 'research/test_frontier_c3_anchored_motif_census.py'
+      - 'docs/research/catalog/FRONTIER-2026-C3-ANCHORED-MOTIF-CENSUS.md'
+      - '.github/workflows/frontier-c3-anchored-motif-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  anchored-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python -m unittest discover -s research -p 'test_frontier_c3_anchored_motif_census.py' -v
