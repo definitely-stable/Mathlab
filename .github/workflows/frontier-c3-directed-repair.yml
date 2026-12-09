@@ -1,0 +1,57 @@
+name: frontier-c3-directed-repair
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_directed_repair.py'
+      - 'research/test_frontier_c3_directed_repair.py'
+      - 'research/frontier_c3_w38_1062.py'
+      - 'research/test_frontier_c3_w38_1062.py'
+      - 'research/frontier_c3_forbidden_spectrum*'
+      - 'docs/research/catalog/frontier-2026-c3-w38-1056-receipt.json'
+      - '.github/workflows/frontier-c3-directed-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  directed-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dense differential tests against exact joint repair
+        run: python -m unittest discover -s research -p 'test_frontier_c3_directed_repair.py'
+      - name: Verified induced conflict and triple D6 repair
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_directed_repair.py | tee frontier-output/directed.json
+          python -c "import json; z=json.load(open('frontier-output/directed.json')); assert all(z[k]['status']=='VERIFIED_REPAIR' and z[k]['minimum_radius']==r for k,r in [('double_d6',2),('nonminimal',2),('triple_d6',3)]),z"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-directed-repair-evidence
+          path: frontier-output/directed.json
+          if-no-files-found: error
+  w38-envelope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Frozen receipt and tight sum bound controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_w38_1062.py'
+      - name: Independently full-verified continuation within 200M cap
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_w38_1062.py | tee frontier-output/advance1062.json
+          python -c "import json,math; z=json.load(open('frontier-output/advance1062.json')); n=z['prefix_length']; assert z['old_length']==1056 and 1056<=n<=1062 and z['checked']==[math.comb(n,k) for k in (1,2,3)] and sum(z['checked'])<=z['total_sum_cap']==200000000,z"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-1062-receipt
+          path: frontier-output/advance1062.json
+          if-no-files-found: error
