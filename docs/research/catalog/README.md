@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-directed-repair — exact conflict-directed domain propagation
+
+[Directed repair theorem, Triple-D6 and tight W38 envelope](FRONTIER-2026-C3-DIRECTED-REPAIR.md) · [audited W38-1056 receipt](frontier-2026-c3-w38-1056-receipt.json). RESEARCH_INPUT; conditional fixed-parameter node/call bound, exact newly induced witness branching and radius<=3; new hosted 1062 experiment under unchanged 200M sum cap. Parent #892 all CI SUCCESS; independent review and new CI pending.
+
 ## Frontier 2026 C3-joint-repair — exact bounded joint coefficient restoration
 
 [Joint repair theorem, restricted nonminimal obstruction and W38 continuation](FRONTIER-2026-C3-JOINT-REPAIR.md) · [audited W38-1032 receipt](frontier-2026-c3-w38-1032-receipt.json). RESEARCH_INPUT; enumerate all bounded supersets of minimal transversals, exact sequential palette reinsertion, full independent verification; Double-D6 radius two and restricted-domain counterexample to minimal-only repair. Parent #889 all CI SUCCESS; new hosted 1040/1056 targets and scientific review pending.
