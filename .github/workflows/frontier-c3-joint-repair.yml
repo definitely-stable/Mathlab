@@ -1,0 +1,67 @@
+name: frontier-c3-joint-repair
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_joint_repair.py'
+      - 'research/test_frontier_c3_joint_repair.py'
+      - 'research/frontier_c3_w38_1056.py'
+      - 'research/test_frontier_c3_w38_1056.py'
+      - 'research/frontier_c3_transversal.py'
+      - 'research/frontier_c3_forbidden_spectrum*'
+      - 'docs/research/catalog/frontier-2026-c3-w38-1032-receipt.json'
+      - '.github/workflows/frontier-c3-joint-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-joint-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dense independent joint assignment oracle
+        run: python -m unittest discover -s research -p 'test_frontier_c3_joint_repair.py'
+      - name: Full exact verification of two radius-two repairs
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_joint_repair.py | tee frontier-output/joint.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-exact-joint-repair
+          path: frontier-output/joint.json
+          if-no-files-found: error
+  w38-continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Receipt identity and bounded continuation controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_w38_1056.py'
+      - name: Independent full verification from frozen 1032 toward 1040
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_w38_1056.py --target 1040 | tee frontier-output/advance1040.json
+          python -c "import json; z=json.load(open('frontier-output/advance1040.json')); assert z['old_length']==1032 and 1032<=z['prefix_length']<=1040,z"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-1040-receipt
+          path: frontier-output/advance1040.json
+          if-no-files-found: error
+      - name: Resume verified receipt toward 1056 under unchanged 200M sum cap
+        run: |
+          set -euo pipefail
+          python research/frontier_c3_w38_1056.py --target 1056 --previous frontier-output/advance1040.json | tee frontier-output/advance1056.json
+          python -c "import json; a=json.load(open('frontier-output/advance1040.json')); b=json.load(open('frontier-output/advance1056.json')); assert b['old_length']==a['prefix_length'] and b['indices'][:len(a['indices'])]==a['indices'] and len(b['indices'])<=1056,b"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-w38-1056-receipt
+          path: frontier-output/
+          if-no-files-found: error

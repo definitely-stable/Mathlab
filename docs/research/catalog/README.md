@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-joint-repair — exact bounded joint coefficient restoration
+
+[Joint repair theorem, restricted nonminimal obstruction and W38 continuation](FRONTIER-2026-C3-JOINT-REPAIR.md) · [audited W38-1032 receipt](frontier-2026-c3-w38-1032-receipt.json). RESEARCH_INPUT; enumerate all bounded supersets of minimal transversals, exact sequential palette reinsertion, full independent verification; Double-D6 radius two and restricted-domain counterexample to minimal-only repair. Parent #889 all CI SUCCESS; new hosted 1040/1056 targets and scientific review pending.
+
 ## Frontier 2026 C3-transversal — lazy exact bounded collision hitting sets
 
 [Transversal theorem, finite obstruction and W38 diagnostic](FRONTIER-2026-C3-TRANSVERSAL.md). RESEARCH_INPUT; complete minimal deletion sets via exact spectrum separation on certified prefix, rank at most five, scoped UNKNOWN, packing lower bound; synthetic double D6 tau=2 control, 25 pairs. Deletion not coefficient repair. Parent #888 CI SUCCESS; independent review and new hosted verification pending.

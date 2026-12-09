@@ -1,0 +1,50 @@
+{
+  "schema": "frontier-c3-w38-hosted-1032-v1",
+  "scope": "FIRST_ORIGINAL_FLAGS_ONLY",
+  "source_pr": 889,
+  "source_head": "2f9aedb25fc1fe2b76602f04585f2af5367db7cc",
+  "run_id": 48139786316,
+  "job_id": 147737958867,
+  "artifact_id": 16204500711,
+  "artifact_zip_sha256": "aee11bd5a8ef1697366bfaa50a12bc296a5421045de0f7f00376f1009cad2617",
+  "anchor_length": 1024,
+  "anchor_assignment_sha256": "b6fa304ed54c3a33cbf84bcd5c4f91dc079c79b7191762d3d38b294a285eebcb",
+  "prefix_length": 1032,
+  "source_sha256": "1d45607ba641823f97fc8b83ed01a167fb5146393c17376d934fccafa5b9ad44",
+  "assignment_sha256": "b2cf6f195b74620852b72dbc568e92f1e381c2c99ffb0ed51c9f011e9e481640",
+  "sum_counts": [
+    1032,
+    531996,
+    182651960
+  ],
+  "suffix_palette_indices": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "forbidden": [
+    [],
+    [
+      5
+    ],
+    [],
+    [],
+    [
+      25
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      6,
+      14
+    ],
+    []
+  ]
+}
