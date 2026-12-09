@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-sharded-verifier — exact range composition
+
+[Signature-range composition theorem, resource envelope and hosted qualification](FRONTIER-2026-C3-SHARDED-VERIFIER.md) · [audited W38-1062 receipt](frontier-2026-c3-w38-1062-receipt.json). RESEARCH_INPUT; two exact native range workers, per-worker 200M sum cap, independent bucket census, aggregate-only full certificate; 1088 target not yet verified. Parent #894 CI SUCCESS; independent review and new CI pending.
+
 ## Frontier 2026 C3-directed-repair — exact conflict-directed domain propagation
 
 [Directed repair theorem, Triple-D6 and tight W38 envelope](FRONTIER-2026-C3-DIRECTED-REPAIR.md) · [audited W38-1056 receipt](frontier-2026-c3-w38-1056-receipt.json). RESEARCH_INPUT; conditional fixed-parameter node/call bound, exact newly induced witness branching and radius<=3; new hosted 1062 experiment under unchanged 200M sum cap. Parent #892 all CI SUCCESS; independent review and new CI pending.
