@@ -1,0 +1,65 @@
+{
+  "schema": "frontier-c3-w38-hosted-1056-v1",
+  "scope": "FIRST_ORIGINAL_FLAGS_ONLY",
+  "source_pr": 892,
+  "source_head": "b5152a28404d1a3f00751c2d1173351b9f92f0a4",
+  "run_id": 48208838114,
+  "job_id": 147979552690,
+  "artifact_id": 16238928473,
+  "artifact_zip_sha256": "b3bf64515bef3caf5edcf20676b414e5008576d205951ad3ac9126c793687147",
+  "intermediate_artifact_id": 16240550864,
+  "intermediate_zip_sha256": "f54a73d59235a2818aace39449b7bca93f32fed783e6ffb54965aa4fc135cebd",
+  "anchor_length": 1032,
+  "anchor_assignment_sha256": "b2cf6f195b74620852b72dbc568e92f1e381c2c99ffb0ed51c9f011e9e481640",
+  "prefix_length": 1056,
+  "checkpoints": [
+    {
+      "n": 1040,
+      "assignment": "c5e9cb0cb833f2e01ffd7cf64de608032de2bc0a036f81867a4e019aeb1a8858",
+      "source": "cd71cce0f52cd1f00133e00806a45aaf1e978a61c63652ded5ca429e777029bc",
+      "counts": [
+        1040,
+        540280,
+        186936880
+      ],
+      "work": 11705720
+    },
+    {
+      "n": 1056,
+      "assignment": "3c25457ecf6199e5d2d15819b6f3b571b1aa3b4a5e96fc270dc1022297502101",
+      "source": "918b6ebd2aedf4bbbff024b981a21b1fe8289309438e6fa0634fabcccc490452",
+      "counts": [
+        1056,
+        557040,
+        195706720
+      ],
+      "work": 26211301
+    }
+  ],
+  "suffix_palette_indices": [
+    2,
+    8,
+    22,
+    50,
+    26,
+    33,
+    49,
+    20,
+    19,
+    39,
+    44,
+    22,
+    13,
+    22,
+    28,
+    30,
+    46,
+    16,
+    16,
+    15,
+    8,
+    5,
+    37,
+    44
+  ]
+}
