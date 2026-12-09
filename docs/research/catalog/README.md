@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-weighted-shards — exact minimax contiguous scheduling
+
+[Weighted partition theorem, original W38-1088 audit and 1152 experiment](FRONTIER-2026-C3-WEIGHTED-SHARDS.md) · [audited W38-1088 receipt](frontier-2026-c3-w38-1088-receipt.json). RESEARCH_INPUT; independent bucket census, exact minimax contiguous range schedule, unchanged per-worker 200M and bucket 500k limits; 1152 target not yet verified. Parent #896 all CI SUCCESS; independent review and new CI pending.
+
 ## Frontier 2026 C3-sharded-verifier — exact range composition
 
 [Signature-range composition theorem, resource envelope and hosted qualification](FRONTIER-2026-C3-SHARDED-VERIFIER.md) · [audited W38-1062 receipt](frontier-2026-c3-w38-1062-receipt.json). RESEARCH_INPUT; two exact native range workers, per-worker 200M sum cap, independent bucket census, aggregate-only full certificate; 1088 target not yet verified. Parent #894 CI SUCCESS; independent review and new CI pending.
