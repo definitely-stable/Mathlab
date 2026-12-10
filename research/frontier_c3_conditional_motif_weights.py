@@ -153,7 +153,9 @@ def derandomize(program,dim,split,S,events,trial_cap=TRIAL_CAP):
         F[i]=p;trace.append(dict(owner=i,pattern=p,before=mass,after=nxt))
         mass=nxt
     q=evaluate(program,dim,split,S,E,F,trial_cap=trial_cap-used)
-    if q["status"]!="COMPLETE" or q["expected"]!=0 or mass!=0:
-        raise ArithmeticError("nonzero or incomplete terminal event count")
+    if q["status"]!="COMPLETE":
+        return dict(status="UNKNOWN",initial=initial,indices=None,trace=None,trials=None)
+    if q["expected"]!=0 or mass!=0:
+        raise ArithmeticError("nonzero terminal event count")
     return dict(status="EVENTS_AVOIDED",initial=initial,indices=tuple(F),trace=tuple(trace),
                 trials=used+q["trials"],final=mass)
