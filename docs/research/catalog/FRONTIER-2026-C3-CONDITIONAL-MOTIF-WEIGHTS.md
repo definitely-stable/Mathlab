@@ -115,6 +115,10 @@ supplied universe is an external premise; hosted reconstructs it with
 Local literal two-free exhaustive calculation: 2601 pattern pairs
 for six-owner fixture HH, canonical plus (0,1,5), first four patterns
 0; exact count 3, pivot histogram entries 0,6,10 each 1.
+Independent local full literal MITM with two different 3+3 owner
+splits produced the same 51-entry histogram, total 6786, min/max
+108/156, unconditional probability 754/1955143089; freeze all
+51 integer entries as an additional native test oracle.
 New hosted tests compare all unconditional per-sign counts against
 #903 original Fourier, all partial two-free and fully fixed counts
 against literal dense, all 51 conditional scores against explicit
