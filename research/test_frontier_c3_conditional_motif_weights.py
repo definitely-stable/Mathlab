@@ -54,6 +54,15 @@ class FrontierC3ConditionalWeights(unittest.TestCase):
                 self.assertEqual(q["status"],"COMPLETE")
                 self.assertEqual(tuple(z["count"] for z in q["rows"]),tuple(table.values()))
                 self.assertEqual(sum(q["scores"],Fraction()),51*q["expected"])
+                if S==HH:
+                    row=next(z for z in q["rows"] if z["plus"]==(0,1,5))
+                    self.assertEqual(row["count"],6786)
+                    self.assertEqual(row["hist"],(
+                        117,156,144,117,156,144,117,117,156,144,117,117,156,156,156,
+                        108,117,156,156,108,117,156,156,117,156,108,156,156,117,108,
+                        156,156,117,156,156,108,156,117,108,156,117,117,156,117,108,
+                        156,117,108,117,117,108))
+
                 for F in ((0,)*(len(S)-2)+(-1,-1),
                           (1,)*(len(S)-2)+(-1,-1),(0,)*len(S)):
                     p=len(S)-1 if F[-1]<0 else None
