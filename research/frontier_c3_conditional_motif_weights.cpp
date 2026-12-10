@@ -87,7 +87,8 @@ static Result solve(int m,unsigned sign,int pivot,const std::vector<Row>& S,
     };
     Group a=group(am,bm),b=group(bm,am);
     std::unordered_map<W,W> left;
-    left.reserve(std::size_t(pow51(a_size)));
+    // Avoid allocating a worst-case hash table for heavily pruned motifs.
+    left.reserve(std::size_t(std::min<W>(pow51(a_size),4096)));
     auto enumerate=[&](const Group& g,bool store){
         std::array<int,128> sum{};
         auto dfs=[&](auto&& self,int depth,int choice)->void{
