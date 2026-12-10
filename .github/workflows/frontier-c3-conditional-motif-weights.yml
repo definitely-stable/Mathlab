@@ -1,0 +1,50 @@
+name: frontier-c3-conditional-motif-weights
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_conditional_motif_weights*'
+      - 'research/test_frontier_c3_conditional_motif_weights.py'
+      - 'research/frontier_c3_anchored_motif_census*'
+      - 'research/frontier_c3_exceptional_mass*'
+      - '.github/workflows/frontier-c3-conditional-motif-weights.yml'
+      - 'docs/research/catalog/FRONTIER-2026-C3-CONDITIONAL-MOTIF-WEIGHTS.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Literal counts, tower identity, finite all-anchor construction
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s research -p 'test_frontier_c3_conditional_motif_weights.py'
+  genuine:
+    needs: controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Full W38-768 anchor qualification, complete conditional event ledgers
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_conditional_motif_weights_hosted.py > frontier-output/conditional.json
+          python -c "import json; z=json.load(open('frontier-output/conditional.json')); assert z['status']=='AGREEMENT' and z['qualification']=='EXACT_FINITE_CONDITIONAL_MOTIF_WEIGHTS' and [c['old'] for c in z['cases']]==[425,768] and all(c['fixed']['result']['status']=='COMPLETE' for c in z['cases']) and z['cases'][1]['iid']['status']==z['cases'][1]['one_fixed']['status']=='COMPLETE'; print([(c['old'],c['events'],len(c['fixed']['allowed']),c['fixed']['exact_mass']) for c in z['cases']])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-c3-conditional-weights-w38
+          path: frontier-output/conditional.json
+          if-no-files-found: error
