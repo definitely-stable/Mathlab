@@ -1,0 +1,53 @@
+name: frontier-c3-guarded-recoloring
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_guarded_recoloring*'
+      - 'research/test_frontier_c3_guarded_recoloring.py'
+      - 'research/frontier_c3_multi_pivot*'
+      - 'research/frontier_c3_w38_verifier*'
+      - 'research/frontier_c3_anchored_motif_census*'
+      - 'research/frontier_c3_conditional_flow*'
+      - 'research/frontier_c3_forbidden_spectrum*'
+      - 'docs/research/catalog/frontier-2026-c3-guarded-proposal.json'
+      - 'docs/research/catalog/FRONTIER-2026-C3-GUARDED-RECOLORING.md'
+      - '.github/workflows/frontier-c3-guarded-recoloring.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Literal all-palette histograms, guarded collision and cap controls
+        run: python -m unittest discover -s research -p 'test_frontier_c3_guarded_recoloring.py' -v
+  genuine:
+    needs: controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Full initial/final qualification and independent spectra
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-output
+          python research/frontier_c3_guarded_recoloring_hosted.py | tee frontier-output/guarded.json
+          python -c "import json; z=json.load(open('frontier-output/guarded.json')); r=z['results']; w=r['w38-768']; assert z['status']=='AGREEMENT' and set(r)=={'w32-44','w33-79','w38-768'} and all(q['status']=='COMPLETE' and q['initial']['status']==q['final']['status']=='VERIFIED' and q['final_score']<=q['initial_score'] for q in r.values()) and w['steps'][0]['decision']=='GUARD_REJECT' and w['allowed']==list(range(51)) and w['extended']['checked']==[769,295296,75497344],z"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-c3-guarded-recoloring
+          path: frontier-output/guarded.json
+          if-no-files-found: warn

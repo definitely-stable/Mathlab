@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-guarded-recoloring — certified old-prefix invariant
+
+[Guarded recoloring theorem and bounded finite experiments](FRONTIER-2026-C3-GUARDED-RECOLORING.md) · [original unsafe proposal receipt](frontier-2026-c3-guarded-proposal.json). RESEARCH_INPUT; strict child of #907, complete anchored census #906 plus hard exact single-owner reinsert guard, initial/final independent full coverage and spectrum checks. No global optimum or new ASET exponent; #905 default promotion NO-GO. New CI and independent review required.
+
 ## Frontier 2026 C3-W38-progressive — exact 768-owner contiguous extension
 
 [Experiment, strict resume and verification](FRONTIER-2026-C3-W38-PROGRESSIVE.md) · [frozen appended coefficients and digests](frontier-2026-c3-w38-progressive.json). RESEARCH_INPUT; local independent native search and sorting verified first 768/5265 flags, all first 425 coefficients unchanged; 1024 attempt timed out with no new certificate. Hosted acceptance pending; no full W38 or ASET claim.
