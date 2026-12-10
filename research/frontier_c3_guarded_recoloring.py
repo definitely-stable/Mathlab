@@ -129,7 +129,8 @@ def guarded(program,verify_program,census_program,work,dim,split,S,I,*,
     if (not 1<=n<=MAX_OLD or len(S)!=n+1 or type(sweeps) is not int or not 0<=sweeps<=8
             or any(type(x) is not int or not 0<=x<=cap
                    for x,cap in zip((query_cap,work_cap,eval_cap),(MAX_QUERIES,MAX_WORK,MAX_EVAL)))
-            or len(set(map(frozenset,S)))!=len(S) or not 2<=split<=dim-2
+            or len(set(map(frozenset,S)))!=len(S) or type(dim) is not int or not 4<=dim<=84
+            or type(split) is not int or not 2<=split<=dim-2
             or any(not (s[0]<split and s[1]<split<=s[2] and split<=s[3]) for s in S)):
         raise ValueError("bounded typed anchored instance required")
     for s in S:_vector(dim,s,P[0])
@@ -153,11 +154,11 @@ def guarded(program,verify_program,census_program,work,dim,split,S,I,*,
     queries=used=evals=0;steps=[];visited=set();reason="NONE"
     for turn in range(len(proposals) if proposals is not None else sweeps):
         if proposals is None:
-            active=Counter(i for e in events if anchor_pattern(S,e,A,n) is not None
-                           for i in e[0] if i!=n and i not in visited)
             # Charge literal full pass including events with zero mass.
             if evals+len(events)>eval_cap:reason="EVAL_CAP";break
             evals+=len(events)
+            active=Counter(i for e in events if anchor_pattern(S,e,A,n) is not None
+                           for i in e[0] if i!=n and i not in visited)
             if not active:break
             owner=min(active,key=lambda i:(-active[i],i))
             values=tuple(range(51))
@@ -168,7 +169,7 @@ def guarded(program,verify_program,census_program,work,dim,split,S,I,*,
         incident=sum(owner in e[0] for e in events)
         # Conservative count of literal event/candidate evaluations, not
         # Python operations, index setup, or wall time. Check before work.
-        charge=len(events)+incident*(1+len(values))
+        charge=2*len(events)+incident*(2+len(values))
         if evals+charge>eval_cap:reason="EVAL_CAP";break
         evals+=charge
         rows=conditional_rows(S,events,A,owner,row,values)
