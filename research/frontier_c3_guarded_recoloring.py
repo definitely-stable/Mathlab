@@ -146,6 +146,10 @@ def guarded(program,verify_program,census_program,work,dim,split,S,I,*,
     if q["status"]!="COMPLETE":
         return dict(status="INCOMPLETE",reason="CENSUS_CAP",initial=initial,
                     assignment=I,qualification=None)
+    # Count before expanding the signed universe; no partial objective.
+    if sum(3 if len(ids)==4 else 10 for ids in q["motifs"])>200_000:
+        return dict(status="INCOMPLETE",reason="EVENT_CAP",initial=initial,
+                    assignment=I,qualification=None)
     events=universe(q)
     # Complete connected no-singleton census includes all disjoint actual
     # 2v2/3v3 collisions containing the anchor. Zero weight events are
