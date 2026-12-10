@@ -154,6 +154,7 @@ int main(int argc,char**argv){try{
         if(std::cin&&ne>event_cap){std::cout<<"UNKNOWN\n";return 0;}
         throw std::runtime_error("bounded instance");
     }
+    if(mode==0&&(ne!=1||pivot<0))throw std::runtime_error("exactly one event and free pivot required");
     std::vector<Row>S(N);std::set<Row> supports;
     for(auto&s:S){
         for(int&c:s)if(!(std::cin>>c)||c<0||c>=d)throw std::runtime_error("coordinate");

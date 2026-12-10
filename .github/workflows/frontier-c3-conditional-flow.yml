@@ -19,3 +19,8 @@ jobs:
         with:
           python-version: '3.x'
       - run: python -m unittest discover -s research -p 'test_frontier_c3_conditional_flow.py' -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-c3-conditional-flow-receipts
+          path: frontier-output/conditional-flow/*.json
+          if-no-files-found: error

@@ -1,5 +1,8 @@
 """Independent conditional palette, forest, and full expectation tests."""
 from fractions import Fraction
+from pathlib import Path
+from hashlib import sha256
+from itertools import combinations
 from tempfile import TemporaryDirectory
 import json
 import random
@@ -17,6 +20,19 @@ from test_frontier_c3_minimal_cover import rows
 from test_frontier_c3_exceptional_mass import from_edges
 
 P=palette()
+
+
+def receipt(name,S,events,q,**extra):
+    if q["status"]!="COMPLETE":raise ArithmeticError("incomplete receipt")
+    from frontier_c3_conditional_flow import DEN
+    out=Path("frontier-output/conditional-flow");out.mkdir(parents=True,exist_ok=True)
+    payload=dict(schema="frontier-c3-conditional-flow-v1",supports=S,events=events,
+                 initial=str(q["initial"]),final=str(q["final"]),scale=DEN,
+                 assignment=q["assignment"],steps=q["steps"],literal=q["literal"],
+                 nodes=q["nodes"],solves=q["solves"],checks=q["checks"],scope=q["scope"],**extra)
+    data=(json.dumps(payload,sort_keys=True,separators=(",",":"))+"\n").encode()
+    (out/(name+".json")).write_bytes(data)
+    print("RECEIPT",name,sha256(data).hexdigest(),len(data),flush=True)
 
 
 class FrontierC3ConditionalFlow(unittest.TestCase):
@@ -57,6 +73,20 @@ class FrontierC3ConditionalFlow(unittest.TestCase):
                 self.assertEqual(histogram(exe,8,4,S,e,{},0,node_cap=h["nodes"]-1)["status"],"UNKNOWN")
             self.assertEqual(histogram(exe,8,4,S,e,{},0,solve_cap=0)["status"],"UNKNOWN")
 
+    def test_locked_positive_terminal_and_empty_histogram(self):
+        import subprocess
+        S=((0,1,4,5),(0,1,4,6),(0,2,4,5),(0,2,4,6))
+        s=(0,3);j=P.index((1,1,1,1));e=(tuple(range(4)),s,flow_table(S)["counts"][s])
+        with TemporaryDirectory() as work:
+            exe=compile_native(work)
+            q=plan(exe,8,4,S,(e,),fixed={i:j for i in range(4)})
+            self.assertEqual(q["status"],"COMPLETE")
+            self.assertEqual(q["initial"],1);self.assertEqual(q["final"],1)
+            self.assertEqual(q["steps"],());self.assertEqual(q["literal"],1)
+            z=subprocess.run([str(exe),"100","100","100"],input="4 8 4 0 0 0\n",
+                             text=True,capture_output=True,timeout=10)
+            self.assertNotEqual(z.returncode,0);self.assertIn("exactly one event",z.stderr)
+
     def test_disconnected_residual_and_cross_word(self):
         # Original event connected; removal of fixed owners can split free graph.
         S=((0,1,6,7),(2,3,8,9),(0,1,6,10),(2,4,7,8),(3,5,9,11),(4,5,10,11))
@@ -76,12 +106,23 @@ class FrontierC3ConditionalFlow(unittest.TestCase):
             exe=compile_native(work);c=compile_census(work)
             events=global_universe(c,dim,split,S)
             self.assertIsNotNone(events)
-            self.assertTrue(events)
+            self.assertEqual(len(events),955)
+            # Independent JS full-subset census: 5 four-owner and 94 six-owner sets.
+            self.assertEqual(sum(len(ids)==4 for ids,s,w in events),15)
+            self.assertEqual(sum(len(ids)==6 for ids,s,w in events),940)
             q=plan(exe,dim,split,S,events)
             self.assertEqual(q["status"],"COMPLETE")
+            self.assertEqual(q["initial"],Fraction(143384767,17596287801))
             self.assertLess(q["initial"],1);self.assertEqual(q["final"],0)
             old=Prefix(dim)
             for i,j in enumerate(q["assignment"]):self.assertTrue(old.append(i,S[i],P[j])["accepted"])
+            # Independent full literal subset uniqueness, not only incremental Prefix.
+            cols=[_vector(dim,s,P[j]) for s,j in zip(S,q["assignment"])]
+            for k in (1,2,3):
+                sums=[tuple(sum(cols[i][c] for i in ids)%5 for c in range(dim))
+                      for ids in combinations(range(len(S)),k)]
+                self.assertEqual(len(sums),len(set(sums)))
+            receipt("w32-12-global",S,events,q,qualification="FULL_SMALL_GLOBAL_EXACT",dim=dim,split=split)
             for kw in (dict(event_cap=0),dict(solve_cap=0),dict(node_cap=0)):
                 self.assertEqual(plan(exe,dim,split,S,events,**kw)["status"],"UNKNOWN")
             self.assertEqual(plan(exe,dim,split,S,events,node_cap=q["nodes"],solve_cap=q["solves"])["assignment"],q["assignment"])
@@ -125,6 +166,13 @@ class FrontierC3ConditionalFlow(unittest.TestCase):
                                 collision=(seen[v],(j,i));break
                             seen[v]=(j,i)
                         if collision:break
+                    # Explicit falsifier to any claim of old-only preservation.
+                    self.assertIsNotNone(collision)
+                    a,b=collision
+                    self.assertEqual(len(set(a+b)),4)
+                    self.assertEqual(literal_final(S,((tuple(sorted(a+b)),tuple(i for i,v in enumerate(sorted(a+b)) if v in (a if min(a+b) in a else b)),0),),u["assignment"]),1)
+                    receipt("w38-768-anchor",S,events,u,qualification="ANCHORED_ONLY_OLD_PAIR_COLLISION",
+                            dim=dim,split=split,leave=n,preference=I+(0,),old_pair_collision=collision)
                     print("ANCHOR_PLAN",json.dumps(dict(n=n,events=len(events),initial=str(u["initial"]),
                       final=str(u["final"]),steps=len(u["steps"]),nodes=u["nodes"],solves=u["solves"],
                       checks=u["checks"],changed=sum(x!=y for x,y in zip(I,u["assignment"])),

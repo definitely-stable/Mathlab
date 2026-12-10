@@ -74,6 +74,16 @@ verification; fixed W33-79/W38-768 full anchored spectra compared
 to #903. W38-768 all-free deterministic descent with anchor free,
 old preference frozen assignment, exact terminal all-palette check.
 Separate old-only pair diagnostic, not independent full verification
-or W38 extension. No new ASET exponent, no unconditional global
+or W38 extension. First specialist run 48574577550 (4/4 SUCCESS)
+constructively attained zero anchored mass at W38-768 from all-free
+expectation 51961142/17596287801, 64 active steps, 36 old changes,
+but old pair equality (43,335)=(42,336) was found. This is a concrete
+NO-GO for treating the result as a certified extension. W32-12 global
+955 signs, exact expectation 143384767/17596287801, final zero;
+independent JS exhaustive support/weight census agrees. Follow-up
+qualification adds full literal subset checks on W32-12, a locked
+positive terminal control, malformed native histogram guard and
+canonical JSON receipts containing full assignments, 51-score ledgers,
+event universe, supports and literal old-pair falsifier. No new ASET exponent, no unconditional global
 theorem, no parent/sibling/main edits. Exact-head gates and
 independent scientific review required.
