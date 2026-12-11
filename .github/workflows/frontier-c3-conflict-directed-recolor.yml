@@ -1,0 +1,35 @@
+name: frontier-c3-conflict-directed-recolor
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_conflict_directed_recolor.py'
+      - 'research/test_frontier_c3_conflict_directed_recolor.py'
+      - 'research/frontier_c3_guarded*'
+      - 'research/frontier_c3_anchored_motif_census*'
+      - 'research/frontier_c3_w38_verifier*'
+      - 'research/frontier_c3_forbidden_spectrum*'
+      - '.github/workflows/frontier-c3-conflict-directed-recolor.yml'
+      - 'docs/research/catalog/FRONTIER-2026-C3-CONFLICT-DIRECTED-RECOLOR.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  directed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact minimum-distance and literal differential controls
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s research -p 'test_frontier_c3_conflict_directed_recolor.py' -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-c3-conflict-directed-recolor
+          path: frontier-output/directed/*.json
+          if-no-files-found: error
