@@ -52,3 +52,33 @@ tau12, independent audit separate. Target p3 two disjoint witnesses;
 full-domain block(24,47) qualification if successful proves minimum2
 for target3, not full palette. Independent #903 event oracle and
 #880/#884 checks. No ASET exponent, W38 growth, scientific acceptance.
+
+## Follow-up optimization and same-input comparison
+
+Canonicalize each equation by sign of least active owner, including
+anchor equations. For each active mask and canonical sign, compute
+per-coordinate attainable residue sets by convolving the signed
+coordinate marginals of replacement domains. A real assignment has
+all digits in these sets. Reject targets with any impossible digit;
+remaining cross-coordinate correlations still enforced exactly by
+MITM. Necessary filter only, no relaxation of final constraints.
+Explicit distinct-key cap (1M per block for retained targets and
+1M peak per projected difference set); check before insertion and
+return UNKNOWN on exhaustion. Counts of marginal rejections are
+insertion attempts, not distinct keys or removed full assignments.
+Initial HEAD 68c7f0359224b913d41f0688803be7fb3041df3d specialist 48791390721 SUCCESS 4/4 (30.012s),
+W32 exact parent relations/solution, unfiltered targets45091 and
+MITM probes5982470; W33 target3 minimum2, 24:37->3,47:48->1,
+old verified, mass37->29. Original artifact16525916109 downloaded,
+SHA256/CRC checked. Independent literal W33 reconstruction confirms
+all 37 events and maximum disjoint packing11. Stronger structural
+minimum12 checked by ten disjoint singleton-edge groups and one
+three-edge group with empty intersection, pairwise vertex-disjoint
+across groups; explicit 12-owner cover hits all37. This is a lower
+bound on actual all-palette repair, not sufficiency. Matched W33-159
+four-owner domain R=(24,44,45,119), same 35 requested bins as #916
+exact HEAD20e9cf6384ea3bd9338425371056f09e234b8ac8 artifact16526545238
+(SHA256 1f695e047544162036dfd54b7456e2add4a61fcb7b8717d491be5a732b8ac95b,
+CRC checked). Require identical 16 relation cardinalities, values
+(3,29,3,10), full spectrum, mass18. This is independent exact
+algorithm agreement, not a controlled walltime A/B. No sibling edit.

@@ -40,15 +40,15 @@ struct GF{
 };
 struct Block{std::vector<int> owners;std::vector<std::vector<int>> domain;};
 struct Result{
-    int block=0,found=0;U fixed=0,projection=0,joins=0,targets=0,probes=0,matched=0,nodes=0,work=0;
+    int block=0,found=0;U fixed=0,projection=0,joins=0,targets=0,probes=0,matched=0,nodes=0,work=0,peak=0,rejected=0;
     std::array<U,16> forbidden{};std::vector<int> values;
 };
 struct Half{K value;U index;};
 using Groups=std::unordered_map<K,std::vector<const K*>,Hash>;
 using Set=std::unordered_set<K,Hash>;
 int main(int argc,char**argv){try{
-    if(argc!=5)throw std::runtime_error("fixed sum, projection join, work, search caps required");
-    U sum_cap=arg(argv[1]);Budget join{arg(argv[2])},work{arg(argv[3])},search{arg(argv[4])};
+    if(argc!=6)throw std::runtime_error("fixed sum, projection join, work, search, distinct key caps required");
+    U sum_cap=arg(argv[1]),key_cap=arg(argv[5]);Budget join{arg(argv[2])},work{arg(argv[3])},search{arg(argv[4])};
     int N,d,split,B,T;
     if(!(std::cin>>N>>d>>split>>B>>T)||N<1||N>161||d<4||d>84||split<2||d-split<2||B<1||B>200||T<0||T>51)
         throw std::runtime_error("bounded instance");
@@ -117,6 +117,28 @@ int main(int argc,char**argv){try{
             }
             using Key=std::pair<int,int>;
             std::map<Key,Set> targets;
+            // Marginal GF5 feasibility of each coordinate. This ignores
+            // within-owner correlations, so it is only a necessary filter.
+            std::array<std::array<std::vector<std::pair<int,unsigned>>,16>,16> possible;
+            for(int m=1;m<lim;m++)for(int s=0;s<lim;s++)
+                if((s&m)==s&&(s&(m&-m))){
+                    std::array<unsigned,84> bits{};bits.fill(1);
+                    for(int j=0;j<k;j++)if(m&(1<<j)){
+                        for(int h=0;h<4;h++){
+                            int c=S[b.owners[j]][h];unsigned choices=0,next=0;
+                            for(int p:b.domain[j]){
+                                int x=P[p][h];
+                                choices|=1u<<((s&(1<<j))?x:(5-x)%5);
+                            }
+                            for(int a=0;a<5;a++)if(bits[c]&(1u<<a))
+                                for(int v=0;v<5;v++)if(choices&(1u<<v))next|=1u<<((a+v)%5);
+                            bits[c]=next;
+                        }
+                    }
+                    for(int c=0;c<d;c++)if((unions[m][c/16]>>(4*(c%16)))&15u){
+                        work.tick();possible[m][s].push_back({c,bits[c]});
+                    }
+                }
             // Each active signed set determines fixed subset sizes.
             // Global reversal: least active variable positive for old events;
             // anchor positive for anchor-containing events.
@@ -146,16 +168,31 @@ int main(int argc,char**argv){try{
                         auto it=index.find(project(y,outside));if(it==index.end())continue;
                         for(const K*x:it->second){
                             join.tick();work.tick();++out.joins;
-                            differences.insert(reverse?gf.sub(*x,y):gf.sub(y,*x));
+                            K diff=reverse?gf.sub(*x,y):gf.sub(y,*x);
+                            if(differences.find(diff)==differences.end()){
+                                if(differences.size()>=key_cap)throw Limit{};
+                                differences.insert(diff);out.peak=std::max(out.peak,U(differences.size()));
+                            }
                         }
                     }
                     for(const K& need:differences){
                         // Count each deduplicated difference visit as work.
                         work.tick();
-                        auto insert=[&](int s,const K&x){
+                        auto insert=[&](int s,K x){
                             work.tick();
                             if(!m){constant=true;return;}
-                            if(targets[{m,s}].insert(x).second)++out.targets;
+                            // Canonicalize signed equation on active owners,
+                            // independent of original fixed/anchor sign.
+                            if(!(s&(m&-m))){s^=m;x=gf.neg(x);}
+                            for(auto [c,bits]:possible[m][s]){
+                                unsigned v=(x[c/16]>>(4*(c%16)))&15u;
+                                if(v>=5||!(bits&(1u<<v))){++out.rejected;return;}
+                            }
+                            auto& group=targets[{m,s}];
+                            if(group.find(x)==group.end()){
+                                if(out.targets>=key_cap)throw Limit{};
+                                group.insert(x);++out.targets;
+                            }
                         };
                         if(!anc){for(int s:item.second)insert(s,need);}
                         else{
@@ -222,7 +259,7 @@ int main(int argc,char**argv){try{
     }catch(const Limit&){std::cout<<"UNKNOWN\n";return 0;}
     std::cout<<"COMPLETE "<<join.used<<' '<<work.used<<' '<<search.used<<' '<<results.size()<<'\n';
     for(auto&q:results){
-        std::cout<<q.block<<' '<<q.found<<' '<<q.fixed<<' '<<q.projection<<' '<<q.joins<<' '<<q.targets<<' '<<q.probes<<' '<<q.matched<<' '<<q.nodes<<' '<<q.work;
+        std::cout<<q.block<<' '<<q.found<<' '<<q.fixed<<' '<<q.projection<<' '<<q.joins<<' '<<q.targets<<' '<<q.probes<<' '<<q.matched<<' '<<q.nodes<<' '<<q.work<<' '<<q.peak<<' '<<q.rejected;
         for(U x:q.forbidden)std::cout<<' '<<x;
         for(int v:q.values)std::cout<<' '<<v;
         std::cout<<'\n';

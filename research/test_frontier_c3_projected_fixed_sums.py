@@ -64,7 +64,8 @@ class FrontierC3Projected(unittest.TestCase):
             self.assertEqual(q["assignment"],(b,a,a,a));self.assertFalse(q["rows"][0]["found"])
             self.assertEqual(q["assignment"],literal(A,I,84,B,range(51)))
             self.assertEqual(compile_blocks(exe,84,42,A,(a,)*4,((),))["rows"][0]["forbidden"][0],1)
-            for key,cap in (("sum_cap",q["rows"][0]["fixed"]),("join_cap",q["joins"]),("work_cap",q["work"]),("search_cap",q["search"])):
+            for key,cap in (("sum_cap",q["rows"][0]["fixed"]),("join_cap",q["joins"]),("work_cap",q["work"]),("search_cap",q["search"]),
+                            ("key_cap",max(max(row["targets"],row["peak_differences"]) for row in q["rows"]))):
                 if cap:
                     self.assertEqual(compile_blocks(exe,84,42,A,I,(((0,(b,)),),B),**{key:cap-1})["status"],"UNKNOWN")
                     self.assertEqual(compile_blocks(exe,84,42,A,I,(((0,(b,)),),B),**{key:cap})["assignment"],q["assignment"])
@@ -113,7 +114,40 @@ class FrontierC3Projected(unittest.TestCase):
             self.assertEqual(q["status"],"COMPLETE")
             self.assertIn(3,q["allowed"])
             self.assertEqual(sum(a!=b for a,b in zip(I,q["assignment"])),2)
-            receipt("w33-159",q,packing=packing,target_witnesses=W,baseline_events=E["events"])
+            # Independently check stronger structural tau=12, as also
+            # reported by parallel #916. Ten disjoint single-edge groups
+            # and one 3-edge group with empty intersection require 10+2.
+            H={tuple(sorted(a+b)) for p,k,a,b in E["events"]}
+            groups=(((34,63,89,110,156),),((8,11,19,23,154),),
+                    ((4,6,113,119,152),),((30,36,44,94,131),),
+                    ((33,109,114,115,147),),((22,46,68,148,151),),
+                    ((45,60,62,70,120),),((21,32,35,51,73),),
+                    ((24,128,134,143,145),),((42,47,78,136,153),),
+                    ((25,26,65,67,138),(26,50,77,98,158),(28,64,75,138,158)))
+            used=set()
+            for group in groups:
+                self.assertTrue(set(group)<=H)
+                U=set().union(*map(set,group))
+                self.assertFalse(used&U);used|=U
+            self.assertFalse(set.intersection(*map(set,groups[-1])))
+            cover=(8,21,24,26,34,44,45,46,64,109,119,136)
+            self.assertTrue(all(set(cover)&set(e) for e in H))
+            self.assertEqual(len(cover),12)
+            receipt("w33-159",q,packing=packing,target_witnesses=W,baseline_events=E["events"],
+                    cover_groups=groups,structural_cover=cover,structural_minimum=12)
+            # Same full four-owner rectangle and 35 target bins as exact
+            # structural sibling #916 artifact 16526545238.
+            R=(24,44,45,119);B=tuple((i,tuple(j for j in range(51) if j!=I[i])) for i in R)
+            target=(0,1,2,3,7,8,10,12,13,14,16,18,20,22,24,25,26,27,28,30,31,32,34,36,38,39,40,41,42,44,46,47,48,49,50)
+            z=qualify(exe,v,s,work,d,g["aP"],S,I,(B,),target=target,timeout=300)
+            self.assertEqual(z["status"],"COMPLETE")
+            self.assertEqual(z["rows"][0]["values"],(3,29,3,10))
+            self.assertEqual(z["rows"][0]["forbidden"],(0,43,49,169,42,255,666,354,34,125,355,53,128,5,1956,0))
+            self.assertEqual(z["allowed"],target)
+            self.assertEqual(sum(map(sum,z["final_counts"])),18)
+            receipt("w33-159-matched",z,structural_reference=dict(head="20e9cf6384ea3bd9338425371056f09e234b8ac8",
+                    artifact=16526545238,old_events=1255252,anchor_events=362489,
+                    nodes=12850054,scans=64451173,work=2099835,targets=8212,joins=385708,matched=4435))
 
 
 if __name__=="__main__":unittest.main()

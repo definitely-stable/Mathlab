@@ -22,7 +22,7 @@ def compile_native(directory):
 
 def compile_blocks(program,dim,split,S,I,blocks,target=tuple(range(51)),
                    sum_cap=700_000,join_cap=50_000_000,work_cap=400_000_000,
-                   search_cap=100_000_000,timeout=180):
+                   search_cap=100_000_000,key_cap=1_000_000,timeout=180):
     S=tuple(map(tuple,S));I=tuple(I);n=len(I)
     geometry_bounds(dim,split,S)
     blocks=tuple(tuple((i,tuple(D)) for i,D in B) for B in blocks)
@@ -35,12 +35,12 @@ def compile_blocks(program,dim,split,S,I,blocks,target=tuple(range(51)),
                           or any(type(v) is not int or not 0<=v<51 or v==I[i] for v in D) for i,D in B)
                    for B in blocks)
             or any(type(v) is not int or not 0<=v<=cap for v,cap in
-                   zip((sum_cap,join_cap,work_cap,search_cap),(700_000,50_000_000,400_000_000,100_000_000)))):
+                   zip((sum_cap,join_cap,work_cap,search_cap,key_cap),(700_000,50_000_000,400_000_000,100_000_000,1_000_000)))):
         raise ValueError("bounded projected block compiler")
     data=[f"{len(S)} {dim} {split} {len(blocks)} {len(target)}",
           *(" ".join(map(str,s)) for s in S)," ".join(map(str,I))," ".join(map(str,target))]
     for B in blocks:data.extend([str(len(B)),*(" ".join(map(str,(i,len(D),*D))) for i,D in B)])
-    try:z=subprocess.run([str(program),str(sum_cap),str(join_cap),str(work_cap),str(search_cap)],
+    try:z=subprocess.run([str(program),str(sum_cap),str(join_cap),str(work_cap),str(search_cap),str(key_cap)],
                         input="\n".join(data)+"\n",check=True,timeout=timeout,capture_output=True,text=True)
     except subprocess.TimeoutExpired:return dict(status="UNKNOWN",assignment=None,rows=None)
     lines=z.stdout.splitlines()
@@ -52,9 +52,10 @@ def compile_blocks(program,dim,split,S,I,blocks,target=tuple(range(51)),
             1<=size<=len(blocks) and len(lines)==size+1):raise ArithmeticError("projection ledger")
     rows=[];assignment=None;block=None
     for i,line in enumerate(lines[1:]):
-        idx,found,fixed,projection,j,t,p,m,nodes,w,*a=map(int,line.split())
+        idx,found,fixed,projection,j,t,p,m,nodes,w,peak,rejected,*a=map(int,line.split())
         B=blocks[i];k=len(B);f=tuple(a[:16]);values=tuple(a[16:])
-        if (idx!=i or found not in (0,1) or len(f)!=16 or min(projection,j,t,p,m,nodes,w,*f)<0
+        if (idx!=i or found not in (0,1) or len(f)!=16 or min(projection,j,t,p,m,nodes,w,peak,rejected,*f)<0
+                or peak>key_cap or t>key_cap or peak>j or rejected>w
                 or fixed!=sum(comb(n-k,h) for h in range(4)) or fixed>sum_cap
                 or fixed+projection+j+p+m>w or f[0]>1
                 or any(x>prod(len(D) for v,(_,D) in enumerate(B) if mask&(1<<v))
@@ -70,7 +71,7 @@ def compile_blocks(program,dim,split,S,I,blocks,target=tuple(range(51)),
             assignment=tuple(A);block=tuple(owner for owner,D in B)
         rows.append(dict(block=tuple(owner for owner,D in B),found=bool(found),fixed=fixed,
                          projection=projection,joins=j,targets=t,probes=p,matched=m,
-                         nodes=nodes,work=w,forbidden=f,values=values))
+                         nodes=nodes,work=w,peak_differences=peak,marginal_rejections=rejected,forbidden=f,values=values))
     if ((assignment is None and size!=len(blocks)) or sum(x["nodes"] for x in rows)!=search
             or sum(x["joins"] for x in rows)!=joins or sum(x["work"] for x in rows)!=work):
         raise ArithmeticError("incomplete projection ledger")
@@ -80,13 +81,14 @@ def compile_blocks(program,dim,split,S,I,blocks,target=tuple(range(51)),
 
 def qualify(program,verify_program,spectrum_program,work,dim,split,S,I,blocks,target=tuple(range(51)),**caps):
     S=tuple(map(tuple,S));I=tuple(I)
+    blocks=tuple(tuple((i,tuple(D)) for i,D in B) for B in blocks)
     initial=verify_old(verify_program,work,dim,S[:-1],I)
     z=spectrum(spectrum_program,dim,S,I)
     if z["status"]!="COMPLETE":return dict(status="UNKNOWN",assignment=None)
     q=compile_blocks(program,dim,split,S,I,blocks,target=target,**caps)
     if q["status"]!="COMPLETE":return q
     out=dict(q,initial=initial,initial_assignment=I,initial_counts=z["counts"],
-             supports=S,source_sha256=digest(geo(S,dim)))
+             supports=S,dim=dim,split=split,domains=blocks,source_sha256=digest(geo(S,dim)))
     if q["assignment"] is None:return dict(out,status="NO_FEASIBLE")
     A=q["assignment"];final=verify_old(verify_program,work,dim,S[:-1],A)
     y=spectrum(spectrum_program,dim,S,A)
