@@ -1,0 +1,26 @@
+name: frontier-c3-factorized-wide-block
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_factorized_wide_block*'
+      - 'research/test_frontier_c3_factorized_wide_block.py'
+      - 'docs/research/catalog/FRONTIER-2026-C3-FACTORIZED-WIDE-BLOCK.md'
+      - '.github/workflows/frontier-c3-factorized-wide-block.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python -m unittest discover -s research -p 'test_frontier_c3_factorized_wide_block.py' -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-c3-factorized-wide-block
+          path: frontier-output/factorized-wide/*.json
+          if-no-files-found: error
