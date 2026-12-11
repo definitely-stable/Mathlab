@@ -57,6 +57,24 @@ disjoint 2/3 equality avoidance suffices. No global optimum beyond
 specified domains, forced values, target and bound. No claim that
 every full palette can be repaired within four changes.
 
+## Independently checkable lower-bound certificate
+
+An exhausted round is a finite directed acyclic graph of changed maps.
+Every BRANCH node must include all children (exact residual owner
+set times all specified alternatives); leaf is either a literal locked
+witness or a verified disjoint packing whose cardinality exceeds
+remaining budget. Strictly increasing changed count prevents cycles.
+Independent checker reconstructs each state and verifies every witness
+with dense GF5 sums, validates domain/forced values, checks packing
+and branch coverage/reachability, and rejects omitted nodes even if
+node counts are adjusted. Thus a negative round can be certified
+without trusting spectrum completeness, search caches or the anchored
+census; only the literal witness equalities are required. The found
+round may stop early; the positive assignment still requires separate
+complete #880/#884 gates. Check all smaller exhausted rounds and the
+reported solution distance. Mutation tests remove a child and duplicate
+a packing member. No assertion about global UNSAT.
+
 ## Resource contract and tests
 
 n<=768, d<=84, maximum four changes, explicit 20k node, 128 guard

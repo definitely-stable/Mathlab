@@ -5,6 +5,9 @@ from pathlib import Path
 import json
 import random
 import unittest
+from copy import deepcopy
+
+from frontier_c3_conflict_directed_certificate import audit
 
 from frontier_c3_conflict_directed_block import repair,live,witness,residual_sets,disjoint_packing
 from frontier_c3_guarded_recoloring import P
@@ -69,6 +72,18 @@ class FrontierC3ConflictDirected(unittest.TestCase):
                 self.assertEqual(z["status"],"UNKNOWN");self.assertIsNone(z["assignment"])
             self.assertEqual(repair(s,v,c,work,20,10,S,I,D,forced=F,node_cap=q["nodes"])["assignment"],q["assignment"])
             self.assertEqual(repair(s,v,c,work,20,10,S,I,D,forced=F,node_cap=q["nodes"]-1)["status"],"UNKNOWN")
+            self.assertEqual(audit(20,10,S,I,q)["exhausted_rounds"],2)
+            negative=repair(s,v,c,work,20,10,S,I,D,forced=F,max_changes=3)
+            self.assertEqual(audit(20,10,S,I,negative)["exhausted_rounds"],2)
+            # Even consistent node counts cannot hide an omitted branch.
+            bad=deepcopy(negative);rows=list(bad["trace"])
+            idx=next(j for j,t in enumerate(rows) if t["bound"]==3 and len(t["changes"])==3)
+            rows.pop(idx);bad["trace"]=rows;bad["nodes"]-=1
+            bad["rounds"][1]["nodes"]-=1
+            with self.assertRaises(ArithmeticError):audit(20,10,S,I,bad)
+            bad=deepcopy(q);t=next(t for t in bad["trace"] if "packing" in t and t["packing"])
+            t["packing"]=tuple(t["packing"])+(t["packing"][0],)
+            with self.assertRaises(ArithmeticError):audit(20,10,S,I,bad)
             receipt("two-atomic-swaps",q,S)
         A=list(I);A[0]=b;A[4]=b
         w1=witness((0,3),(1,2));w2=witness((4,7),(5,6))
@@ -92,6 +107,7 @@ class FrontierC3ConflictDirected(unittest.TestCase):
                 self.assertEqual(q["status"],"COMPLETE" if sol else "NO_FEASIBLE")
                 if sol:
                     self.assertEqual(q["minimum_changes"],k);self.assertIn(q["assignment"],sol)
+                self.assertEqual(audit(8,4,S,I,q)["status"],"VALID_LOWER_BOUND")
                 tested+=1
         self.assertGreaterEqual(tested,8)
 
@@ -108,6 +124,7 @@ class FrontierC3ConflictDirected(unittest.TestCase):
             self.assertEqual(sum(q["final_row"]),0)
             self.assertEqual(q["allowed"],tuple(range(51)))
             self.assertEqual(q["initial_row"].count(1),2)
+            self.assertEqual(audit(d,g["aP"],S,I,q)["exhausted_rounds"],q["minimum_changes"])
             receipt("w33-79",q,S)
 
     def test_real_w38_forced_minimum(self):
@@ -123,6 +140,7 @@ class FrontierC3ConflictDirected(unittest.TestCase):
             self.assertEqual(q["rounds"][0]["result"],"EXHAUSTED")
             self.assertTrue(any(w[0]+w[1]==(42,336,43,335) or set(w[0]+w[1])=={42,43,335,336}
                                 for w in q["learned_witnesses"]))
+            self.assertEqual(audit(d,g["aP"],S,I,q)["exhausted_rounds"],1)
             receipt("w38-768",q,S)
 
 

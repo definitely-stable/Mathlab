@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/frontier_c3_conflict_directed_block.py'
+      - 'research/frontier_c3_conflict_directed_certificate.py'
       - 'research/test_frontier_c3_conflict_directed_block.py'
       - 'docs/research/catalog/FRONTIER-2026-C3-CONFLICT-DIRECTED-BLOCK.md'
       - '.github/workflows/frontier-c3-conflict-directed-block.yml'
