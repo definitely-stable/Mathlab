@@ -1,0 +1,45 @@
+name: app-gio02b1-factorized
+
+on:
+  pull_request:
+    paths:
+      - 'research/app_gio02b1_*.py'
+      - 'research/test_app_gio02b1_factorized.py'
+      - 'docs/research/APP-GIO-02B1-FACTORIZED-COUNT.md'
+      - '.github/workflows/app-gio02b1-factorized.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-gio02b1-factorized-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  factorized-oracle-and-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Frozen predecessor tests
+        run: |
+          python -m unittest discover -s research -p 'test_app_gio01_motif_delta.py' -v
+          python -m unittest discover -s research -p 'test_app_gio02a_canonical.py' -v
+          python -m unittest discover -s research -p 'test_app_gio02a1_lifetime.py' -v
+      - name: Exact factorized count and independent oracles
+        run: python -m unittest discover -s research -p 'test_app_gio02b1_factorized.py' -v
+      - name: Same count output matched replay
+        run: |
+          python research/app_gio02b1_benchmark.py > app-gio02b1-report.json
+          python -c "import json; d=json.load(open('app-gio02b1-report.json')); print(json.dumps({k:v['summary'] for k,v in d['cases'].items()}, indent=2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-gio02b1-count-replay
+          path: app-gio02b1-report.json
+          if-no-files-found: error
