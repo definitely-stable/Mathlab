@@ -21,9 +21,12 @@ bound rises to tau+1. Neither claim global UNSAT.
 ## Exact finite old and anchor constraints
 
 Small envelope N<=49 including anchor, dimension<=15, block<=4.
-Native independently enumerates every 4/6-owner subset with no
+Native independently enumerates every connected 4/6-owner subset with no
 singleton coordinate and all 3/10 balanced sign splits. All possible
-disjoint collisions included; disconnected candidates harmless.
+disjoint collisions included: a closed component has >=3 distinct
+owners, so disconnected six would be 3+3, impossible under signed
+checksum. The first implementation included those harmless candidates;
+explicit connectivity now agrees with #906 even for disconnected anchors.
 Support pruning by singleton count>4*remaining sound. Old sums
 certified before search, distinct support and checksum exclude
 order-one and unequal-order collisions; cancel overlaps. Every
@@ -59,9 +62,16 @@ Initial/final complete #880 verification, independent #884 spectrum,
 #906 anchored event count and baseline literal witnesses. Native
 global enumeration independent of #906. Small full Cartesian
 differential including illegal old assignment, exact caps, triangle
-packing-vs-transversal. Genuine W32 full 31 blocks (stop at first
-solution); independent dense sums for final 51 values. If negative,
-all blocks must exhaust; no independent formal UNSAT proof artifact
-beyond exact native algorithm and differential tests. No W38 extension,
+packing-vs-transversal. Genuine W32 all 31 candidate blocks (stop at first solution). First
+specialist 48777594422 SUCCESS found first block (1,4,15,35), new
+values (14,4,8,8), all51 allowed. Add portable independent positive
+certificate checker: validate actual baseline witnesses, exhaust all
+smaller hitting sets and compare all 31 at distance4; independently
+verify baseline/final old sums and every anchor extension by literal
+GF5 sums. No native compiler or census needed for proof of minimum.
+Check maximum packing3, reject mutated witness list and assignment,
+JSON roundtrip, disconnected 3+3 control. If negative, all blocks
+must exhaust; no independent formal UNSAT proof beyond exact native
+algorithm and differential tests. No W38 extension,
 no asymptotic ASET claim, no main/parent/sibling edits. Independent
 scientific review and exact-head CI required.

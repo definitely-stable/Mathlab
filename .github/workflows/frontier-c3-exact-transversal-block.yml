@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/frontier_c3_exact_transversal_block*'
+      - 'research/frontier_c3_exact_transversal_certificate.py'
       - 'research/test_frontier_c3_exact_transversal_block.py'
       - 'docs/research/catalog/FRONTIER-2026-C3-EXACT-TRANSVERSAL-BLOCK.md'
       - '.github/workflows/frontier-c3-exact-transversal-block.yml'

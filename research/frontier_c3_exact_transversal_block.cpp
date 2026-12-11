@@ -76,14 +76,18 @@ int main(int argc,char**argv){try{
     std::string extra;if(std::cin>>extra)throw std::runtime_error("trailing input");
     std::vector<Event>E;U motif4=0,motif6=0,old_events=0,anchor_events=0;std::vector<Result> results;
     try{
-        // Enumerate all literal 4/6-owner subsets with no singleton; even
-        // disconnected ones are harmless (the equations reject them).
+        // Enumerate all literal connected 4/6-owner subsets with no singleton.
+        // Distinct supports force each closed component to have >=3 owners;
+        // disconnected size six would be 3+3, impossible by signed checksum.
         std::vector<int> path;
         for(int m:{4,6}){
             auto visit=[&](auto&&self,int start,U u,U rep,U ids)->void{
                 subsets.tick();
                 if(int(path.size())==m){
                     if(u!=rep)return;
+                    U connected=sm[path[0]];
+                    for(int t=0;t<m;t++)for(int i:path)if(connected&sm[i])connected|=sm[i];
+                    if(connected!=u)return;
                     (m==4?motif4:motif6)++;
                     bool anchor=ids&(1ull<<n);
                     for(unsigned s=1;s<(1u<<m);s+=2)if(__builtin_popcount(s)==m/2){

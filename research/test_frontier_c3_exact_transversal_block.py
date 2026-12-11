@@ -5,6 +5,8 @@ from pathlib import Path
 import json
 import random
 import unittest
+from copy import deepcopy
+from frontier_c3_exact_transversal_certificate import audit_minimum
 
 from frontier_c3_exact_transversal_block import transversals,compile_native,compile_blocks,solve
 from frontier_c3_guarded_recoloring import P
@@ -67,6 +69,19 @@ class FrontierC3ExactTransversal(unittest.TestCase):
             self.assertEqual(q["assignment"],(b,a,a,a));self.assertFalse(q["rows"][0]["found"])
             self.assertEqual(len(q["rows"]),2)
 
+    def test_disconnected_checksum_control(self):
+        # Two closed 3-owner components have no balanced signed solution.
+        S=((0,1,6,7),(1,2,7,8),(0,2,6,8),
+           (3,4,9,10),(4,5,10,11),(3,5,9,11))
+        I=(0,)*5
+        with TemporaryDirectory() as work:
+            exe=compile_native(work);v=cv(work);c=cc(work);s=cs(work)
+            q=solve(exe,v,c,s,work,12,6,S,I)
+            self.assertEqual(q['status'],'COMPLETE')
+            self.assertEqual(q['minimum_changes'],0)
+            self.assertEqual(q['compiler']['anchor_events'],0)
+            self.assertEqual(audit_minimum(12,6,S,I,q)['status'],'VALID_MINIMUM')
+
     def test_w32_minimum_blocks(self):
         g=model("W32","correlated");d,S=rows(g,45)
         I=json.loads((ROOT/"docs/research/catalog/frontier-2026-c3-magnitude-w32.json").read_text())["palette_indices"][:44]
@@ -74,7 +89,7 @@ class FrontierC3ExactTransversal(unittest.TestCase):
         with TemporaryDirectory() as work:
             exe=compile_native(work);v=cv(work);c=cc(work);s=cs(work)
             q=solve(exe,v,c,s,work,d,g["aP"],S,I,timeout=300)
-            self.assertIn(q["status"],("COMPLETE","NO_MINIMUM_BLOCK"))
+            self.assertEqual(q["status"],"COMPLETE")
             self.assertEqual(sum(q["initial_row"]),8)
             self.assertEqual(tuple(j for j,v in enumerate(q["initial_row"]) if v),(2,10,15,27,28,33,37,43))
             self.assertEqual(q["transversal"]["minimum"],4)
@@ -83,12 +98,22 @@ class FrontierC3ExactTransversal(unittest.TestCase):
             U=sorted(set.union(*H))
             for k in range(4):self.assertFalse(any(all(set(a)&e for e in H) for a in combinations(U,k)))
             self.assertEqual(q["transversal"]["blocks"],tuple(a for a in combinations(U,4) if all(set(a)&e for e in H)))
-            if q["status"]=="COMPLETE":
-                self.assertEqual(q["minimum_changes"],4)
-                self.assertTrue(dense(S,q["assignment"],d))
-                # Independent full literal old sums for each anchor via Prefix-equivalent equality.
-                self.assertTrue(all(dense(S,q["assignment"]+(j,),d) for j in range(51)))
-            else:self.assertEqual(q["lower_bound"],5)
+            self.assertEqual(q["minimum_changes"],4)
+            self.assertEqual(tuple((i,v) for i,v in enumerate(q["assignment"]) if I[i]!=v),
+                             ((1,14),(4,4),(15,8),(35,8)))
+            pack=max(len(a) for k in range(len(H)+1) for a in combinations(H,k)
+                     if sum(map(len,a))==len(set().union(*a)))
+            self.assertEqual(pack,3)
+            cert=audit_minimum(d,g["aP"],S,I,q)
+            self.assertEqual(cert["status"],"VALID_MINIMUM")
+            self.assertEqual(cert["blocks"],31)
+            bad=deepcopy(q);bad["witnesses"]=bad["witnesses"][:-1]
+            with self.assertRaises(ArithmeticError):audit_minimum(d,g["aP"],S,I,bad)
+            bad=deepcopy(q);bad["assignment"]=I
+            with self.assertRaises(ArithmeticError):audit_minimum(d,g["aP"],S,I,bad)
+            # JSON roundtrip is the public receipt contract.
+            self.assertEqual(audit_minimum(d,g["aP"],S,I,json.loads(json.dumps(q))),cert)
+            q["independent_certificate"]=cert;q["maximum_packing"]=pack
             out=Path("frontier-output/exact-transversal");out.mkdir(parents=True,exist_ok=True)
             (out/"w32-44.json").write_text(json.dumps(q,sort_keys=True,separators=(",",":"))+"\n")
             h=q["compiler"]
@@ -96,7 +121,7 @@ class FrontierC3ExactTransversal(unittest.TestCase):
                   blocks=len(q["transversal"]["blocks"]),minimum=q["minimum_changes"],
                   changes=[(i,a,b) for i,(a,b) in enumerate(zip(I,q["assignment"] or I)) if a!=b],
                   compiler={k:v for k,v in h.items() if k not in ("assignment","rows")},
-                  rows=h["rows"])),flush=True)
+                  rows=h["rows"],certificate=q["independent_certificate"],packing=pack)),flush=True)
 
 
 if __name__=="__main__":unittest.main()
