@@ -1,0 +1,31 @@
+name: app-gio01-motif-delta
+
+on:
+  pull_request:
+    paths:
+      - 'research/app_gio01_motif_delta.py'
+      - 'research/test_app_gio01_motif_delta.py'
+      - 'docs/research/APP-GIO-01-MOTIF-DELTA.md'
+      - '.github/workflows/app-gio01-motif-delta.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-gio01-motif-delta-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  exact-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent exhaustive and batch oracle
+        run: python -m unittest discover -s research -p 'test_app_gio01_motif_delta.py' -v
