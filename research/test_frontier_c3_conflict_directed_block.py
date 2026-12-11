@@ -114,13 +114,18 @@ class FrontierC3ConflictDirected(unittest.TestCase):
     def test_real_w33_minimum(self):
         g=model("W33","correlated");d,S=rows(g,80)
         I=tuple(next(x for x in incremental()["fixtures"] if x["kind"]=="W33")["palette_indices"][:79])
-        # Exact two successful proposals from #909, no other mutable owners.
-        D={20:(0,),26:(0,)}
+        # ALL old owners and ALL nonbaseline palette values are available.
+        # Two disjoint literal anchor witnesses force >=2 changes globally.
+        D={i:tuple(j for j in range(51) if j!=v) for i,v in enumerate(I)}
         with TemporaryDirectory() as work:
             s,v,c=cs(work),cv(work),cc(work)
             q=repair(s,v,c,work,d,g["aP"],S,I,D,max_changes=2)
             self.assertEqual(q["status"],"COMPLETE")
-            self.assertIn(q["minimum_changes"],(1,2))
+            self.assertEqual(q["minimum_changes"],2)
+            self.assertEqual(tuple((i,v) for i,v in enumerate(q["assignment"]) if v!=I[i]),((20,0),(26,0)))
+            self.assertEqual(len(q["trace"][0]["packing"]),2)
+            self.assertEqual(tuple(x[0] for x in q["trace"][0]["packing"]),
+                             ((20,21,23,47,64),(26,65,67,70,78)))
             self.assertEqual(sum(q["final_row"]),0)
             self.assertEqual(q["allowed"],tuple(range(51)))
             self.assertEqual(q["initial_row"].count(1),2)
@@ -129,7 +134,8 @@ class FrontierC3ConflictDirected(unittest.TestCase):
 
     def test_real_w38_forced_minimum(self):
         g,d,S,I,moves,c0=frozen_proposal()
-        D={335:(31,),42:tuple(j for j in range(51) if j!=I[42])}
+        D={i:tuple(j for j in range(51) if j!=v) for i,v in enumerate(I)}
+        D[335]=(31,)
         with TemporaryDirectory() as work:
             s,v,c=cs(work),cv(work),cc(work)
             q=repair(s,v,c,work,d,g["aP"],S,I,D,forced={335:31},max_changes=2)
@@ -138,6 +144,8 @@ class FrontierC3ConflictDirected(unittest.TestCase):
             self.assertEqual((q["assignment"][335],q["assignment"][42]),(31,2))
             self.assertEqual(q["allowed"],tuple(range(51)))
             self.assertEqual(q["rounds"][0]["result"],"EXHAUSTED")
+            self.assertEqual(q["trace"][1]["owners"],(42,43,336))
+            self.assertEqual(len(q["domains"]),768)
             self.assertTrue(any(w[0]+w[1]==(42,336,43,335) or set(w[0]+w[1])=={42,43,335,336}
                                 for w in q["learned_witnesses"]))
             self.assertEqual(audit(d,g["aP"],S,I,q)["exhausted_rounds"],1)

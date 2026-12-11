@@ -89,8 +89,15 @@ verification and independent final 51-bin spectrum.
 Two independent atomic swaps require four changes in restricted
 domains; verify disjoint packing, locked negative, exact boundary
 and resource caps. Random small Cartesian product vs literal subset
-sums; genuine W33-79 using the two #909 successful proposals and
-all-palette target; genuine W38-768 forcing 335:22->31 with 42 mutable,
-all-palette target, minimum two, compare #910. Full old verification
+sums; initial restricted-domain genuine W33-79 and W38-768 both
+qualified minimum two, two CI receipts byte-identical across members
+16479090722 and 16478691566. Strengthen final qualification to ALL old
+owners and ALL nonbaseline palette replacements (except forced 335=31).
+W33-79 two disjoint old witness sets {20,21,23,47,64} and
+{26,65,67,70,78}, anchor patterns 25 and 27, prove unrestricted
+minimum >=2; construct exactly two changes. W38-768 original forced
+335:22->31, witness residual {42,43,336}; search discovers repair
+owner without preselecting it. Minimum two conditional on forced value,
+all-palette target. Both final assignments compare #909/#910. Full old verification
 before/after. No W38-1344 continuation or new ASET exponent.
 Independent scientific review required.
