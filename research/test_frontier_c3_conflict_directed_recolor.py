@@ -83,13 +83,9 @@ class FrontierC3ConflictDirected(unittest.TestCase):
     def test_four_owner_minimum_and_literal_global(self):
         # Two independent copies of #910's atomic swap, with disjoint
         # point/line coordinates. Each forced first move needs a second.
-        S=RECT+tuple(tuple(c+4 if c<6 else c+8 for c in s) for s in RECT)
-        # Remap to two disjoint typed blocks: original points 0..3,
-        # second 4..7, original lines 8..11, second 12..15.
-        S=tuple((s[0],s[1],s[2]+2,s[3]+2) for s in RECT)+tuple(
-            (s[0]+4,s[1]+4,s[2]+6,s[3]+6) for s in RECT)+((16,17,18,19),)
-        # Canonical split=10: compact points, then lines; anchor isolated.
-        S=tuple((s[0],s[1],s[2]+2,s[3]+2) for s in S[:-1])+((8,9,18,19),)
+        # Canonical split=10: points 0..7, lines 10..17, isolated anchor.
+        S=tuple((s[0],s[1],s[2]+4,s[3]+4) for s in RECT)+tuple(
+            (s[0]+4,s[1]+4,s[2]+8,s[3]+8) for s in RECT)+((8,9,18,19),)
         a=P.index((1,3,1,4));b=P.index((3,1,1,4))
         I=(a,b,a,a)*2;D={0:(a,b),1:(a,b),4:(a,b),5:(a,b)};F={0:b,4:b}
         self.assertTrue(dense(S,I,20))
