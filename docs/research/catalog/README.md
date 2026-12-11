@@ -1,5 +1,9 @@
 # Research catalog — provenance-first index
 
+## Frontier 2026 C3-conflict-directed-recolor — exact minimum-Hamming repair
+
+[Witness-directed repair theorem and finite qualification](FRONTIER-2026-C3-CONFLICT-DIRECTED-RECOLOR.md). RESEARCH_INPUT; strict child of #910, literal old collision and anchored threshold witnesses, exact iterative radius search under explicit domains, no global UNSAT or ASET claim. Hosted qualification and scientific review required.
+
 ## Frontier 2026 C3-guarded-recoloring — certified old-prefix invariant
 
 [Guarded recoloring theorem and bounded finite experiments](FRONTIER-2026-C3-GUARDED-RECOLORING.md) · [original unsafe proposal receipt](frontier-2026-c3-guarded-proposal.json). RESEARCH_INPUT; strict child of #907, complete anchored census #906 plus hard exact single-owner reinsert guard, initial/final independent full coverage and spectrum checks. No global optimum or new ASET exponent; #905 default promotion NO-GO. New CI and independent review required.
