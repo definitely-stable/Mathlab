@@ -4,8 +4,6 @@ No old event universe is assumed complete: a full exact verifier supplies
 old-only witnesses on demand. A complete anchored census supplies the
 objective witnesses. A failed budget never proves infeasibility.
 """
-from collections import Counter
-from math import comb
 from subprocess import TimeoutExpired
 
 from frontier_c3_guarded_recoloring import (P, anchor_pattern, geo, counts, digest,
@@ -39,10 +37,12 @@ def search(I,domains,forced,oracle,*,radius_cap=MAX_RADIUS,node_cap=MAX_NODES):
     published on UNKNOWN. Minimality is cardinality only, not lex optimum.
     """
     I=tuple(I);D={i:tuple(sorted(v)) for i,v in domains.items()};F=dict(forced)
-    if (any(type(i) is not int or not 0<=i<len(I) or not v or len(set(v))!=len(v)
+    if (any(type(v) is not int or not 0<=v<51 for v in I)
+            or any(type(i) is not int or not 0<=i<len(I) or not v or len(set(v))!=len(v)
             or any(type(j) is not int or not 0<=j<51 for j in v)
             or (i not in F and I[i] not in v) for i,v in D.items())
-            or any(i not in D or j not in D[i] for i,j in F.items())
+            or any(type(i) is not int or type(j) is not int or i not in D or j not in D[i]
+                   for i,j in F.items())
             or type(radius_cap) is not int or not 0<=radius_cap<=MAX_RADIUS
             or type(node_cap) is not int or not 0<=node_cap<=MAX_NODES):
         raise ValueError("invalid bounded repair domain")
