@@ -1,0 +1,42 @@
+name: app-gio02a-canonical
+
+on:
+  pull_request:
+    paths:
+      - 'research/app_gio02a_*.py'
+      - 'research/test_app_gio02a_canonical.py'
+      - 'docs/research/APP-GIO-02A-CANONICAL.md'
+      - '.github/workflows/app-gio02a-canonical.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-gio02a-canonical-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  exact-oracle-and-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Parent oracle
+        run: python -m unittest discover -s research -p 'test_app_gio01_motif_delta.py' -v
+      - name: Canonical differential and refusal tests
+        run: python -m unittest discover -s research -p 'test_app_gio02a_canonical.py' -v
+      - name: Matched diagnostic replay
+        run: |
+          python research/app_gio02a_benchmark.py > app-gio02a-report.json
+          python -c "import json; d=json.load(open('app-gio02a-report.json')); print(json.dumps({k:{'parent':v['parent'],'canonical':v['canonical']} for k,v in d['cases'].items()}, indent=2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-gio02a-exact-replay
+          path: app-gio02a-report.json
+          if-no-files-found: error
