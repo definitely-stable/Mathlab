@@ -17,7 +17,7 @@ from frontier_c3_conditional_flow import literal_final
 from frontier_c3_exceptional_mass import signs
 from gio_generalized_gq import model
 from test_frontier_c3_guarded_recoloring import dense
-from test_frontier_c3_guarded_block_recolor import ROOT
+from frontier_c3_guarded_recoloring_hosted import ROOT
 
 RECT=((0,1,6,7),(0,1,8,9),(2,3,6,7),(2,3,8,9))
 
