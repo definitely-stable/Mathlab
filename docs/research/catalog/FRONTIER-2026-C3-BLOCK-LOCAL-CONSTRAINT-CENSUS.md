@@ -36,8 +36,8 @@ specified block/domains/target. Stream motif events into target sets,
 no global signed-event vector. Multiword nibble keys 8 uint64 words
 support up to128 coordinates, no carry between 4-bit lanes since max
 sum8 and +3<=11; exact hash equality compares all eight words.
-Masks for support closure use unsigned128. Public verification uses
-inherited full old and spectrum envelopes; native key layout checked
+Masks for support closure use unsigned128. Public wrapper explicitly restricts dimension to84 (inherited #880)
+and n<=768; the native key layout is checked
 at 128 via isomorphic small literal oracle. Explicit census nodes+scans,
 event, compile and search caps UNKNOWN without assignment. Work counters
 do not include all setup costs. Positive outputs independently verified.
@@ -52,13 +52,25 @@ residual degree zero). Max residual degree times remaining size below
 uncovered edge count proves impossible. Exhaust smaller radii; first
 cover proves exact structural tau, not existence of coefficient repair.
 W33-159 independent radix5 literal census gives37 events,27 bins,
-94 old participants, exact tau12. Greedy four-block (24,44,45,119)
-hits21 events and all original events in 11 bins. First target combines
-those11 with24 initially allowed bins, then weaker11 if required.
-Neither result can be full all-palette repair by tau12.
+94 old participants, exact tau12. Stronger compact certificate: ten
+pairwise vertex-disjoint singleton edge families, plus a disjoint
+three-edge family {25,26,65,67,138}, {26,50,77,98,158},
+{28,64,75,138,158}. Its pairwise intersections are 26,138,158,
+triple intersection empty, so at least two vertices needed. The
+family unions are disjoint, giving 10+2=12, independently of
+transversal search. Check literal equalities, family disjointness,
+empty common intersection and explicit 12-cover, with mutation tests.
+Greedy four-block (24,44,45,119) hits21 events and all original events
+in11 bins. The retained target combines those11 and24 initially
+allowed bins. First specialist 48790305966 SUCCESS found exact values
+(3,29,3,10), preserves all initial allowed and frees11, mass37->18,
+35/51 allowed. Independent original artifact audit reconstructs PG(3,3),
+all old sums and both full spectra. Remaining18 literal events have
+structural tau8; requalify final witness census and exact cover in CI.
+Not a full all-palette repair or proof that 12 coefficients suffice.
 Compare W32 local vs global #915 exact target/join/forbidden/search
 ledgers and solution, #906 per-root counts. Small Cartesian differential,
 cross-word layout and caps, 50 random exact transversal comparisons.
-W33-159 bounded full domain four-block experiment, independently
-verify positive assignment, report scoped negative if no solution.
+W33-159 bounded full-domain four-block experiment, freeze verified
+positive assignment and full final spectrum as regression.
 No global ASET bound, no W38 growth, no independent scientific review.

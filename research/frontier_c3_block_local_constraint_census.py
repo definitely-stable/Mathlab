@@ -61,6 +61,48 @@ def cover_minimum(edges,max_size=16,node_cap=2_000_000):
     return dict(status="NO_FEASIBLE",minimum=None,cover=None,rounds=tuple(rounds),nodes=nodes)
 
 
+def audit_cover_certificate(dim,split,S,I,W,groups,cover):
+    """Literal baseline lower certificate: disjoint subfamilies add their tau.
+
+    Each group has one edge (bound1) or three edges with empty common
+    intersection (bound2). No census/search trust needed: actual
+    equalities suffice for necessity. A covering set of all supplied
+    witnesses gives structural upper only, not a coefficient assignment.
+    """
+    S=tuple(map(tuple,S));I=tuple(I);n=len(I)
+    geometry_bounds(dim,split,S)
+    if len(S)!=n+1 or any(type(v) is not int or not 0<=v<51 for v in I):
+        raise ValueError("certificate domain")
+    edges=set()
+    for a,b,p in W:
+        a,b=tuple(a),tuple(b)
+        if (len(a) not in (2,3) or len(a)!=len(b) or a!=tuple(sorted(set(a)))
+                or b!=tuple(sorted(set(b))) or a>=b or set(a)&set(b) or n not in a+b
+                or any(type(i) is not int or not 0<=i<=n for i in a+b)
+                or type(p) is not int or not 0<=p<51 or not live(S,I,(a,b,p))):
+            raise ArithmeticError("invalid literal cover witness")
+        edges.add(tuple(sorted(set(a+b)-{n})))
+    occupied=set();lower=0
+    for group in groups:
+        G=tuple(tuple(e) for e in group)
+        if len(G) not in (1,3) or len(set(G))!=len(G) or not set(G)<=edges:
+            raise ArithmeticError("invalid cover subfamily")
+        sets=tuple(map(set,G));u=set().union(*sets)
+        if occupied&u:raise ArithmeticError("overlapping cover subfamilies")
+        occupied.update(u)
+        if len(G)==1:lower+=1
+        else:
+            if set.intersection(*sets):raise ArithmeticError("nonempty common vertex")
+            lower+=2
+    C=tuple(cover)
+    if (C!=tuple(sorted(set(C))) or any(type(i) is not int or not 0<=i<n for i in C)
+            or len(C)!=lower or not all(set(C).intersection(e) for e in edges)):
+        raise ArithmeticError("cover upper certificate")
+    return dict(status="VALID_STRUCTURAL_MINIMUM",minimum=lower,witnesses=len(edges),
+                groups=len(groups),group_bounds=tuple(1 if len(G)==1 else 2 for G in groups),
+                covered_group_vertices=len(occupied))
+
+
 def compile_native(directory):
     cc=shutil.which("g++")
     if cc is None:raise RuntimeError("g++ required")
@@ -121,7 +163,7 @@ def local_block(program,verify_program,spectrum_program,work,dim,split,S,I,B,
     """
     S=tuple(map(tuple,S));I=tuple(I);B=tuple((i,tuple(D)) for i,D in B);target=tuple(target);n=len(I)
     geometry_bounds(dim,split,S)
-    if (len(S)!=n+1 or not 1<=n<=768 or any(type(v) is not int or not 0<=v<51 for v in I)
+    if (len(S)!=n+1 or not 1<=n<=768 or dim>84 or any(type(v) is not int or not 0<=v<51 for v in I)
             or len(B)>4 or tuple(i for i,D in B)!=tuple(sorted(set(i for i,D in B)))
             or any(type(i) is not int or not 0<=i<n or not D or D!=tuple(sorted(set(D))) or
                    any(type(v) is not int or not 0<=v<51 or v==I[i] for v in D) for i,D in B)

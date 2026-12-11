@@ -6,7 +6,7 @@ import json
 import random
 import unittest
 
-from frontier_c3_block_local_constraint_census import (compile_native,local_block,cover_minimum,baseline_witnesses,greedy_block)
+from frontier_c3_block_local_constraint_census import (compile_native,local_block,cover_minimum,baseline_witnesses,greedy_block,audit_cover_certificate)
 from frontier_c3_exact_transversal_block import compile_native as cg,compile_blocks,transversals
 from frontier_c3_guarded_recoloring import P
 from frontier_c3_guarded_recoloring_hosted import rows
@@ -59,6 +59,7 @@ class FrontierC3BlockLocal(unittest.TestCase):
                 from frontier_c3_block_local_constraint_census import _compile
                 z=_compile(e,128,64,T,I,B,tuple(range(51)),200_000_000,5_000_000,400_000_000,100_000_000,180)
                 self.assertEqual(z["assignment"],b["assignment"]);self.assertEqual(z["forbidden"],b["forbidden"])
+                with self.assertRaises(ValueError):local_block(e,v,s,work,128,64,T,I,B)
                 for key,cap in (("census_cap",b["nodes"]+b["scans"]),("event_cap",b["old_events"]+b["anchor_events"]),("work_cap",b["work"]),("search_cap",b["search"])):
                     if cap:self.assertEqual(local_block(e,v,s,work,8,4,S,I,B,**{key:cap-1})["status"],"UNKNOWN")
                 count+=1
@@ -103,6 +104,23 @@ class FrontierC3BlockLocal(unittest.TestCase):
             z=cover_minimum(H)
             self.assertEqual(z["status"],"COMPLETE");self.assertEqual(z["minimum"],12)
             self.assertEqual(cover_minimum(H,max_size=11)["status"],"NO_FEASIBLE")
+            # Compact independent proof: ten disjoint singleton
+            # families plus a three-edge triangle on a disjoint union.
+            packing=((34,63,89,110,156),(8,11,19,23,154),(4,6,113,119,152),
+                     (30,36,44,94,131),(33,109,114,115,147),(22,46,68,148,151),
+                     (45,60,62,70,120),(21,32,35,51,73),(24,128,134,143,145),
+                     (42,47,78,136,153))
+            triangle=((25,26,65,67,138),(26,50,77,98,158),(28,64,75,138,158))
+            groups=tuple((a,) for a in packing)+(triangle,)
+            cert=audit_cover_certificate(d,g["aP"],S,I,W,groups,z["cover"])
+            self.assertEqual(cert["minimum"],12)
+            self.assertEqual(cert["group_bounds"],(1,)*10+(2,))
+            with self.assertRaises(ArithmeticError):
+                audit_cover_certificate(d,g["aP"],S,I,W,groups+(groups[0],),z["cover"])
+            with self.assertRaises(ArithmeticError):
+                audit_cover_certificate(d,g["aP"],S,I,W,groups,z["cover"][:-1])
+            with self.assertRaises(ArithmeticError):
+                audit_cover_certificate(d,g["aP"],S,I,W,groups[:-1]+((triangle[0],),),z["cover"])
             R,T=greedy_block(W,159)
             self.assertEqual(R,(24,44,45,119));self.assertEqual(T,(3,8,10,12,20,22,24,25,31,38,41))
             B=tuple((i,tuple(j for j in range(51) if j!=I[i])) for i in R)
@@ -111,14 +129,21 @@ class FrontierC3BlockLocal(unittest.TestCase):
             self.assertIn(b["status"],("COMPLETE","NO_FEASIBLE"))
             self.assertEqual(b["anchor_motifs"],(23,36242))
             self.assertEqual(b["anchor_events"],362489)
-            b.update(witnesses=W,cover=z,baseline_row=q["row"],greedy_target=T,retained_target=target)
+            self.assertEqual(b["status"],"COMPLETE")
+            self.assertEqual(b["values"],(3,29,3,10))
+            self.assertEqual(b["allowed"],target)
+            self.assertEqual(sum(sum(x) for x in b["final_counts"]),18)
+            # Independently enumerate the final literal witness set,
+            # then measure the next structural lower bound, not a repair.
+            f=baseline_witnesses(c,s,d,g["aP"],S,b["assignment"])
+            self.assertEqual(f["row"],tuple(sum(x) for x in b["final_counts"]))
+            J=tuple(tuple(sorted(set(a+t)-{159})) for a,t,p in f["witnesses"])
+            after=cover_minimum(J)
+            self.assertEqual(after["status"],"COMPLETE");self.assertEqual(after["minimum"],8)
+            b.update(witnesses=W,cover=z,cover_groups=groups,cover_certificate=cert,
+                     baseline_row=q["row"],greedy_target=T,retained_target=target,
+                     final_witnesses=f["witnesses"],final_cover=after)
             record("w33-159",b,S)
-            if b["status"]=="NO_FEASIBLE":
-                # Weaker exact scoped query on same block. No claim of
-                # preservation of initially allowed bins if it succeeds.
-                a=local_block(e,v,s,work,d,g["aP"],S,I,B,target=T,timeout=300)
-                self.assertIn(a["status"],("COMPLETE","NO_FEASIBLE"))
-                record("w33-159-weaker",a,S)
 
 
 if __name__=="__main__":unittest.main()
