@@ -57,12 +57,17 @@ class FrontierC3FactorizedWide(unittest.TestCase):
         S=tuple((p,p+1,l,l+1) for u in (0,4)
                 for p in (u,u+2) for l in (10+u,12+u))+((8,9,18,19),)
         a=P.index((1,3,1,4));b=P.index((3,1,1,4));I=(a,b,a,a)*2
-        B=((0,(b,)),(1,(a,)),(4,(b,)),(5,(a,)))
+        c=P.index((2,2,1,4))
+        # Shared third option creates a genuine binary nogood in each
+        # rectangle. Singleton swap domains alone have no live nogoods.
+        B=tuple((i,tuple(sorted(D))) for i,D in ((0,(b,c)),(1,(a,c)),(4,(b,c)),(5,(a,c))))
         with TemporaryDirectory() as work:
             e=compile_native(work);v=cv(work);s=cs(work)
             q=wide_block(e,v,s,work,20,10,S,I,B)
-            self.assertEqual(q["assignment"],(b,a,a,a)*2)
             self.assertEqual(q["assignment"],direct(S,I,20,B,range(51)))
+            self.assertIsNotNone(q["assignment"])
+            swap=((0,(b,)),(1,(a,)),(4,(b,)),(5,(a,)))
+            self.assertEqual(wide_block(e,v,s,work,20,10,S,I,swap)["assignment"],(b,a,a,a)*2)
             self.assertEqual(q["components"],(3,12))
             for key,cap in (("census_cap",q["nodes"]+q["scans"]),
                             ("event_cap",q["old_events"]+q["anchor_events"]),
@@ -72,9 +77,29 @@ class FrontierC3FactorizedWide(unittest.TestCase):
                     self.assertEqual(wide_block(e,v,s,work,20,10,S,I,B,**{key:cap-1})["status"],"UNKNOWN")
                     self.assertEqual(wide_block(e,v,s,work,20,10,S,I,B,**{key:cap})["assignment"],q["assignment"])
             # Locked one-owner changes are truly infeasible.
-            z=wide_block(e,v,s,work,20,10,S,I,(B[0],B[2]))
+            z=wide_block(e,v,s,work,20,10,S,I,(swap[0],swap[2]))
             self.assertEqual(z["status"],"NO_FEASIBLE")
             self.assertIsNone(z["assignment"])
+
+    def test_six_active_literal_control(self):
+        # Alternating signed cycle: every coordinate occurs twice, on
+        # opposite signs; six all-ones columns yield a literal 3v3.
+        S=tuple((min(i,(i+1)%6),max(i,(i+1)%6),
+                 8+min(i,(i+1)%6),8+max(i,(i+1)%6)) for i in range(6))
+        S+=((6,7,14,15),)
+        rng=random.Random(985)
+        I=next(A for A in (tuple(rng.randrange(1,51) for _ in range(6)) for _ in range(100))
+               if dense(S,A,16))
+        one=P.index((1,1,1,1))
+        self.assertNotIn(one,I)
+        B=tuple((i,tuple(sorted((one,next(p for p in range(1,51) if p!=v))))) for i,v in enumerate(I))
+        self.assertFalse(dense(S,(one,)*6,16))
+        with TemporaryDirectory() as work:
+            e=compile_native(work);v=cv(work);s=cs(work)
+            q=wide_block(e,v,s,work,16,8,S,I,B,target=())
+            self.assertEqual(q["assignment"],direct(S,I,16,B,()))
+            self.assertGreaterEqual(q["arity_counts"][6],1)
+            self.assertEqual(q["components"],(63,))
 
     def test_wide_literal_and_cross_word(self):
         rng=random.Random(984)
