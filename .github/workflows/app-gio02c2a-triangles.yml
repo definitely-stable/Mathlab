@@ -1,0 +1,45 @@
+name: app-gio02c2a-triangles
+
+on:
+  pull_request:
+    paths:
+      - 'research/app_gio02c2a_*.py'
+      - 'research/test_app_gio02c2a_triangles.py'
+      - 'docs/research/APP-GIO-02C2A-TRIANGLE-CONTRACT.md'
+      - '.github/workflows/app-gio02c2a-triangles.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-gio02c2a-triangles-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  external-contract-and-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install hash-pinned external research comparator
+        run: |
+          printf '%s\n' 'networkx==3.6.1 --hash=sha256:d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762' > /tmp/app-gio02c2a-requirements.txt
+          python -m pip install --require-hashes --only-binary=:all: --no-deps -r /tmp/app-gio02c2a-requirements.txt
+          python -c "import networkx as nx; assert nx.__version__ == '3.6.1'; print(nx.__version__)"
+      - name: All APP-GIO tests and external triangle oracle
+        run: python -m unittest discover -s research -p 'test_app_gio*.py' -v
+      - name: Matched three-way graph replay and explicit refusal control
+        run: |
+          python research/app_gio02c2a_benchmark.py > app-gio02c2a-report.json
+          python -c "import json; d=json.load(open('app-gio02c2a-report.json')); print(json.dumps({k:v['summary'] for k,v in d['cases'].items()}, indent=2)); print(json.dumps(d['refusal_control']['records']['mathlab'][-1],indent=2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-gio02c2a-triangle-replay
+          path: app-gio02c2a-report.json
+          if-no-files-found: error
