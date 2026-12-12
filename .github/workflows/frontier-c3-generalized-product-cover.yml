@@ -1,0 +1,29 @@
+name: frontier-c3-generalized-product-cover
+on:
+  pull_request:
+    paths:
+      - 'research/frontier_c3_generalized_product*.py'
+      - 'research/test_frontier_c3_generalized_product_cover.py'
+      - 'docs/research/catalog/FRONTIER-2026-C3-GENERALIZED-PRODUCT-COVER.md'
+      - '.github/workflows/frontier-c3-generalized-product-cover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  product:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - run: python -m unittest discover -s research -p 'test_frontier_c3_generalized_product_cover.py' -v
+        env:
+          FRONTIER_GENERALIZED_PRODUCT_LP: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-c3-generalized-product-cover
+          path: frontier-output/generalized-product/*.json
+          if-no-files-found: error
