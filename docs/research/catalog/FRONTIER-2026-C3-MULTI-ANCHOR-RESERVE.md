@@ -49,15 +49,31 @@ allowed values are jointly allowed.
 
 ## Maximum Cartesian safe rectangle
 
-Let R_p be bitmask of compatible q. For any nonempty safe rectangle
-L x D, replace D by intersection of R_p over p in L, then L by
-all rows containing that intersection. Area cannot decrease.
-Enumerate closure of all nonempty row intersections, dedup masks,
-evaluate closed rectangles. Exact max area, tie larger min side then
-lexicographic domains; Pareto frontier of side cardinalities.
-Exponential worst case, bounded cap returns UNKNOWN, no partial
-optimum. This is a fixed finite two-anchor reserve, not a simultaneous
-multi-anchor theorem or ASET asymptotic bound.
+The initial intersection-closure implementation was exact but
+hit its cap on W32 (first specialist 48955068090: 3/4 tests).
+Replace it with independent-set DP on the bipartite graph of
+incompatibility after deleting rows/columns without any compatible
+cell (irrelevant to positive-area rectangles). For each induced
+subgraph (L,R), store for each selected left cardinality a the
+maximum possible right cardinality b and lexicographically least
+pair of masks attaining (a,b). If no conflict edges, retain every
+left cardinality with all available right vertices. Otherwise if
+disconnected, convolve component tables, retaining best b for each
+sum of a; no cross-conflict. If connected, choose maximum-degree
+vertex, exhaust exclude and include branches; include removes all
+neighbors and adds vertex to child's table. Memoize exact masks.
+This proves by induction that each retained cardinality optimum
+is exact. At equal (a,b), lex least masks preserved under union of
+disjoint components, since sizes are equal and first differing
+vertex determines order. Optimize area, tie larger min side then
+lex domains; Pareto frontier from nondominated cardinality pairs.
+Budget charges cache-miss states and table insert attempts; cap
+returns UNKNOWN, no claimed optimum. Exponential worst case.
+Initial local independent direct radix5 subset sum intersections
+with overlap subtraction reproduced all counts without projection:
+W32 [0,28,0,0,0,60,4,125],1336 compatible, max area494 (19x26);
+W33 [0,23,0,0,0,42,0,15],1502 compatible, max943 (23x41).
+No universal palette theorem.
 
 ## Qualification
 

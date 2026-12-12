@@ -103,36 +103,71 @@ def matrix(C):
 
 
 def rectangle(rows,cap=1_000_000,width=51):
-    """Exact max-area nonempty biclique via closure of row intersections.
-    Deterministic tie break (larger min side, then lex smaller domains).
-    No optimality claim on cap refusal.
-    """
+    """Exact cardinality frontier of independent sets of incompatibility graph."""
+    from functools import lru_cache
     rows=tuple(rows)
     if (type(width) is not int or not 1<=width<=51 or not 1<=len(rows)<=51
             or any(type(m) is not int or not 0<=m<1<<width for m in rows)
             or type(cap) is not int or not 0<=cap<=1_000_000):raise ValueError("rectangle domain")
-    # Start with empty intersection (all columns); derive all nonempty
-    # intersections, merging equal masks. Charge before each AND.
-    masks={(1<<width)-1};work=0
-    for row in sorted(set(rows)):
-        for m in tuple(sorted(masks)):
-            if work>=cap:return dict(status="UNKNOWN",area=None,left=None,right=None)
-            work+=1
-            q=m&row
-            if q:masks.add(q)
-    best=(0,0,(),());pareto=set()
-    for m in masks:
-        if work>=cap:return dict(status="UNKNOWN",area=None,left=None,right=None)
+    L=sum(1<<i for i,m in enumerate(rows) if m)
+    R=0
+    for m in rows:R|=m
+    adj=tuple(R&~m for m in rows)
+    rev=tuple(sum(1<<i for i,m in enumerate(adj) if m&(1<<j)) for j in range(width))
+    work=states=splits=0
+    class Limit(Exception):pass
+    def tick():
+        nonlocal work
+        if work==cap:raise Limit()
         work+=1
-        L=tuple(i for i,row in enumerate(rows) if row&m==m)
-        if not L:continue
-        R=tuple(i for i in range(width) if m&(1<<i))
-        a=len(L)*len(R);b=min(len(L),len(R));pareto.add((len(L),len(R)))
-        if (a,b)>best[:2] or ((a,b)==best[:2] and (L,R)<best[2:]):best=(a,b,L,R)
+    def bits(m):
+        while m:
+            b=m&-m;yield b.bit_length()-1;m^=b
+    def dom(m):return tuple(bits(m))
+    def put(out,l,r):
+        tick();a=l.bit_count();b=r.bit_count();old=out.get(a)
+        if old is None or b>old[0] or (b==old[0] and (dom(l),dom(r))<(dom(old[1]),dom(old[2]))):out[a]=(b,l,r)
+    @lru_cache(None)
+    def solve(l,r):
+        nonlocal states,splits
+        tick();states+=1
+        if not any(adj[i]&r for i in bits(l)):
+            out={};a=0;put(out,a,r)
+            for i in bits(l):a|=1<<i;put(out,a,r)
+            return out
+        i=next(i for i in bits(l) if adj[i]&r);u=1<<i;v=0
+        while True:
+            w=v
+            for i in bits(u):w|=adj[i]&r
+            z=u
+            for j in bits(w):z|=rev[j]&l
+            if (z,w)==(u,v):break
+            u,v=z,w
+        if u!=l or v!=r:
+            splits+=1;out={}
+            for _,a,b in solve(u,v).values():
+                for _,c,d in solve(l^u,r^v).values():put(out,a|c,b|d)
+            return out
+        side,i=max(((s,i) for s,m in ((0,l),(1,r)) for i in bits(m)),
+                   key=lambda z:((adj[z[1]]&r if z[0]==0 else rev[z[1]]&l).bit_count(),-z[0],-z[1]))
+        bit=1<<i;out={}
+        if side==0:
+            for _,a,b in solve(l^bit,r).values():put(out,a,b)
+            for _,a,b in solve(l^bit,r&~adj[i]).values():put(out,a|bit,b)
+        else:
+            for _,a,b in solve(l,r^bit).values():put(out,a,b)
+            for _,a,b in solve(l&~rev[i],r^bit).values():put(out,a,b|bit)
+        return out
+    try:out=solve(L,R)
+    except Limit:return dict(status="UNKNOWN",area=None,left=None,right=None)
+    best=(0,0,(),());pareto=set()
+    for a,(b,l,r) in out.items():
+        if not a or not b:continue
+        p=(a*b,min(a,b),dom(l),dom(r));pareto.add((a,b))
+        if p[:2]>best[:2] or (p[:2]==best[:2] and p[2:]<best[2:]):best=p
     front=tuple(sorted((a,b) for a,b in pareto if not any(c>=a and d>=b and (c,d)!=(a,b) for c,d in pareto)))
     return dict(status="COMPLETE",area=best[0],left=best[2],right=best[3],
-                frontier=front,intersections=len(masks),work=work)
-
+                frontier=front,states=states,splits=splits,work=work)
 
 def sequential(exe,dim,S,I,C,budget=2_000_000_000,timeout=180):
     """Independent sequential insertion comparison on every admissible x row."""

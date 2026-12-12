@@ -34,8 +34,13 @@ class FrontierC3MultiAnchor(unittest.TestCase):
             for l in range(1,8):
                 for r in range(1,8):
                     if all(rows[i]&r==r for i in range(3) if l&(1<<i)):
-                        feasible.append((l.bit_count()*r.bit_count(),min(l.bit_count(),r.bit_count())))
-            self.assertEqual((q["area"],min(len(q["left"]),len(q["right"]))),max(feasible,default=(0,0)))
+                        L=tuple(i for i in range(3) if l&(1<<i));R=tuple(i for i in range(3) if r&(1<<i))
+                        feasible.append((L,R))
+            best=min(feasible,key=lambda x:(-len(x[0])*len(x[1]),-min(map(len,x)),x),default=((),()))
+            self.assertEqual((q["left"],q["right"]),best)
+            self.assertEqual(q["area"],len(best[0])*len(best[1]))
+            f={tuple(map(len,x)) for x in feasible}
+            self.assertEqual(q["frontier"],tuple(sorted((a,b) for a,b in f if not any(c>=a and d>=b and (c,d)!=(a,b) for c,d in f))))
             if q["area"]:
                 self.assertEqual(rectangle(rows,width=3,cap=q["work"]),q)
                 self.assertEqual(rectangle(rows,width=3,cap=q["work"]-1)["status"],"UNKNOWN")
@@ -89,6 +94,13 @@ class FrontierC3MultiAnchor(unittest.TestCase):
                 self.assertGreater(q["rectangle"]["area"],0)
                 if name!="w38-425":
                     self.assertIsNotNone(q["projected"])
+                    # Independent local radix5 subset intersections, with
+                    # literal overlap extension subtraction, not projection.
+                    expected={"w32-43":([0,28,0,0,0,60,4,125],1336,494,(19,26)),
+                              "w33-158":([0,23,0,0,0,42,0,15],1502,943,(23,41))}[name]
+                    self.assertEqual(list(map(sum,q["counts"])),expected[0])
+                    self.assertEqual(q["allowed"],expected[1]);self.assertEqual(q["rectangle"]["area"],expected[2])
+                    self.assertEqual((len(q["rectangle"]["left"]),len(q["rectangle"]["right"])),expected[3])
                 record(name,q)
 
 
