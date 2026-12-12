@@ -1,0 +1,27 @@
+name: gio002-coefficient-entropy
+on:
+  pull_request:
+    paths:
+      - 'research/gio_coefficient_entropy.py'
+      - 'research/test_gio_coefficient_entropy.py'
+      - 'docs/research/GIO-002-COEFFICIENT-ENTROPY.md'
+      - '.github/workflows/gio002-coefficient-entropy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  entropy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research -p 'test_gio_coefficient_entropy.py' -v
+      - run: python research/gio_coefficient_entropy.py --out gio-coefficient-entropy.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio002-coefficient-entropy-certificate
+          path: gio-coefficient-entropy.json
+          retention-days: 90
