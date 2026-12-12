@@ -104,6 +104,11 @@ class ComponentCountDelta(FactorizedCountDelta):
         # _coords now maps coordinate to SET of distinct support keys.
         # Parent validation/normalization and snapshot are reused, not apply.
 
+    # Private extension points; the default strategy and meter are unchanged.
+    _counter_fields = ("postings", "vectors")
+    _work_type = ComponentWork
+    _count_vectors = staticmethod(_weighted_vectors)
+
     def apply(self, edits, budget=ComponentBudget()):
         if not isinstance(budget, ComponentBudget):
             raise ValueError("ComponentBudget required")
@@ -124,7 +129,7 @@ class ComponentCountDelta(FactorizedCountDelta):
             if final[g] and g not in self._groups:
                 for c in g:
                     overlay.setdefault(c,set()).add(g)
-        used = dict(postings=0,vectors=0)
+        used = dict.fromkeys(self._counter_fields, 0)
         old_map, new_map = {}, {}
         pairs = {}
 
@@ -134,7 +139,7 @@ class ComponentCountDelta(FactorizedCountDelta):
             used[key] += 1
 
         def work():
-            return ComponentWork(len(changed),len(set(old_map.values())),
+            return self._work_type(len(changed),len(set(old_map.values())),
                                  len(set(new_map.values())),len(pairs),**used)
 
         def amount(g,new):
@@ -192,7 +197,7 @@ class ComponentCountDelta(FactorizedCountDelta):
                     (True,new_map,arrivals,new_totals)):
                 for comp in sorted(set(mapping.values())):
                     cells = [(g,g,amount(g,new),amount(g,new)-delta[g]) for g in comp]
-                    counts = _weighted_vectors(cells,self.sizes,tick)
+                    counts = self._count_vectors(cells,self.sizes,tick)
                     for k,n in counts.items():
                         totals[k] += n
 
@@ -206,7 +211,7 @@ class ComponentCountDelta(FactorizedCountDelta):
                     n = self._groups[g]-departures[g]
                     if n:
                         cells.append((g,g,n,n))
-                counts = _weighted_vectors(cells,self.sizes,tick,common=True)
+                counts = self._count_vectors(cells,self.sizes,tick,common=True)
                 for k,n in counts.items():
                     common[k] += n
         except _Refuse as exc:
