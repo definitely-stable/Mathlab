@@ -2,13 +2,11 @@
 import gc
 import hashlib
 import json
-import math
 import platform
-import statistics
 import time
 import tracemalloc
 from collections import Counter, defaultdict
-from math import comb, prod
+from math import comb
 
 from app_gio02b1_factorized import CountRow
 from app_gio02b2_components import ComponentCountDelta
@@ -59,7 +57,7 @@ def block_count(block, k, joint):
     items=list(block.items())
     answer=0
 
-    def visit(i,left,old,new,weight):
+    def visit(recurse,i,left,old,new,weight):
         nonlocal answer
         if not left:
             if predicate(old) and (not joint or predicate(new)):
@@ -69,9 +67,9 @@ def block_count(block, k, joint):
             return
         (g,h),n=items[i]
         for x in range(min(n,left)+1):
-            visit(i+1,left-x,old+[g]*x,new+[h]*x,weight*comb(n,x))
+            recurse(recurse,i+1,left-x,old+[g]*x,new+[h]*x,weight*comb(n,x))
 
-    visit(0,k,[],[],1)
+    visit(visit,0,k,[],[],1)
     return answer
 
 
