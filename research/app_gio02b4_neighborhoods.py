@@ -80,6 +80,27 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
             cells.append((g,g,n,u if g==anchor else n))
         return self._count_vectors(cells,self.sizes,tick)
 
+    def _discover_ball(self, seed, radius, neighbors, tick, admit):
+        seen={seed}
+        queue=deque([(seed,0)])
+        admit()
+        scanned=set()
+        while queue:
+            g,depth=queue.popleft()
+            if depth==radius:
+                continue
+            for c in g:
+                if c in scanned:
+                    continue
+                scanned.add(c)
+                tick("probes")
+                for h in neighbors(c):
+                    if h not in seen:
+                        admit()
+                        seen.add(h)
+                        queue.append((h,depth+1))
+        return frozenset(seen)
+
     def apply(self, edits, budget=NeighborhoodBudget()):
         if not isinstance(budget,NeighborhoodBudget):
             raise ValueError("NeighborhoodBudget required")
@@ -132,34 +153,18 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
             cache=new_balls if new else old_balls
             if seed in cache:
                 return cache[seed]
-            seen=set()
-            queue=deque()
+            admitted=0
 
-            def admit(g,depth):
-                nonlocal peak
-                if len(seen)>=budget.ball_types:
+            def admit():
+                nonlocal admitted,peak
+                if admitted>=budget.ball_types:
                     raise _Refuse("UNKNOWN","ball_types")
                 tick("types")
-                seen.add(g)
-                queue.append((g,depth))
-                peak=max(peak,len(seen))
+                admitted+=1
+                peak=max(peak,admitted)
 
-            admit(seed,0)
-            scanned=set()
-            while queue:
-                g,depth=queue.popleft()
-                if depth==radius:
-                    continue
-                # FIFO first scan of each coordinate is at minimum depth.
-                for c in g:
-                    if c in scanned:
-                        continue
-                    scanned.add(c)
-                    tick("probes")
-                    for h in neighbors(c,new):
-                        if h not in seen:
-                            admit(h,depth+1)
-            cache[seed]=frozenset(seen)
+            cache[seed]=self._discover_ball(
+                seed,radius,lambda c:neighbors(c,new),tick,admit)
             return cache[seed]
 
         def add(dst,src):
