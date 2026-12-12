@@ -61,3 +61,32 @@ dependency-free greedy proposals, specialized CI pinned LP mode.
 Record full certificates and raw bounds even if no improvement.
 No new W38 growth, general ASET bound, independent scientific
 acceptance, merge, or universal polynomial complexity claim.
+
+## First qualification and acceptance lock
+
+First HEAD e629f4c7a90f85a6992c7bf474078995e8ff94be, specialist run48971793799/job150624049209
+SUCCESS 3/3 in61.239s; INDEX SUCCESS. Original artifact16615328759,
+SHA256 e98aea99e9d68c4deff6410d2a700cb8e2048783f8a7a5fab022c4020638efcf.
+Local independent set-based residual reduction and full integer
+3D lattice checks reproduced every node and all cuts; embedded
+prior certificates identical to original #928 ZIP objects.
+
+* W32: [3042,4563] -> [3042,3432], root4186, 81 nodes /41 leaves,
+  258 forced deletions,1006 cuts,68419 coefficients,20711 cycle rows
+  (629 triangles,10359 pentagons,9723 heptagons across nodes).
+* W33: [5060,5775] -> EXACT5060 (11x20x23), root5720,63 nodes /
+  32 leaves,182 forced deletions,709 cuts,23162 coefficients,1870
+  cycle rows (70 triangles,300 pentagons,1500 heptagons). Every leaf
+  upper <=5060; six leaves upper5060. No claim of unique optimum.
+* W38: EXACT41230 via independently validated inherited certificate;
+  root already closed, no new LP calls or new proof of tensor.
+
+Full original root pair graphs have respectively 15/5/0 triangle
+supports and 221/51/0 pentagon supports. Cycle counts in proof are
+across node states, not distinct original cycles. Independent local
+check verified CRC, graph identity, prior proof, all145 new nodes,
+74 leaves,1715 cuts,91581 numerators,22581 cycle rows,440 forced
+deletions. New specialist regressions require W32 upper<=3432 and
+W33 exact5060, W38 exact41230. Preserve prior checks and enforce
+recorded node/cycle/path caps. Path work is generator telemetry,
+not a mathematical premise or independent replay of discovery.

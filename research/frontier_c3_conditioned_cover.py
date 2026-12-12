@@ -17,7 +17,8 @@ def odd_cycles(R,cycle_cap=256,path_cap=50000):
 
     Missing cycles only weaken a relaxation; every emitted cycle is checked.
     """
-    if not 0<=cycle_cap<=MAX_CYCLES or not 0<=path_cap<=50000:raise ValueError("cycle cap")
+    if (type(cycle_cap) is not int or not 0<=cycle_cap<=MAX_CYCLES or
+            type(path_cap) is not int or not 0<=path_cap<=50000):raise ValueError("cycle cap")
     adj=[0]*153
     for e in R:
         if e.bit_count()==2:
@@ -45,7 +46,9 @@ def odd_cycles(R,cycle_cap=256,path_cap=50000):
 def conditioned(C,incumbent,prior=None,node_cap=81,proposer="lp",
                 attempts=300,cycle_cap=256,path_cap=50000):
     if (type(node_cap) is not int or not 1<=node_cap<=MAX_NODES or
-            proposer not in ("lp","greedy") or type(attempts) is not int or not 0<=attempts<=1500):
+            proposer not in ("lp","greedy") or type(attempts) is not int or not 0<=attempts<=1500 or
+            type(cycle_cap) is not int or not 0<=cycle_cap<=MAX_CYCLES or
+            type(path_cap) is not int or not 0<=path_cap<=50000):
         raise ValueError("conditioned envelope")
     D,E,compatible=graph(C);A=domain_mask(D);em=tuple(map(mask,E))
     global_cap=compatible;root_cuts={}
@@ -150,5 +153,6 @@ def conditioned(C,incumbent,prior=None,node_cap=81,proposer="lp",
     out=dict(status="COMPLETE" if lower==upper else "BOUNDED",graph_sha256=graph_id(D,E),scale=SCALE,
              prior=prior,domains=tuple(tuple(v%51 for v in bits(M) if v//51==i) for i in range(3)),
              lower=lower,upper=upper,root_upper=nodes[0]["upper"],nodes=nodes,
-             node_cap=node_cap,proposer=proposer,lp_queries=queries,path_work=path_work)
+             node_cap=node_cap,cycle_cap=cycle_cap,path_cap=path_cap,
+             proposer=proposer,lp_queries=queries,path_work=path_work)
     audit(C,out);return out

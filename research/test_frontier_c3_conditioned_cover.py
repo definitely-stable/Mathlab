@@ -57,12 +57,15 @@ class FrontierC3ConditionedCover(unittest.TestCase):
                 if z["nodes"][0]["branch"] is not None:branch=(C,z)
         self.assertIsNotNone(branch)
         C,z=branch
-        for change in ("child","keep","upper","cycle"):
+        for change in ("child","keep","upper","cycle","swap","node_cap","path_work"):
             q=deepcopy(z)
             if change=="child":q["nodes"][0]["children"]=q["nodes"][0]["children"][:1]
             elif change=="keep":q["nodes"][1]["keep"]=()
             elif change=="upper":q["upper"]-=1
-            else:q["nodes"][0]["cycles"]=((0,1,51),)
+            elif change=="cycle":q["nodes"][0]["cycles"]=((0,1,51),)
+            elif change=="swap":q["nodes"][0]["children"]=tuple(reversed(q["nodes"][0]["children"]))
+            elif change=="node_cap":q["node_cap"]=1
+            else:q["path_work"]=len(q["nodes"])*q["path_cap"]+1
             with self.assertRaises(ArithmeticError):audit(C,q)
 
     def test_genuine(self):
@@ -109,7 +112,11 @@ class FrontierC3ConditionedCover(unittest.TestCase):
                 self.assertEqual(a["status"],"VALID")
                 if lp:
                     self.assertLessEqual(z["upper"],hi)
-                    if name=="w38-425":self.assertEqual(z["status"],"COMPLETE")
+                    if name=="w32-42":
+                        self.assertLessEqual(z["upper"],3432)
+                    elif name=="w33-157":
+                        self.assertEqual((z["status"],z["lower"],z["upper"]),("COMPLETE",5060,5060))
+                    else:self.assertEqual((z["status"],z["lower"],z["upper"]),("COMPLETE",41230,41230))
                 (out/(name+".json")).write_text(json.dumps(dict(parent=q,certificate=z,audit=a),
                           sort_keys=True,separators=(",",":"))+"\n")
                 print("CONDITIONED",name,json.dumps(a|{"status_box":z["status"],"domains":z["domains"],

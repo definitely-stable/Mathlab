@@ -71,7 +71,11 @@ def audit(C,cert):
     M=domain_mask(cert["domains"])
     need(not M&~A and not any(e&M==e for e in em))
     lower=prod(sizes(M));need(cert["lower"]==lower)
-    nodes=cert["nodes"];need(1<=len(nodes)<=MAX_NODES)
+    nodes=cert["nodes"];node_cap=cert["node_cap"];cycle_cap=cert["cycle_cap"];path_cap=cert["path_cap"]
+    need(type(node_cap) is int and 1<=len(nodes)<=node_cap<=MAX_NODES and
+         type(cycle_cap) is int and 0<=cycle_cap<=MAX_CYCLES and
+         type(path_cap) is int and 0<=path_cap<=50000)
+    need(type(cert["path_work"]) is int and 0<=cert["path_work"]<=len(nodes)*path_cap)
     seen=set();leaves=[];cuts=coefficients=cycles=forced=conflicts=splits=0
     def visit(i,K,X,anc):
         nonlocal cuts,coefficients,cycles,forced,conflicts,splits
@@ -86,6 +90,7 @@ def audit(C,cert):
                  n["upper"]==0 and branch is None and not children)
             leaves.append(0);return
         need(n["conflict"] is False and len(n["cuts"])<=MAX_CUTS)
+        need(len(n["cycles"])<=cycle_cap)
         rows=local_rows(R,n["cycles"]);cycles+=len(n["cycles"])
         # Rows contain only unassigned vertices. Kept vertices may not
         # be charged in additional deletion packing.
