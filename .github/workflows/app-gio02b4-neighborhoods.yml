@@ -1,0 +1,40 @@
+name: app-gio02b4-neighborhoods
+
+on:
+  pull_request:
+    paths:
+      - 'research/app_gio02b4_*.py'
+      - 'research/test_app_gio02b4_neighborhoods.py'
+      - 'docs/research/APP-GIO-02B4-LOCAL-NEIGHBORHOODS.md'
+      - '.github/workflows/app-gio02b4-neighborhoods.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-gio02b4-neighborhoods-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  neighborhood-oracle-and-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: All APP-GIO tests and exact neighborhood oracle
+        run: python -m unittest discover -s research -p 'test_app_gio*.py' -v
+      - name: Frozen replay and long chain locality
+        run: |
+          python research/app_gio02b4_benchmark.py > app-gio02b4-report.json
+          python -c "import json; d=json.load(open('app-gio02b4-report.json')); print(json.dumps({k:v['summary'] for k,v in d['cases'].items()}, indent=2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-gio02b4-neighborhood-replay
+          path: app-gio02b4-report.json
+          if-no-files-found: error
