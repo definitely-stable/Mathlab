@@ -97,6 +97,12 @@ def verify_case(case):
     parsed = parse_graph(n, available, edges)
     require(case["graph_sha256"] == graph_hash(n, available, edges), "graph identity")
     verify_profile(parsed, case["codegrees"])
+    kinds = Counter(kind for _, kind in parsed)
+    require(case["D6"] == kinds["D6"] and case["produced_BBo"] == kinds["BBo_produced"], "false class counts")
+    # Independent pairwise bitset intersection, not the producer posting lists.
+    masks = [sum(1 << i for i in ids) for ids, _ in parsed]
+    overlap = Counter((a & b).bit_count() for a, b in combinations(masks, 2))
+    require(case["pair_intersection_histogram"] == {str(j): overlap[j] for j in range(7)}, "false pair intersection histogram")
     lo, hi = verify_pair(n, parsed, case["unweighted"], False)
     wlo, whi = verify_pair(n, parsed, case["weighted"], True)
     packing = case["greedy_packing"]
