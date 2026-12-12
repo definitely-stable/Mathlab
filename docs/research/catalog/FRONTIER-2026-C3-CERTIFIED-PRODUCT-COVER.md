@@ -51,7 +51,11 @@ Root all primitive nonzero weight triples in [0,4]^3 (91 primitive directions); 
 and perturb/reinsert lower proposal up to1500 attempts; safe check.
 No solver timing or deterministic equality across solver releases
 claimed. Specialist pins NumPy/SciPy; full standard-library checker
-works offline. No dependency added to parent or runtime library.
+works offline. No dependency added to parent or runtime library. Full Research
+runs all tests including genuine tensors with standard-library greedy
+packing and audit; the specialist explicitly sets FRONTIER_PRODUCT_COVER_LP=1
+and requires strengthened LP-derived bounds, so no numerical dependency
+or test skip in the inherited foundation shard.
 Caps explicit proposal attempts, weights, proof nodes; no claim of
 wallclock bound or LP internal operation count. No full Pareto claim.
 
