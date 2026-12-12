@@ -44,6 +44,12 @@ class FractionalTests(unittest.TestCase):
             x=copy.deepcopy(c);x[field]=value
             with self.assertRaises(ValueError):
                 verify_case(x)
+        x=copy.deepcopy(c);x["pair_intersection_histogram"]["0"]=99
+        with self.assertRaises(ValueError):
+            verify_case(x)
+        x=copy.deepcopy(c);x["D6"]=99
+        with self.assertRaises(ValueError):
+            verify_case(x)
         x=copy.deepcopy(c);x["codegrees"]["2"]["max_codegree"]=9
         with self.assertRaises(ValueError):
             verify_case(x)
