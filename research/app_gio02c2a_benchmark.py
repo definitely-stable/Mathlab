@@ -10,6 +10,7 @@ import time
 import tracemalloc
 
 from app_gio02c2a_triangles import MathlabTriangles,LocalTriangles,NetworkXTriangles
+from app_gio02b1_factorized import CountRow
 
 
 PIN="3.6.1"
@@ -86,23 +87,25 @@ def replay(cls,setup,trace):
                 digest=row_digest(rows))
 
 
-def timed(cls,setup,trace,memory=False):
+def timed(cls,setup,trace,expected,memory=False):
+    # Expected rows are prepared before the measured run.
+    expected=tuple((CountRow(**row),) for row in expected)
     gc.collect()
     if memory:
         tracemalloc.start()
     try:
         start=time.perf_counter_ns()
         engine=cls()
-        for edits in setup:
+        for i,edits in enumerate(setup):
             r=engine.apply(edits)
-            assert r.status=="COMPLETE",r
+            assert r.status=="COMPLETE" and r.rows==expected[i],r
         setup_ns=time.perf_counter_ns()-start
         durations=[]
-        for edits in trace:
+        for i,edits in enumerate(trace,len(setup)):
             start=time.perf_counter_ns()
             r=engine.apply(edits)
             durations.append(time.perf_counter_ns()-start)
-            assert r.status=="COMPLETE",r
+            assert r.status=="COMPLETE" and r.rows==expected[i],r
         # Diagnostic snapshot outside both timing and memory measurement.
         peak=tracemalloc.get_traced_memory()[1] if memory else None
         if memory:
@@ -182,8 +185,8 @@ def report():
         for rep in range(3):
             order=labels[rep:]+labels[:rep]
             for label in order:
-                rows[label].append(timed(METHODS[label],setup,trace))
-        memory={label:timed(cls,setup,trace,True) for label,cls in METHODS.items()}
+                rows[label].append(timed(METHODS[label],setup,trace,reference["rows"]))
+        memory={label:timed(cls,setup,trace,reference["rows"],True) for label,cls in METHODS.items()}
         for run in [r for rs in rows.values() for r in rs]+list(memory.values()):
             assert run["final_total"]==reference["final_total"]
             assert run["final_edge_count"]==len(reference["final_edges"])
