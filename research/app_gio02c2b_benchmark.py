@@ -77,6 +77,13 @@ def replay(cls,setup,trace,expected=None):
                 final_total=total,digest=row_digest(rows),complete=not stopped)
 
 
+def proc_memory():
+    with open("/proc/self/status",encoding="utf-8") as file:
+        fields={line.split(":",1)[0]:line.split()[1]
+                for line in file if line.startswith(("VmHWM:","VmRSS:"))}
+    return {key:int(value) for key,value in fields.items()}
+
+
 def rss_child(label,name):
     """Absolute fresh Linux process high-water mark, includes imports/setup.
 
@@ -87,13 +94,16 @@ def rss_child(label,name):
     expected=tuple((CountRow(**row),) for row in json.load(sys.stdin))
     setup,trace=next((s,t) for n,s,t in cases() if n==name)
     gc.collect()
-    initial=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    initial=proc_memory()
     engine=METHODS[label]()
     for i,edits in enumerate(setup+trace):
         r=engine.apply(edits)
         assert r.status=="COMPLETE" and r.rows==expected[i]
-    peak=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    print(json.dumps(dict(initial_maxrss_kib=initial,peak_rss_kib=peak,
+    final=proc_memory()
+    print(json.dumps(dict(initial_rss_kib=initial["VmRSS"],
+                          initial_hwm_kib=initial["VmHWM"],
+                          peak_rss_kib=final["VmHWM"],final_rss_kib=final["VmRSS"],
+                          ru_maxrss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                           transactions=len(expected),final_total=r.rows[0].after)))
 
 
