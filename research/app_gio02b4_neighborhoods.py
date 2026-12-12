@@ -51,6 +51,11 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
     neighborhood or work cap is a refusal, not an out-of-model verdict.
     Supports remain bounded-rank, IDs distinct, single-writer in-memory.
     """
+    _counter_fields = ("postings","vectors","branches","cells",
+                       "coefficients","types","probes")
+    _work_type = NeighborhoodWork
+    _count_vectors = staticmethod(_sparse_vectors)
+
     def apply(self, edits, budget=NeighborhoodBudget()):
         if not isinstance(budget,NeighborhoodBudget):
             raise ValueError("NeighborhoodBudget required")
@@ -71,8 +76,7 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
             if final[g] and g not in self._groups:
                 for c in g:
                     overlay.setdefault(c,set()).add(g)
-        used=dict.fromkeys(("postings","vectors","branches","cells",
-                            "coefficients","types","probes"),0)
+        used=dict.fromkeys(self._counter_fields,0)
         old_balls,new_balls={},{}
         peak=anchors=0
         radius=max(self.sizes)-1
@@ -83,7 +87,7 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
             used[key]+=1
 
         def work():
-            return NeighborhoodWork(len(changed),len(old_balls),len(new_balls),
+            return self._work_type(len(changed),len(old_balls),len(new_balls),
                                     anchors,peak,**used)
 
         def amount(g,new):
@@ -156,7 +160,7 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
                         if g<anchor:
                             n=u
                         cells.append((g,g,n,u if g==anchor else n))
-                    add(total,_sparse_vectors(cells,self.sizes,tick))
+                    add(total,self._count_vectors(cells,self.sizes,tick))
 
             ordered_moves=sorted(moves.items())
             for j,((g,h),n) in enumerate(ordered_moves):
@@ -177,7 +181,7 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
                     (p,q),m=ordered_moves[i]
                     if p in left and q in right:
                         cells.append((p,q,m,0 if i==j else m))
-                add(common,_sparse_vectors(cells,self.sizes,tick,common=True))
+                add(common,self._count_vectors(cells,self.sizes,tick,common=True))
         except _Refuse as exc:
             return NeighborhoodResult(exc.args[0],None,work(),exc.args[1])
 
