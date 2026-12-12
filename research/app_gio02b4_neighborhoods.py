@@ -56,6 +56,30 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
     _work_type = NeighborhoodWork
     _count_vectors = staticmethod(_sparse_vectors)
 
+    # Private storage and one-view strategy hooks. Defaults preserve the
+    # original set representation and the original work ledger.
+    def _posting_members(self, c):
+        return self._coords.get(c, ())
+
+    def _posting_add(self, c, g):
+        self._coords.setdefault(c,set()).add(g)
+
+    def _posting_remove(self, c, g):
+        self._coords[c].remove(g)
+        if not self._coords[c]:
+            del self._coords[c]
+
+    def _one_view(self, members, anchor, amount, delta, new, tick):
+        cells=[]
+        for g in sorted(members):
+            tick("cells")
+            n=amount(g,new)
+            u=n-delta[g]
+            if g<anchor:
+                n=u
+            cells.append((g,g,n,u if g==anchor else n))
+        return self._count_vectors(cells,self.sizes,tick)
+
     def apply(self, edits, budget=NeighborhoodBudget()):
         if not isinstance(budget,NeighborhoodBudget):
             raise ValueError("NeighborhoodBudget required")
@@ -94,7 +118,7 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
             return final.get(g,self._groups.get(g,0)) if new else self._groups.get(g,0)
 
         def neighbors(c,new):
-            for g in self._coords.get(c,()):
+            for g in self._posting_members(c):
                 tick("postings")
                 if amount(g,new):
                     yield g
@@ -152,15 +176,8 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
                 # not least occupied type. Earlier types may still contain
                 # unchanged IDs; later types are unrestricted.
                 for anchor in sorted(delta):
-                    cells=[]
-                    for g in sorted(ball(anchor,new)):
-                        tick("cells")
-                        n=amount(g,new)
-                        u=n-delta[g]
-                        if g<anchor:
-                            n=u
-                        cells.append((g,g,n,u if g==anchor else n))
-                    add(total,self._count_vectors(cells,self.sizes,tick))
+                    add(total,self._one_view(ball(anchor,new),anchor,
+                                             amount,delta,new,tick))
 
             ordered_moves=sorted(moves.items())
             for j,((g,h),n) in enumerate(ordered_moves):
@@ -197,15 +214,13 @@ class NeighborhoodCountDelta(FactorizedCountDelta):
         for g in touched:
             if g in self._groups and not final[g]:
                 for c in g:
-                    self._coords[c].remove(g)
-                    if not self._coords[c]:
-                        del self._coords[c]
+                    self._posting_remove(c,g)
                 del self._groups[g]
         for g in touched:
             if final[g]:
                 if g not in self._groups:
                     for c in g:
-                        self._coords.setdefault(c,set()).add(g)
+                        self._posting_add(c,g)
                 self._groups[g]=final[g]
         for i,h in changed.items():
             if h is None:
