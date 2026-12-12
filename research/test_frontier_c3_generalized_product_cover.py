@@ -11,6 +11,7 @@ import unittest
 from frontier_c3_generalized_product_certificate import (
     audit,graph,lattice,component_exact,mask,validate,residual)
 from frontier_c3_generalized_product_cover import certify
+from frontier_c3_generalized_product_lattice_audit import audit_four
 from frontier_c3_generalized_sparse_obstruction import qualify,essential,improve_box
 from frontier_c3_anchored_motif_census import compile_native as cc
 from frontier_c3_w38_verifier import compile_native as cv
@@ -102,6 +103,7 @@ class FrontierC3GeneralizedProduct(unittest.TestCase):
                      (0,2,4,7,9,10,12,15,18,19,22,23,24,27,28,29,30,31,32,33,34,36,38,39,40,41,42,43,44,45,46,47,48,49,50),
                      (0,1,3,6,9,12,16,19,22,24,26,29,32,34,35,36,37,41,43,44,45,46,48))}
         thresholds={"w32-41":(7056,57330),"w33-156":(13248,80960),"w38-425":(734160,864900)}
+        locked={"w32-41":(8448,40960),"w33-156":(23408,64000),"w38-425":(734400,793600)}
         out=Path("frontier-output/generalized-product");out.mkdir(parents=True,exist_ok=True)
         lp=os.environ.get("FRONTIER_GENERALIZED_PRODUCT_LP")=="1"
         with TemporaryDirectory() as work:
@@ -115,8 +117,17 @@ class FrontierC3GeneralizedProduct(unittest.TestCase):
                           node_cap=81 if lp else 3,lattice_cap=2048 if lp else 64)
                 a=audit(D,E,json.loads(json.dumps(z)));lo,hi=thresholds[name]
                 self.assertGreaterEqual(z["lower"],lo);self.assertLessEqual(z["upper"],q["analysis"]["counts"][-1])
-                if lp:self.assertLessEqual(z["upper"],hi)
-                (out/(name+".json")).write_text(json.dumps(dict(parent=q,certificate=z,audit=a),
+                independent=None
+                if lp:
+                    self.assertLessEqual(z["upper"],hi)
+                    self.assertGreaterEqual(z["lower"],locked[name][0]);self.assertLessEqual(z["upper"],locked[name][1])
+                    independent=audit_four(D,E,json.loads(json.dumps(z)))
+                    self.assertEqual(independent["status"],"VALID")
+                    self.assertLessEqual(independent["upper"],z["upper"])
+                    for key in ("lower","nodes","leaves","cuts","coefficients","cycles","forced"):
+                        self.assertEqual(independent[key],a[key])
+                    print("FULL_LATTICE",name,json.dumps(independent),flush=True)
+                (out/(name+".json")).write_text(json.dumps(dict(parent=q,certificate=z,audit=a,independent=independent),
                       sort_keys=True,separators=(",",":"))+"\n")
                 print("GENERALIZED",name,json.dumps(a|{"proof_status":z["status"],"sizes":list(map(len,z["domains"])),
                       "lp_queries":z.get("lp_queries",0),"initial":lo,"domains":z["domains"]}),flush=True)

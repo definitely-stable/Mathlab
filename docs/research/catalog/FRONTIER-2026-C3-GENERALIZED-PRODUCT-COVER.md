@@ -69,3 +69,25 @@ upper <=57330/80960/864900 from local preliminary LP study (not a
 proof until integer qualification). All incumbent lower bounds kept.
 No new W38 growth, general ASET bound, independent scientific review,
 or merge. Scope fixed old assignment and fixed chosen free supports.
+
+## First exact-head qualification; strengthened acceptance
+
+Initial HEAD b28db2f320f6db2d5f1395c7ddb07b80beeb91f4, specialist48995079156/job150698230601
+SUCCESS 3/3 in86.321s. Original ZIP16625047962 SHA256
+ed8fcd0670b427f967785006f76659c6817a5b2a8782f7c11ebf283170de904c.
+W32 [8448,40960], root55770, sizes6x16x8x11; W33 [23408,64000],
+root80960, sizes11x7x16x19; W38 [734400,793600], root837339,
+sizes36x24x34x25. All BOUNDED, no exact maxima. Each proof81 nodes,
+41 leaves,785 cuts. Local independent set-based proof audit and full
+integer 4D cardinality enumeration reproduced all global leaf bounds,
+243 nodes,2355 cuts,132523 coefficients,21380 cycle rows,893 forced
+deletions; parent counts/witnesses/supports/old certificates identical
+to original #932 JSON. W38 root relaxation837000 (bounded lattice
+837339), five nodes retain slack but global max leaf793600 exact
+for relaxation,24 leaves closed. W32/W33 no relaxation slack above
+incumbent, no closed leaves. This does not prove feasibility of the
+relaxation's maximizing sizes. Follow-up adds the independent optional
+NumPy audit to the specialist: full cardinality lattice and literal
+set reduction, no imports from primary verifier/generator or solver,
+int16 dot products bounded by816 and int64 volume. Locks demonstrated
+bounds, keeps all prior gates. General Research remains dependency-free.
