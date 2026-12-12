@@ -2,7 +2,8 @@
 No dense 51**k tensor, no probabilistic equality keys.
 """
 from collections import Counter,defaultdict
-from itertools import product,combinations
+from itertools import product,combinations,permutations
+import random
 from math import comb,prod
 from subprocess import TimeoutExpired
 from frontier_c3_guarded_recoloring import P,verify_old,geo,digest
@@ -10,6 +11,7 @@ from frontier_c3_marginal_geometry import geometry_bounds
 from frontier_c3_anchored_motif_census import census
 from frontier_c3_exceptional_mass import signs
 from frontier_c3_three_anchor_obstruction import encode,decode,bits
+from frontier_c3_forbidden_spectrum import spectrum
 
 MAX_K=8
 MAX_EVENTS=4_000_000
@@ -174,16 +176,25 @@ def compile_sparse(exe,dim,split,S,I,*,event_cap=MAX_EVENTS,work_cap=MAX_WORK,
 
 
 def audit_witnesses(dim,S,I,C,W):
-    """Literal coordinate equality, independent of packed arithmetic."""
-    n=len(I);checked=0
-    if tuple(key for key,row in C)!=tuple(key for key,row in W):raise ArithmeticError("witness class")
-    for (m,s,t),row in C:
-        active=tuple(bits(m));key=(m,s,t);wr=dict((i,(a,b)) for i,a,b in dict(W)[key])
-        if set(wr)!=set(i for i,c in row):raise ArithmeticError("witness keys")
-        for idx,c in row:
-            a,b=wr[idx];ps=dict(zip((n+j for j in active),decode(idx,len(active))))
-            if (c<=0 or len(a)!=t or len(b)!=t or len(set(a+b))!=2*t or
-                    any(not 0<=i<len(S) for i in a+b) or
+    """Literal equality and serialization validation.
+    A witness proves positivity, not exact multiplicity or completeness.
+    """
+    S=tuple(map(tuple,S));I=tuple(I);n=len(I);k=len(S)-n
+    keys=classes(k);checked=0
+    if tuple(tuple(key) for key,row in C)!=keys or tuple(tuple(key) for key,row in W)!=keys:
+        raise ArithmeticError("witness class")
+    for ((m,s,t),row),(_,wrow) in zip(C,W):
+        active=tuple(bits(m));a0=t-s.bit_count();b0=t-(m^s).bit_count()
+        cap=comb(n,a0)*comb(n-a0,b0) if n>=a0+b0 else 0
+        ids=tuple(i for i,c in row)
+        if (ids!=tuple(sorted(set(ids))) or tuple(i for i,a,b in wrow)!=ids or
+                any(type(i) is not int or type(c) is not int or not 0<=i<51**len(active) or not 0<c<=cap
+                    for i,c in row)):
+            raise ArithmeticError("witness index/count envelope")
+        for (idx,c),(_,a,b) in zip(row,wrow):
+            a=tuple(a);b=tuple(b);ps=dict(zip((n+j for j in active),decode(idx,len(active))))
+            if (len(a)!=t or len(b)!=t or len(set(a+b))!=2*t or
+                    any(type(i) is not int or not 0<=i<len(S) for i in a+b) or
                     set(i for i in a+b if i>=n)!=set(ps) or
                     set(i for i in a if i>=n)!={n+j for j in active if s>>j&1}):
                 raise ArithmeticError("witness scope")
@@ -338,6 +349,84 @@ def greedy_box(E,k,first):
         if not any(em[i]&z==em[i] for i in bits(inc[v])):M=z
     if any(e&M==e for e in em):raise ArithmeticError("unsafe box")
     return tuple(tuple(bits(M>>51*j&((1<<51)-1))) for j in range(k))
+
+
+def improve_box(E,k,initial,seeds=(),attempts=600):
+    """Exact safe coordinate maximization, bounded heuristic perturbation.
+    Each edge has at most one vertex in each owner group, so all feasible
+    values in one group may be added simultaneously while others fixed.
+    No optimality claim. All seeds must be safe (empty groups permitted).
+    """
+    if k!=4 or type(attempts) is not int or not 0<=attempts<=600 or len(seeds)>4:
+        raise ValueError("box improvement envelope")
+    G=tuple(((1<<51)-1)<<(51*j) for j in range(k))
+    em=tuple(sorted(sum(1<<v for v in e) for e in E));inc=[[] for _ in G]
+    for e in em:
+        if e<=0 or e>>(51*k) or any((e&g).bit_count()>1 for g in G):
+            raise ValueError("edge envelope")
+        for j,g in enumerate(G):
+            if e&g:inc[j].append((e&g,e&~g))
+    def mask(D):
+        if len(D)!=k or any(tuple(d)!=tuple(sorted(set(d))) or
+                any(type(p) is not int or not 0<=p<51 for p in d) for d in D):
+            raise ValueError("seed domains")
+        m=sum(1<<(51*j+p) for j,d in enumerate(D) for p in d)
+        if any(e&m==e for e in em):raise ValueError("unsafe seed")
+        return m
+    def volume(m):return prod((m&g).bit_count() for g in G)
+    def sweep(m,order):
+        for j in order:
+            bad=0
+            for v,e in inc[j]:
+                if m&e==e:bad|=v
+            m=(m&~G[j])|(G[j]&~bad)
+        return m
+    best=mask(initial);rng=random.Random(932)
+    for m in (best,)+tuple(map(mask,seeds)):
+        for order in permutations(range(k)):
+            q=sweep(m,order)
+            if volume(q)>volume(best):best=q
+    current=best
+    for it in range(attempts):
+        if it%15==0:current=best
+        m=current;j=rng.randrange(k);V=list(bits(m&G[j]))
+        a=rng.randint(1,min(10,len(V))) if V else 0
+        for v in rng.sample(V,a):m^=1<<v
+        order=list(range(k));rng.shuffle(order);order.remove(j);order.append(j)
+        m=sweep(m,order);rng.shuffle(order);m=sweep(m,order)
+        if volume(m)>volume(best):best=m
+        if volume(m)>=volume(current) or (volume(m)>0 and rng.random()<.2):current=m
+    if any(e&best==e for e in em):raise ArithmeticError("unsafe improved box")
+    return tuple(tuple(bits(best>>51*j&((1<<51)-1))) for j in range(k))
+
+
+def sequential_samples(exe,dim,S,I,C,patterns):
+    """Check all four successive complete spectra on certified prefixes.
+    Each sample has an admissible first three values; its fourth may
+    be forbidden (intentional essential-rank witness).
+    """
+    n=len(I);tables=defaultdict(Counter)
+    for (m,s,t),row in C:tables[m,t].update(dict(row))
+    samples=[]
+    for ps in tuple(dict.fromkeys(tuple(p) for p in patterns)):
+        if len(ps)!=4 or any(not 0<=p<51 for p in ps):raise ValueError("sample")
+        rows=[];cost=0
+        for j in range(4):
+            q=spectrum(exe,dim,S[:n+j+1],I+ps[:j])
+            if q["status"]!="COMPLETE":return dict(status="UNKNOWN",samples=None)
+            expected=[]
+            for p in range(51):
+                v=[0,0];A=ps[:j]+(p,)
+                for m in range(1,1<<(j+1)):
+                    if not m>>j&1:continue
+                    idx=encode(tuple(A[i] for i in bits(m)))
+                    for t in (2,3):v[t-2]+=tables[m,t][idx]
+                expected.append(tuple(v))
+            if q["counts"]!=tuple(expected):raise ArithmeticError("sequential spectrum")
+            if j<3 and ps[j] not in q["allowed"]:raise ArithmeticError("uncertified sample prefix")
+            rows.append(q["counts"]);cost+=q["posting_visits"]+q["fibre_rows"]
+        samples.append(dict(patterns=ps,counts=tuple(rows),work=cost))
+    return dict(status="COMPLETE",samples=tuple(samples))
 
 
 def qualify(cens,ver,work,dim,split,S,I,**caps):

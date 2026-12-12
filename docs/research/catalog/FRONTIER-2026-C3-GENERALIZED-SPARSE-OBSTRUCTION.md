@@ -59,3 +59,29 @@ trade invalid; all emitted witnesses checked, selected literal
 2^k domain differential. Caps fail closed. No dense count for k>4.
 No new W38 growth, global ASET bound, independent scientific
 acceptance, or merge.
+
+## Initial qualification and strengthened acceptance
+
+Initial HEAD 0f212641a417921ed56b728e87fbb97374f24e6f, specialist48975865309/job150637053721
+SUCCESS 2/2 (43.508s), artifact16617382722 SHA256
+13b0a03bb3aa98d347d742e42a9e6148d7285efa82b9c326e3c063561324c2da.
+W32 four rank counts 1445850/990463/951141/950536; 605 essential
+rank4 tuples, witness (4,4,2,27): (37,41,42)=(12,43,44).
+W33 1669536/1090187/1073167/1073167; no rank4 tuple.
+W38 6375000/5904639/5895234/5895234; no rank4 tuple, but 191
+essential rank3 tuples (unlike selected previous three anchors).
+All 70 classes and 12 triple restrictions qualified, independent
+high-rank oracle W32/W33/W38. Local dense NumPy boolean broadcast
+reproduced all 20295603 cells across three tensors, all rank counts,
+essential reductions, 15483 literal witnesses, boxes, old exact
+subset uniqueness W32/W33. W38 old uniqueness hosted #880.
+No full independent local recomputation of all signed multiplicities.
+Follow-up adds JSON witness validation and mutation controls, independent
+rank5/6 fixed-complement joins, k8 with isolated anchors and 128
+coordinate remap, sampled complete sequential spectra including
+essential W32 witness. Improved bounded coordinate-sweep proposals:
+one-owner domain maximization is exact since each hyperedge contains
+at most one value of that owner; safe seeds from #929, permutations
+of four sweeps,600 deterministic perturb/reinsert attempts. Local
+candidate volumes7056/13248/734160, require at least those volumes.
+No four-anchor maximum claim. Full compatible count is a loose upper.
