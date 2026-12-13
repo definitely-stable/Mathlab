@@ -77,7 +77,7 @@ def _weight(cells,moves,tick):
     return result
 
 
-def _common4(moves,amount,neighbors,tick):
+def _common4(moves,amount,neighbors,tick,strata=(1,2,3,4)):
     """Exact common affected identities by number of moved members.
 
     neighbors(v) yields old support neighbors (may include extinct
@@ -94,7 +94,7 @@ def _common4(moves,amount,neighbors,tick):
 
     # Exactly one move. For distinct incident g,h the third edge t
     # determines the only three possible unchanged support multisets.
-    for g,h in cells:
+    for g,h in (cells if 1 in strata else ()):
         t=_complete(g,h)
         if t is not None:
             x,y,z=amount(g),amount(h),amount(t)
@@ -105,7 +105,7 @@ def _common4(moves,amount,neighbors,tick):
 
     # Exactly two moves. At least one unchanged edge is incident to
     # the union of the old moved supports by connectedness.
-    for i,a in enumerate(cells):
+    for i,a in enumerate(cells if 2 in strata else ()):
         for j in range(i,len(cells)):
             tick("pairs")
             b=cells[j]
@@ -141,7 +141,8 @@ def _common4(moves,amount,neighbors,tick):
 
     # Exactly three or four moves. The first three sorted moved
     # cells determine <=3 completions in each view.
-    for a,b,c in combinations_with_replacement(cells,3):
+    for a,b,c in combinations_with_replacement(
+            cells if 3 in strata or 4 in strata else (),3):
         tick("triples")
         weight=_weight((a,b,c),moves,tick)
         if not weight:
@@ -154,8 +155,9 @@ def _common4(moves,amount,neighbors,tick):
             for h in right:
                 tick("completions")
                 if g==h:
-                    add(weight*amount(g))
-                elif (g,h)>=c and (g,h) in moves:
+                    if 3 in strata:
+                        add(weight*amount(g))
+                elif 4 in strata and (g,h)>=c and (g,h) in moves:
                     add(_weight((a,b,c,(g,h)),moves,tick))
     return total
 
@@ -228,6 +230,11 @@ def _mass4(e,n,d,new,amount,base,born,tick):
 
 class WeightedFourDelta(FactorizedCountDelta):
     """Exact rank 2 K=4; no automatic fallback or global scan."""
+    _defer_common=False
+
+    def _after_phases(self,moves,unchanged,neighbors,tick,old,new,unchanged_ids):
+        return _common4(moves,unchanged,neighbors,tick)
+
     def __init__(self,max_edits=64):
         super().__init__((4,),max_rank=2,max_edits=max_edits)
 
@@ -276,7 +283,8 @@ class WeightedFourDelta(FactorizedCountDelta):
                 n=amount(e)
                 old+=_mass4(e,n,d,False,amount,self._coords,born,tick)
                 stage[e]=n-d
-            common=_common4(moves,amount,lambda v:self._coords.get(v,_EMPTY),tick)
+            if not self._defer_common:
+                common=_common4(moves,amount,lambda v:self._coords.get(v,_EMPTY),tick)
             new=0
             for e,d in sorted(arrivals.items()):
                 phase_edges+=1
@@ -284,6 +292,13 @@ class WeightedFourDelta(FactorizedCountDelta):
                 new+=_mass4(e,n,d,True,amount,self._coords,born,tick)
                 stage[e]=n+d
             assert stage==final
+            if self._defer_common:
+                # The common diagonal is the unchanged retained population,
+                # NOT the final overlay after arrivals.
+                common=self._after_phases(
+                    moves,lambda e:self._groups.get(e,0)-departures.get(e,0),
+                    lambda v:self._coords.get(v,_EMPTY),tick,old,new,
+                    len(self._owners)-sum(departures.values()))
             before=self._counts[4]
             removed,created=old-common,new-common
             preserved=before-removed
