@@ -44,7 +44,7 @@ Catalog counts (independent support-composition enumeration):
 
 Labeled counts on fixed used vertex set:
 k=2: 1; k=3: 1,1; k=4: 1,6,3;
-k=5: 1,12,42,12 (66 total);
+k=5: 1,12,42,12 (67 total);
 k=6: 1,19,149,325,60 (554 total).
 42 patterns over k=2..6. These are counts of abstract support multigraph
 types, NOT HYP-105 GF(5) collision classes or counts of original owner
