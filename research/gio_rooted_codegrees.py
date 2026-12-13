@@ -188,7 +188,12 @@ def certificate():
     cases=[]
     for parent in parent_certificate(False)["cases"]:
         kind,scheme = parent["kind"],parent["scheme"]
-        m = original_model(2,scheme,"full") if kind=="original-W32" else model(kind,scheme)
+        if kind=="original-W32":
+            # Legacy symplectic model is equal-order and stores only s.
+            m = original_model(2,scheme,"full")
+            m = dict(m,t=m["s"])
+        else:
+            m = model(kind,scheme)
         n=parent["n"];A=frozenset(parent["available"])
         d=source_first_d6(m,A);b=source_first_bbo(m,A)
         edges=sorted(set(d)|set(b))
