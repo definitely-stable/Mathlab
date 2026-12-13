@@ -172,7 +172,12 @@ class K5Tests(unittest.TestCase):
         self.assertEqual(r.work.move_cells,25)
         # One move closes old and new cycles; the common ball must
         # reach supports remote from the first moved cell.
-        self.compare([WeightedK5Delta()],{i:g for i,g in enumerate(a)})
+        engines=[cls() for cls in METHODS]
+        # A nontrivial relabel of the endpoints of two cycle edges.
+        self.compare(engines,{i:g for i,g in enumerate(a)})
+        r=self.compare(engines,{0:a[1],1:a[0]})[0]
+        self.assertEqual(r.rows[0].preserved,1)
+        self.assertGreater(r.work.ball_types,0)
 
 
 if __name__=="__main__":
