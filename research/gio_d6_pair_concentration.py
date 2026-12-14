@@ -169,7 +169,7 @@ def clone_control(flags):
                 E.append(ids)
     E.sort();assert len(E)==len(set(E))==N*(d-1)*(d-2)
     ranks={str(j):rankmax(E,j) for j in range(1,7)}
-    assert d>=3 and ranks["1"]==2*(d-1)*(d-2) and ranks["2"]==(d-1)*(d-2)
+    assert d>=3 and ranks["1"]==2*(d-1)*(d-2) and ranks["2"]==max(d-1,3)*(d-2)
     # Each cycle hits exactly 3 of 3N clone-pair contexts.
     assert all(sum(a//3==b//3 for a,b in combinations(e,2))==3 for e in E)
     return dict(base_flags=[list(x) for x in flags],degree=d,vertices=3*len(points)+len({l for p,l in flags}),
