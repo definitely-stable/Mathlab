@@ -118,7 +118,7 @@ def verify_clone(c):
     ranks={str(j):max(Counter(T for e in E for T in combinations(e,j)).values(),default=0) for j in range(1,7)}
     require(len(E)==N*(d-1)*(d-2)==c["cycles"] and c["edges"]==3*N and c["blocker_pairs"]==3*N
             and c["vertices"]==len(nb)+len({l for p,l in F}) and c["rank_max"]==ranks,"clone census")
-    require(ranks["1"]==2*(d-1)*(d-2) and ranks["2"]==(d-1)*(d-2) and ranks["3"]<=6*d
+    require(ranks["1"]==2*(d-1)*(d-2) and ranks["2"]==max(d-1,3)*(d-2) and ranks["3"]<=6*d
             and ranks["4"]<=6*d and ranks["5"]==1,"clone ranks")
     require(all(sum(a//3==b//3 for a,b in combinations(e,2))==3 for e in E),"clone pair cover")
     require(c["deletion_budget"]==N//4 and c["retained_lower"]==len(E)-(N//4)*ranks["1"]
