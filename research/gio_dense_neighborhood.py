@@ -45,7 +45,7 @@ def formal_ledger(balance=1,C0=Q(1),c0=Q(1),C_MS=Q(1),delta_MS=Q(1),k0=1):
                 kd=str(kd),alpha=str(alpha),ch=str(ch),kap=str(kap),kh=str(kh),ah=str(ah),
                 degree_cap_coefficient=str(L),predeletion=str(rho/16),small_total=str(7*rho/16),
                 count_lower=str(min(ah*ch/4,alpha*beta/2,delta,w/16)),
-                base_r0=base["sufficient_integer_r0"],r0=str(r0),
+                base_r0=base["sufficient_integer_r0"],r0_hex=hex(r0),
                 powers={k:str(v) for k,v in exponents(ETA,EPS).items()},
                 FORMAL_ONLY=True,external_numeric_constants_unknown=True)
 
