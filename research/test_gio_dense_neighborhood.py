@@ -43,9 +43,10 @@ class DenseNeighborhoodTests(unittest.TestCase):
     def test_ledger(self):
         for b in (1,2,3):self.assertTrue(verify_ledger(formal_ledger(b)))
         z=formal_ledger(2,Q(3,2),Q(1,5),Q(5),Q(1,7),3);self.assertTrue(verify_ledger(z))
-        for k,v in (("r0","1"),("small_total","0"),("alpha","1"),("kd","1")):
-            y=copy.deepcopy(z);y[k]=v
-            with self.assertRaises(ValueError):verify_ledger(y)
+        for k,v in (("r0_hex","0x1"),("r0_hex","0X"+z["r0_hex"][2:]),("small_total","0"),("alpha","1"),("kd","1")):
+            with self.subTest(field=k,value_kind="threshold" if k=="r0_hex" else v):
+                y=copy.deepcopy(z);y[k]=v
+                with self.assertRaises(ValueError):verify_ledger(y)
 
     def test_exponents(self):
         z=exponents(Q(2,11),Q(2,11))
