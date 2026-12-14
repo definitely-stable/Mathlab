@@ -9,21 +9,36 @@ class WeightedTriangleTests(unittest.TestCase):
         c=certificate(P,D)
         self.assertEqual(len(c["cases"]),29)
         self.assertEqual(sum(z["analysis"]["exact_mass"] for z in c["cases"]),2*sum(len(z["E"]) for z in c["cases"]))
+        z=[x["analysis"] for x in c["cases"]]
+        self.assertEqual(sum(len(x["E"]) for x in c["cases"]),5008)
+        self.assertEqual(sum(len(x["triangles"]) for x in z),35898)
+        self.assertEqual(sum(x["raw_mass"] for x in z),73651)
+        self.assertEqual(sum(len(x["adjacent_loads"]) for x in z),11143)
+        self.assertEqual(sum(x["adjacent_energy"] for x in z),128898)
+        self.assertEqual(sum(len(x["blocks"]) for x in z),181)
+        self.assertEqual(sum(x["reuse"]["owners"] for x in z),1138)
+        self.assertEqual(sum(x["reuse"]["cycles"] for x in z),211)
+        self.assertEqual(sum(x["reuse"]["cross_incidence"] for x in z),6628)
+        self.assertEqual([sum(x["tails"][i]["lost"] for x in z) for i in range(5)],
+                         [4961,4822,4176,1799,154])
         self.assertFalse(c["global_rank2_proved"])
 
     def test_extensions(self):
         from itertools import combinations,product
         U=[(0,0),(0,1),(1,0),(1,1)]
-        for a in U:
+        for a in U+[(2,2),(0,2),(2,0)]:
             for i,j in product(range(16),repeat=2):
                 B=[x for k,x in enumerate(U) if i>>k&1];C=[x for k,x in enumerate(U) if j>>k&1]
-                want=sum(len({a[k],b[k],c[k]})==3 and len({a[1-k],b[1-k],c[1-k]})==3 for b,c in product(B,C) for k in (0,))
+                want=sum(all(len({a[k],b[k],c[k]})==3 for k in (0,1)) for b,c in product(B,C))
                 self.assertEqual(extensions(a,B,C),want)
         self.assertEqual(extensions((0,0),[(1,1),(1,2),(2,2)],[(1,1),(2,1),(2,2),(3,3)]),6)
 
     def test_actual_controls(self):
         c=certificate(P,D)
-        self.assertTrue(c["controls"])
+        self.assertEqual(len(c["controls"]),13)
+        self.assertEqual(len(c["shortfalls"]),11)
+        self.assertEqual(sum(len(x["E"]) for x in c["controls"]),113)
+        self.assertEqual(sum(len(x["owners"]) for x in c["controls"]),162)
         self.assertEqual({x["mode"] for x in c["controls"]},{"balanced","thin"})
         for x in c["controls"]:
             self.assertEqual(x["analysis"]["adjacent_max"],max(x["sizes"])**2)
