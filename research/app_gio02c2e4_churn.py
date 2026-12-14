@@ -214,6 +214,12 @@ class WeightedK5Delta(FactorizedCountDelta):
     """
     smallest=False
 
+    def _phase_delta(self,e,n,counts,adj,tick):
+        return _derivative(e,n,counts,adj,tick,self.smallest)
+
+    def _common_delta(self,moves,unchanged,base,strata,tick):
+        return _common(moves,unchanged,base,strata,tick)
+
     def __init__(self,max_edits=64):
         super().__init__((5,),max_rank=2,max_edits=max_edits)
         plans()
@@ -265,7 +271,7 @@ class WeightedK5Delta(FactorizedCountDelta):
                 for e,d in sorted(edits_by_type.items()):
                     phase_edges+=1
                     n=counts.get(e)+sign*d
-                    delta=_derivative(e,n,counts,adj,tick,self.smallest)
+                    delta=self._phase_delta(e,n,counts,adj,tick)
                     assert sign*delta>=0
                     if sign<0:
                         old-=delta
@@ -277,7 +283,7 @@ class WeightedK5Delta(FactorizedCountDelta):
             u=len(self._owners)-sum(departures.values())
             strata=tuple(j for j in range(1,6) if j<=m and 5-j<=u)
             zero=min(old,new)==0
-            common=0 if zero or not strata else _common(
+            common=0 if zero or not strata else self._common_delta(
                 moves,lambda e:self._groups.get(e,0)-departures.get(e,0),
                 self._coords,strata,tick)
             assert 0<=common<=min(old,new)
