@@ -2,9 +2,9 @@
 from collections import Counter,defaultdict
 from fractions import Fraction as Q
 from functools import lru_cache
-from itertools import combinations,product
+from itertools import combinations,permutations,product
 from pathlib import Path
-import argparse,json
+import argparse,hashlib,json
 
 PARENT="9a7b9bf2ed740b6ed0a9a5bc4c2947b6130a82fd"
 ETA=EPS=Q(2,11)
@@ -145,6 +145,25 @@ def analyze(case):
     return c
 
 
+def synthetic_control():
+    """Positive dense-block mechanics on a paired K4,4, NOT a GQ."""
+    labels=[list(e) for e in product(range(4),range(4,8))]
+    flags=[[i,i] for i in range(16)];E=[]
+    for L,R in product(combinations(range(4),3),combinations(range(4,8),3)):
+        for omitted in permutations(R):
+            E.append(sorted(4*a+b-4 for a,b in product(L,R) if b!=omitted[L.index(a)]))
+    E.sort();assert len(E)==96 and len({tuple(e) for e in E})==96
+    A=list(range(16));edges=[["D6",e] for e in E]
+    raw=json.dumps([16,A,edges],separators=(",",":"),ensure_ascii=True).encode("ascii")
+    c=dict(kind="synthetic-K44",scheme="paired-diagonal",mask="full",n=16,s=3,t=3,
+           available=A,core=A,flags=flags,f=labels,g=labels,edges=edges,
+           graph_sha256=hashlib.sha256(raw).hexdigest())
+    out=analyze(c)
+    assert all(len(z["blocks"])==1 and len(z["blocks"][0]["cycles"])==6
+               and len(z["block_selected"])==3 for z in out["receipts"][:4])
+    return out
+
+
 @lru_cache(maxsize=1)
 def certificate():
     from gio_d6_pair_concentration import certificate as parent
@@ -152,9 +171,10 @@ def certificate():
     p=parent();cases=[]
     for row in p["cases"]:
         c=analyze(json.loads(json.dumps(row)));verify(c);cases.append(c)
+    control=synthetic_control();verify(control)
     ledgers=[formal_ledger(b) for b in (1,2,3)]
     for z in ledgers:verify_ledger(z)
-    return dict(schema="mathlab.gio002.dense-neighborhood.v1",parent=PARENT,cases=cases,formal_ledgers=ledgers,
+    return dict(schema="mathlab.gio002.dense-neighborhood.v1",parent=PARENT,cases=cases,synthetic_control=control,formal_ledgers=ledgers,
                 claim="UNIFORM_SUBQUADRATIC_RANK3_PROOF_CANDIDATE",
                 uniform_subquadratic_rank2=False,joint_rank4_7_5=False,
                 finite_profiles_not_asymptotic=True,container_theorem=False,general_ASET_exponent=False)
