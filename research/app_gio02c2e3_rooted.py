@@ -31,15 +31,17 @@ class Plan:
     bridge:bool
 
 
-@lru_cache(maxsize=1)
-def plans():
+@lru_cache(maxsize=2)
+def compile_rooted(k):
     """Each step binds a vertex adjacent to an already bound vertex.
     Root removal may disconnect the pattern; both root endpoints are bound.
     Choose max bound constraints, then sum of their multiplicities,
     then lowest abstract label. Every nonroot edge is checked once.
     """
+    if type(k) is not int or k not in (5,6):
+        raise ValueError("root compiler supports K5/K6")
     result=[]
-    for i,p in enumerate(catalog(5)):
+    for i,p in enumerate(catalog(k)):
         weights={(u,v):a for u,v,a in p.edges}
         for orbit in p.edge_orbits:
             r,s=orbit[0]
@@ -70,8 +72,12 @@ def plans():
             assert sum(len(cs) for v,cs in steps)==len(weights)-1
             result.append(Plan(i,p.vertices,(r,s),weights[r,s],
                                p.automorphisms//len(orbit),tuple(steps),bridge))
-    assert len(result)==18
+    assert len(result)=={5:18,6:61}[k]
     return tuple(result)
+
+
+def plans():
+    return compile_rooted(5)
 
 
 @dataclass(frozen=True)
@@ -178,6 +184,22 @@ class LocalRootedK5:
     def snapshot(self):
         return dict(self._counts),self._totals
 
+    def _compute_delta(self,e,n,old,delta,tick):
+        # One difference per root multiplicity, reused by all plans.
+        diffs={}
+        for p in self._plans:
+            tick("plans")
+            a=p.multiplicity
+            if a not in diffs:
+                tick("coefficients")
+                x=comb(n,a)
+                tick("coefficients")
+                diffs[a]=x-comb(old,a)
+            if not diffs[a]:
+                continue
+            delta[p.pattern]+=diffs[a]*_evaluate(
+                p,e,self._counts,self._adj,tick,self.smallest)
+
     def assign(self,e,n,budget=RootBudget()):
         _validate(e,n)
         if not isinstance(budget,RootBudget):
@@ -192,20 +214,7 @@ class LocalRootedK5:
         delta=[0]*len(before)
         try:
             if old!=n:
-                # One difference per root multiplicity, reused by all plans.
-                diffs={}
-                for p in self._plans:
-                    tick("plans")
-                    a=p.multiplicity
-                    if a not in diffs:
-                        tick("coefficients")
-                        x=comb(n,a)
-                        tick("coefficients")
-                        diffs[a]=x-comb(old,a)
-                    if not diffs[a]:
-                        continue
-                    delta[p.pattern]+=diffs[a]*_evaluate(
-                        p,e,self._counts,self._adj,tick,self.smallest)
+                self._compute_delta(e,n,old,delta,tick)
             after=tuple(x+d for x,d in zip(before,delta))
             assert min(after)>=0
         except _Limit as exc:
