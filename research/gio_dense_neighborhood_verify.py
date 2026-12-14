@@ -122,7 +122,8 @@ def verify_ledger(z):
     rho,delta,w,C,dm=map(Q,(z["rho"],z["delta"],z["w"],z["C_MS"],z["delta_MS"]))
     n,A,J,K,k0=(z[k] for k in ("n","A","J","K","k0"))
     c,beta,kd,alpha,ch,kap,kh,ah=map(Q,(z[k] for k in ("c","beta","kd","alpha","ch","kap","kh","ah")))
-    r0=int(z["r0"])
+    r0=int(z["r0_hex"],16)
+    require(z["r0_hex"]==hex(r0),"canonical exact threshold encoding")
     require(z["FORMAL_ONLY"] is True and z["external_numeric_constants_unknown"] is True
             and 0<rho<=Q(1,32) and 0<delta<=1 and w>0 and C>=1 and 0<dm<=1 and min(n,A,J,K,k0)>=1,"formal domain")
     require(K-1<64*J/rho<=K and Q(2*J,K+1)<=rho/32 and c==Q(1,16*(K+1))
