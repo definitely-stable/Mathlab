@@ -129,7 +129,7 @@ def verify_case(c,p,cat):
         labels=[]
         for v,i in enumerate(bind["owners"]):
             raw=[*c["f"][c["flags"][i][0]],*c["g"][c["flags"][i][1]]]
-            labels.append([(k//2,raw[k]) for k in perm] if False else [(k//2,raw[k]) for k in bind["permutations"][v]])
+            labels.append([(k//2,raw[k]) for k in bind["permutations"][v]])
         for row,plus in zip(cat["rows"],cat["signs"]):
             total=defaultdict(int)
             for v,i in enumerate(row):
