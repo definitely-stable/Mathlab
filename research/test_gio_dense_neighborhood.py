@@ -17,6 +17,16 @@ class DenseNeighborhoodTests(unittest.TestCase):
         self.assertIn("SPARSE_D6",modes)
         self.assertFalse(c["uniform_subquadratic_rank2"])
 
+    def test_positive_dense_block(self):
+        c=certificate()["synthetic_control"]
+        self.assertEqual(verify(c),5)
+        self.assertEqual(len(c["edges"]),96)
+        for z in c["receipts"][:4]:
+            self.assertEqual(z["mode"],"DENSE_MASS")
+            self.assertEqual(z["blocks"][0]["m"],9)
+            self.assertEqual(len(z["blocks"][0]["cycles"]),6)
+            self.assertEqual(len(z["block_selected"]),3)
+
     def test_saturation_cover(self):
         pool=list(combinations(range(8),6))[:8]
         for mask in range(256):
