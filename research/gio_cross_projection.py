@@ -89,7 +89,7 @@ def analyze(c,old):
     eL=sum(bool(set(g[l])&set(g[r])) for ls in allP.values() for l,r in combinations(ls,2))
     EP=sum(len(x)**2 for x in byP.values());EL=sum(len(x)**2 for x in byL.values())
     typed_upper=2*(c["t"]*eP+c["s"]*eL)
-    rows=[];stats=Counter();projections=set();Mload=Counter();bbo=set();sbbo=set();available_middle=set()
+    rows=[];stats=Counter();projections=set();Mload=Counter();anchor_load=Counter();bbo=set();sbbo=set();available_middle=set()
     for mid,(p,l) in enumerate(F):
         for L,R in product(byL[l],byP[p]):
             if owner[L]==owner[R]:continue
@@ -100,7 +100,7 @@ def analyze(c,old):
             if set(f[q])&set(f[p]) or set(g[l])&set(g[r]):
                 stats["typed"]+=1;rows.append(dict(anchors=[L,mid,R],status="TYPED"));continue
             assert (q,r) not in I and (q,r) not in projections
-            projections.add((q,r));Mload[mid]+=1;stats["proper"]+=1
+            projections.add((q,r));Mload[mid]+=1;anchor_load.update((L,mid,R));stats["proper"]+=1
             if mid not in A:
                 stats["unavailable"]+=1;rows.append(dict(anchors=[L,mid,R],status="UNAVAILABLE",projection=[q,r]));continue
             available_middle.add(mid);stats["available"]+=1;stats["strict_proj"]+=mid in strict
@@ -123,8 +123,9 @@ def analyze(c,old):
     assert bbo<=known and sbbo<=bbo
     assert stats["cross"]==old["analysis"]["reuse"]["cross_incidence"]
     assert stats["cross"]==stats["degenerate"]+stats["typed"]+stats["proper"]
-    assert stats["degenerate"]<=EP+EL and stats["typed"]<=typed_upper
+    assert stats["degenerate"]==EP+EL-2*len(owner) and stats["typed"]<=typed_upper
     assert max(Mload.values(),default=0)<=c["s"]*c["t"]
+    assert sum(anchor_load.values())==3*stats["proper"] and max(anchor_load.values(),default=0)<=3*c["s"]*c["t"]
     S3=sum(len(x)**2 for x in P.values())
     assert len(bbo)**2<=2*stats["available"]*S3
     assert stats["rawpaths"]**2<=2*stats["available"]*S3
@@ -133,7 +134,8 @@ def analyze(c,old):
     keys=("cross","degenerate","typed","proper","unavailable","available","strict_proj",
           "rawpaths","rawzero","positive","bbo","strict_bbo","middle","available_middle","max_middle")
     return dict(rows=rows,counts={k:stats[k] for k in keys},middle_loads=sorted(Mload.items()),
-                point_conflicts=eP,line_conflicts=eL,degenerate_upper=EP+EL,typed_upper=typed_upper,
+                point_conflicts=eP,line_conflicts=eL,degenerate_exact=EP+EL-2*len(owner),typed_upper=typed_upper,
+                anchor_loads=sorted(anchor_load.items()),max_anchor=max(anchor_load.values(),default=0),
                 path3_squared=S3,ranks=rank_max(bbo),strict_ranks=rank_max(sbbo),
                 BBo=[list(e) for e in sorted(bbo)],strict_BBo=[list(e) for e in sorted(sbbo)])
 
