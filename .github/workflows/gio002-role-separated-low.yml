@@ -1,0 +1,49 @@
+name: gio002-role-separated-low
+on:
+  pull_request:
+    paths:
+      - 'research/gio_role_separated_low.py'
+      - 'research/gio_role_separated_low_verify.py'
+      - 'research/test_gio_role_separated_low.py'
+      - 'docs/research/GIO-002-P4D7G-ROLE-SEPARATED-LOW.md'
+      - '.github/workflows/gio002-role-separated-low.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  role-separated-low:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - run: python -m unittest discover -s research -p 'test_gio_coefficient_entropy.py' -v
+      - name: Parent exact rational LP gates
+        env:
+          GIO_FRACTIONAL_LP: '1'
+        run: python -m unittest discover -s research -p 'test_gio_fractional_motifs.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_rooted_codegrees.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_joint_codegrees.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_double_path.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_d6_balance.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_uniform_four_codegree.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_triple_contexts.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_low_triple_tails.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_pair_pencil_balance.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_signed_palette.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_d6_pair_concentration.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_dense_neighborhood.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_local_clone_geometry.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_weighted_triangles.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_cross_projection.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_saturated_pair_spectrum.py' -v
+      - run: python -m unittest discover -s research -p 'test_gio_role_separated_low.py' -v
+      - run: python research/gio_role_separated_low.py --out gio-role-separated-low.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gio002-role-separated-low-certificate
+          path: gio-role-separated-low.json
+          retention-days: 90
