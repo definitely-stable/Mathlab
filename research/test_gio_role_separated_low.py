@@ -13,6 +13,9 @@ class RoleSeparatedTests(unittest.TestCase):
         self.assertEqual(sum(len(z["strict"]) for z in rows),4512)
         self.assertEqual(sum(len(z["gain"]) for z in rows),2687)
         self.assertEqual(sum(bool(z["gain"]) for z in rows),40)
+        self.assertEqual(sum(sum(n for i,n in z["suppressed_anchor_loads"]) for z in rows),3405)
+        self.assertEqual(sum(len(z["after_true_deletion"]) for z in rows),7081)
+        self.assertEqual(sum(len(z["relaxed"])-len(z["after_true_deletion"]) for z in rows),118)
         sub=[z for z in rows if z["status"]=="MAXIMAL_SHORTFALL"]
         self.assertEqual(len(sub),49)
         self.assertEqual(sum(len(z["relaxed"]) for z in sub),5700)
