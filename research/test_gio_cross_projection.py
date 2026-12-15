@@ -44,7 +44,7 @@ class CrossProjectionTests(unittest.TestCase):
         i=next(i for i,x in enumerate(certificate(P,D)["cases"]) if x["analysis"]["counts"]["bbo"]>0)
         old=p["cases"][i];c=next(x for x in d["cases"] if all(x[k]==old[k] for k in ("kind","scheme","mask")))
         z=certificate(P,D)["cases"][i]["analysis"]
-        for key in ("path3_squared","typed_upper"):
+        for key in ("path3_squared","typed_upper","degenerate_exact","max_anchor"):
             y=copy.deepcopy(z);y[key]+=1
             with self.assertRaises(ValueError):verify(c,old,y)
         y=copy.deepcopy(z);y["rows"][0]["anchors"][1]=-1
