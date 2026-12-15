@@ -17,6 +17,7 @@ def verify(c,old,z):
     for p,l in F:on[p].add(l);through[l].add(p)
     block={}
     for j,b in enumerate(old["analysis"]["blocks"]):
+        require(all(len({F[i][k] for i in b["owners"]})==len(b["owners"]) for k in (0,1)),"factor matching")
         for i in b["owners"]:
             require(i not in block and i in active,"block owner");block[i]=j
     pn=Counter(F[i][0] for i in block);ln=Counter(F[i][1] for i in block)
@@ -25,7 +26,7 @@ def verify(c,old,z):
         p,l=F[i];q,r=F[j]
         eP+=l==r and bool(set(f[p])&set(f[q]))
         eL+=p==q and bool(set(g[l])&set(g[r]))
-    deg=sum(v*v for v in (*pn.values(),*ln.values()));typed=2*(c["t"]*eP+c["s"]*eL)
+    deg=sum(v*v for v in (*pn.values(),*ln.values()))-2*len(block);typed=2*(c["t"]*eP+c["s"]*eL)
     adj=defaultdict(dict);edges={}
     for i in active:
         p,l=F[i];a,b=f[p];x,y=g[l]
@@ -37,7 +38,7 @@ def verify(c,old,z):
             path=(u,x,y,v)
             if all(len({w[k] for w in path})==4 for k in (0,1)):
                 P[tuple(sorted((u,v)))].append((path,(adj[u][x],j,adj[y][v])))
-    rows=[];cnt=Counter();seen=set();M=Counter();available_middle=set();B=set();SB=set()
+    rows=[];cnt=Counter();seen=set();M=Counter();anchor_load=Counter();available_middle=set();B=set();SB=set()
     for L,R in product(block,repeat=2):
         if block[L]==block[R]:continue
         q,l=F[L];p,r=F[R];mid=I.get((p,l))
@@ -49,7 +50,7 @@ def verify(c,old,z):
             require((q,r) not in seen and (q,r) not in I,"unique nonincident projection")
             feet=[(x,y) for y in on[q] for x in through[y]&through[r]]
             require(feet==[(p,l)],"FULL projection inverse")
-            seen.add((q,r));M[mid]+=1;cnt["proper"]+=1;row["projection"]=[q,r]
+            seen.add((q,r));M[mid]+=1;anchor_load.update((L,mid,R));cnt["proper"]+=1;row["projection"]=[q,r]
             if mid not in A:row["status"]="UNAVAILABLE";cnt["unavailable"]+=1
             else:
                 available_middle.add(mid);cnt["available"]+=1;cnt["strict_proj"]+=mid in strict
@@ -74,9 +75,11 @@ def verify(c,old,z):
             and set(cnt)<=set(z["counts"]),"cross census")
     require(cnt["cross"]==old["analysis"]["reuse"]["cross_incidence"]==cnt["degenerate"]+cnt["typed"]+cnt["proper"]
             and cnt["proper"]==cnt["available"]+cnt["unavailable"],"cross conservation")
-    require((z["point_conflicts"],z["line_conflicts"],z["degenerate_upper"],z["typed_upper"])==(eP,eL,deg,typed)
-            and cnt["degenerate"]<=deg and cnt["typed"]<=typed,"bad-context budgets")
+    require((z["point_conflicts"],z["line_conflicts"],z["degenerate_exact"],z["typed_upper"])==(eP,eL,deg,typed)
+            and cnt["degenerate"]==deg and cnt["typed"]<=typed,"bad-context budgets")
     require(z["middle_loads"]==[list(x) for x in sorted(M.items())] and max(M.values(),default=0)<=c["s"]*c["t"],"middle capacity")
+    require(z["anchor_loads"]==[list(x) for x in sorted(anchor_load.items())] and z["max_anchor"]==max(anchor_load.values(),default=0)
+            and sum(anchor_load.values())==3*cnt["proper"] and z["max_anchor"]<=3*c["s"]*c["t"],"all-role deletion capacity")
     require(z["path3_squared"]==s3 and cnt["rawpaths"]**2<=2*cnt["available"]*s3,"path moment")
     require(B<={tuple(e) for k,e in c["edges"] if k=="BBo_produced"} and SB<=B,"parent motif membership")
     def ranks(E):return {str(j):max(Counter(T for e in E for T in combinations(e,j)).values(),default=0) for j in range(1,7)}
