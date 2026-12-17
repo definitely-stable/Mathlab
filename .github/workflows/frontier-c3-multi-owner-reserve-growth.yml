@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/frontier_c3_multi_owner_reserve_growth.py'
+      - 'research/frontier_c3_growth_lattice_audit.py'
       - 'research/test_frontier_c3_multi_owner_reserve_growth.py'
       - 'docs/research/catalog/FRONTIER-2026-C3-MULTI-OWNER-RESERVE-GROWTH.md'
       - '.github/workflows/frontier-c3-multi-owner-reserve-growth.yml'

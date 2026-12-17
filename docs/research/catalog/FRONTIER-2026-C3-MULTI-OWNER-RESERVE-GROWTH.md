@@ -53,3 +53,51 @@ SciPy proposal only, all extra projection/rank4 checks.
 Compare R_k and geometric mean R_k^(1/k) (descriptive, not proof).
 No new W38 length record or general ASET asymptotic bound, no
 independent scientific acceptance or merge.
+
+## Initial qualification and independent tightening
+
+Initial HEAD 51ca9879f9913382b7f4d63d367e30dea523f9c4, specialist50083839403/job154411423100
+SUCCESS 2/2 (91.435s); original ZIP17130882003 SHA256
+3e0886e881625873766530e14d7890d29210f0bc0a5a2b3f4fafe529ee99aeeb.
+Exact five/six-anchor tensors have respectively 991/1893 signed cells,
+essential rank1..6 (4,355,542,0,0,0)/(5,545,1147,0,0,0). All 150
+rank4 and 70 rank5/6 classes zero in this fixed W38 example; independent
+fixed-complement literal joins qualify them. No universal rank3 theorem.
+Six-anchor census137099 signed events,137013 outside/6 private rejects,
+77 targets,1893 cells,1932 mass,peak half169.
+First five extension from old four box empty: 50 individually allowed
+values all blocked,94 binary and166 ternary essential edges hit;
+every value has a binary blocker. Sixth extension from five box allows
+18 values,32 blocked,46 binary and24 ternary blockers. These are
+fixed-incumbent statements, not infeasibility of other boxes.
+
+Five coordinate4462920 -> exact pair6412032 (36x22x23x22x16);
+six coordinate122411520 -> pair122943744 -> conditioned141262044
+(23x17x23x33x17x28). Pair calls30 each, all COMPLETE,7/1 improving.
+First upper certificates10572278/267940994. Independent local
+grouped-neighborhood exhaustive pair proof confirmed all60 area
+optima (1084784 nodes), all 1893 literal witnesses,1122 sequential
+bins,62 proof nodes,780 cuts,81705 coefficients,7936 cycles,119 units.
+Original parent identity checked. No full independent low-rank tensor
+multiplicity census, no full assignment materialization.
+
+Follow-up: exact clipped weighted AM-GM on bounded cardinality boxes.
+For positive weights set y_i=w_i*s_i, y_i in [w_i*l_i,w_i*u_i].
+For one sum constraint, product maximum occurs at common rational
+water level clamped to each interval. Exchange argument: moving
+positive mass from larger nonsaturated to smaller nonsaturated
+increases product; with a strict positive product the optimum uses
+the budget unless all upper limits saturated. Sweep sorted breakpoints
+to find level exactly, multiply clamped integer numerators and divide
+by weight product and level denominator powers; floor only at end.
+Take min across cuts, split disjoint boxes, retain pending bounds on
+cap. No LP trust or reliance on primary node upper. Independent
+set-based checker recomputes all residuals, cycles, capacities and
+branch coverage, same rational packing proofs, alternate lattice.
+Local cap1024/node improves upper to10562500/255984300; root
+10562500/283500000,2393/5766 lattice pops. All BOUNDED. Add
+independent grouped-row subset upper proof for each pair receipt
+and extension blockers, exact regression thresholds. Specialist
+runs independent pair checks; standard-library general mode keeps
+a smaller clipped lattice cap. No assumption that these finite
+instances predict asymptotic reserve or that the optimizer is unique.

@@ -73,8 +73,28 @@ def extend(D,E,prior):
     return out
 
 
+def extension_receipt(D,E,prior):
+    """Explain every new value, including exact blocking-edge counts.
+
+    Each individually allowed value with a blocker has one literal
+    essential edge wholly contained in the old box plus that value.
+    All blocking edges are counted by rank. No optimal repair claim.
+    """
+    q=extend(D,E,prior);k=len(D);M=domain_mask(tuple(prior)+((),))
+    blocked=[];allowed=[]
+    for p in D[-1]:
+        v=51*(k-1)+p
+        es=tuple(e for e in E if v in e and all(M>>j&1 for j in e if j!=v))
+        if es:blocked.append((p,tuple(sum(len(e)==h for e in es) for h in range(2,7)),es[0]))
+        else:allowed.append(p)
+    if tuple(allowed)!=q[-1]:raise ArithmeticError("extension receipt")
+    return dict(allowed=tuple(allowed),unary_forbidden=tuple(p for p in range(51) if p not in D[-1]),
+                blocked=tuple(blocked),blockers=sum(sum(a) for p,a,e in blocked))
+
+
 def first_tuple(D,E,cap=100_000):
     """Bounded literal backtracking for one admissible assignment."""
+    if type(cap) is not int or not 0<=cap<=100_000:raise ValueError("first tuple cap")
     A,em=validate(D,E);k=len(D);work=0;by=[[] for _ in D]
     for e in em:by[(e.bit_length()-1)//51].append(e)
     class Stop(Exception):pass
