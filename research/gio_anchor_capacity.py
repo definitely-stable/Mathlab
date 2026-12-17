@@ -11,6 +11,17 @@ KEYS=("kind","scheme","mask")
 PROFILES=((2,1),(4,4),(8,None))
 
 
+def floor_root12(r):
+    if type(r) is not int or r<1:raise ValueError("positive integral order")
+    lo,hi=0,1
+    while hi**12<=r:hi*=2
+    while hi-lo>1:
+        m=(hi+lo)//2
+        if m**12<=r:lo=m
+        else:hi=m
+    return lo
+
+
 def roles(c,e):
     F=c["flags"];p=Counter(F[i][0] for i in e);l=Counter(F[i][1] for i in e)
     A=tuple(i for i in e if p[F[i][0]]>1 or l[F[i][1]]>1)
@@ -85,6 +96,7 @@ def analyze(c,z):
         assert d[0]<=r+12*D*D and d[1]<=bound
         d1=ranks(one)
         assert d1[0]<=3*c["s"]*c["t"]+12*D*D
+        assert d1[1]<=2*R0+96*max(1,D)+8*D*H**2+8*H**2+32*k*k+16*R0*H
         assert d1[2]<=max(1,2*R0,1152*max(1,D)+192*R0)
         assert d1[3]<=max(18,3*(c["s"]+1),3*(c["t"]+1),1)
         rec.append(dict(H=H,good=sum(map(len,groups.values())),allocation=row,
