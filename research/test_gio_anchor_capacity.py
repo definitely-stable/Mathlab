@@ -1,6 +1,6 @@
 import copy,os,unittest
 from itertools import combinations,product
-from gio_anchor_capacity import certificate,allocate,formal
+from gio_anchor_capacity import certificate,allocate,formal,floor_root12
 from gio_anchor_capacity_verify import verify_allocation,verify_formal
 
 P=os.getenv("GIO_ANCHOR_PARENT");D=os.getenv("GIO_ANCHOR_DENSE")
@@ -41,6 +41,12 @@ class AnchorCapacityTests(unittest.TestCase):
             bad=copy.deepcopy(z);bad[key]+=1
             with self.assertRaises(ValueError):verify_allocation(g,bad)
         with self.assertRaises(ValueError):allocate(g,0)
+
+    def test_root12(self):
+        for k in (1,2,3,10,12345,10**20):
+            self.assertEqual(floor_root12(k**12),k)
+            self.assertEqual(floor_root12((k+1)**12-1),k)
+        with self.assertRaises(ValueError):floor_root12(0)
 
     def test_formal(self):
         from fractions import Fraction as Q
