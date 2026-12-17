@@ -127,3 +127,49 @@ J1..J5 and baseline; test sparse, repeated, mixed and positive
 structural motifs with signed GF5 collisions. Independent
 scientific acceptance, external qualification, Rust and merge
 remain gated.
+
+## Qualification transport repair (2026-12-17)
+
+Original candidate d83960f2ea52b9ec24f1f1321e090391460691a3:
+Research 49711629657 SUCCESS, INDEX 49711629653 SUCCESS.
+Specialist 49711629781/job 153133310083: pinned dependencies and all
+155 APP-GIO tests PASS (184.368 s, no skips). Benchmark started
+03:41:49Z and was canceled 04:08:46Z on 2026-12-16, consistent with
+the 30-minute job limit. No original benchmark ZIP was published;
+this is not evidence of mathematical failure or a runtime speedup.
+
+Repair the qualification before opening the J6 optimization slice.
+Keep the candidate churn kernel, test workload, reference census,
+five methods, budgets, refusal rules, three timing repetitions and
+separate traced-memory execution unchanged. Add optional case
+selection and exact-head field to the existing benchmark; no
+substitution of the expensive 36-cell case. Run 11 cases in
+independent matrix jobs (up to four concurrently, each wall-clock
+limit 90 minutes); all methods in a case remain on a single runner,
+with original dependency pins. Do not compare absolute timing across
+different case runners as if on identical hardware. Emit progress
+on stderr outside measured intervals. Full regression is a separate
+job; the final aggregate depends on all cases and full regression.
+Keep the previous aggregate check name churn-k6-oracle-and-replay.
+The wall-clock job limit is not a named transaction work-cap change.
+
+The aggregation must fail closed on missing/duplicate cases, stale
+HEAD, changed traces, missing methods or timing runs, mismatched
+rows/diagnostics/event receipts, or invalid timing summary/final
+counts. Each of the 11 canonical independent receipt hashes is
+derived from the original independent preflight archive:
+Mathlab-K6-02C2e5c-independent-preflight.zip, SHA256
+5797399bc22a07660f89ad7f464b5ab4ba86f7adfa68fb51d8b06d5260565f8d,
+CRC PASS. This freezes 171 reference transactions, O/N/J vectors
+and 684 complete specialized 13-counter ledgers. All were predicted
+COMPLETE under unchanged budgets; any actual specialized refusal
+now blocks qualification instead of being silently dropped.
+Generic UNKNOWN/NOT_ATTEMPTED remain explicit with no timings for
+incomplete traces. Per-case ZIPs remain available for diagnosis.
+Publish final app-gio02c2e5c-churn.json only after complete validation,
+including per-case runner Python/platform and shard SHA256 metadata.
+The aggregate is still subject to independent container audit of
+its original hosted ZIP. New negative tests exercise corruption,
+missing/duplicate/stale-head evidence. No claimed timing advantage,
+RSS, scientific acceptance, or progression to 02C.2e.5d until all
+exact-head workflows and original artifact audit pass.
