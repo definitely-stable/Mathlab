@@ -12,7 +12,8 @@ def verify_allocation(groups,z):
     cap=z["cap"];a=z["projection_cap"]
     require(type(cap) is int and cap>=1 and (a is None or type(a) is int and a>=1),"caps")
     lookup={e:T for T,E in groups.items() for e in E}
-    require(len(lookup)==sum(map(len,groups.values())) and all(len(T)==3 and tuple(sorted(set(T)))==T for T in groups),"group identity")
+    require(len(lookup)==sum(map(len,groups.values())) and all(len(T)==3 and tuple(sorted(set(T)))==T and groups[T] for T in groups)
+            and all(len(e)==6 and tuple(sorted(set(e)))==e and set(T)<=set(e) for e,T in lookup.items()),"group identity")
     q={T:len(E) if a is None else min(len(E),a) for T,E in groups.items()}
     chosen=list(map(tuple,z["selected"]))
     require(chosen==sorted(set(chosen)) and set(chosen)<=set(lookup),"selected membership")
@@ -69,6 +70,7 @@ def verify(c,old,row):
             require(p["ranks"][0]<=allocation["cap"]+12*D*D
                     and p["ranks"][1]<=2*R0*a+96*max(1,D)+8*D*H**2+8*H**2*a+32*k*k+16*R0*H*a,"selected caps")
             require(p["one_ranks"][0]<=3*c["s"]*c["t"]+12*D*D
+                    and p["one_ranks"][1]<=2*R0+96*max(1,D)+8*D*H**2+8*H**2+32*k*k+16*R0*H
                     and p["one_ranks"][2]<=max(1,2*R0,1152*max(1,D)+192*R0)
                     and p["one_ranks"][3]<=max(18,3*(c["s"]+1),3*(c["t"]+1),1),"one projection caps")
     return len(row["receipts"])
