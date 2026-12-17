@@ -73,6 +73,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install original pinned dependencies
+        run: |
+          cat > /tmp/app-gio02c2e5c-requirements.txt <<'EOF'
+          dyng==0.3.0 --hash=sha256:a45fc87697dcd4aa2f74da0dd733f936104460900d8c8532695f56f00a890671
+          numpy==2.2.6 --hash=sha256:fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249
+          networkx==3.6.1 --hash=sha256:d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762
+          EOF
+          python -m pip install --require-hashes --only-binary=:all: --no-deps -r /tmp/app-gio02c2e5c-requirements.txt
+          python -c "from importlib.metadata import version; import dyng,numpy,networkx; assert (version('dyng'),version('numpy'),version('networkx'))==('0.3.0','2.2.6','3.6.1')"
       - name: Run unchanged five-method case on one runner
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
@@ -85,6 +94,7 @@ jobs:
           if-no-files-found: error
 
   churn-k6-aggregate:
+    name: churn-k6-oracle-and-replay
     needs: [churn-k6-oracle, churn-k6-case]
     runs-on: ubuntu-latest
     timeout-minutes: 10
