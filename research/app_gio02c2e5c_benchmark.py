@@ -1,5 +1,7 @@
 """Matched K6 original-ID churn replay and independent weighted census."""
+import argparse
 import itertools
+import sys
 import json
 import math
 import platform
@@ -118,16 +120,22 @@ def reference(setup,trace):
     return rows,diagnostics,({i:frozenset(e) for i,e in state.items()},total)
 
 
-def report():
+def report(case=None,head=None):
     out=dict(schema="exact-k6-churn-v1",python=platform.python_version(),
              platform=platform.platform(),cases={})
+    if head is not None:
+        out["head"]=head
     methods={label:(lambda cls=cls:OwnerSix(cls)) for label,cls in (
         ("gated",GatedWeightedK6Delta),("gated_smallest",GatedSmallestWeightedK6Delta),
         ("mask",WeightedK6Delta),("mask_smallest",SmallestWeightedK6Delta),("generic",generic))}
     for name,setup,trace in cases():
+        if case is not None and name!=case:
+            continue
+        print(f'{name}: independent reference',file=sys.stderr,flush=True)
         expected,diagnostics,snapshot=reference(setup,trace)
         evidence={}
         for label,cls in methods.items():
+            print(f'{name}: evidence {label}',file=sys.stderr,flush=True)
             ev,actual=replay(cls,setup,trace,expected)
             evidence[label]=ev
             if ev["complete"]:
@@ -156,8 +164,12 @@ def report():
             order=labels[shift:]+labels[:shift]
             orders.append(order)
             for label in order:
+                print(f'{name}: timing {rep+1}/3 {label}',file=sys.stderr,flush=True)
                 raw[label].append(timed(methods[label],setup,trace,expected))
-        mem={label:timed(methods[label],setup,trace,expected,True) for label in labels}
+        mem={}
+        for label in labels:
+            print(f'{name}: traced memory {label}',file=sys.stderr,flush=True)
+            mem[label]=timed(methods[label],setup,trace,expected,True)
         sums={}
         for label in labels:
             samples=sorted(t for row in raw[label] for t in row["update_ns"])
@@ -170,8 +182,14 @@ def report():
             trace=[encode_owners(x) for x in trace],reference_digest=row_digest(expected),
             reference_rows=expected,reference_diagnostics=diagnostics,evidence=evidence,
             timing_orders=orders,summary=sums,raw_timing=raw,raw_memory=mem)
+    if not out['cases']:
+        raise ValueError(f'unknown case: {case}')
     return out
 
 
 if __name__=="__main__":
-    print(json.dumps(report(),sort_keys=True,indent=2))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--case',choices=[name for name,_,_ in cases()])
+    parser.add_argument('--head',help='exact checked-out commit for qualification shards')
+    args=parser.parse_args()
+    print(json.dumps(report(args.case,args.head),sort_keys=True,indent=2))
