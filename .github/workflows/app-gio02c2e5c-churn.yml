@@ -1,0 +1,124 @@
+name: app-gio02c2e5c-churn
+
+on:
+  pull_request:
+    paths:
+      - 'research/app_gio02c2e5c_*.py'
+      - 'research/test_app_gio02c2e5c_*.py'
+      - 'docs/research/APP-GIO-02C2E5C-EXACT-K6-CHURN.md'
+      - '.github/workflows/app-gio02c2e5c-churn.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-gio02c2e5c-churn-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  churn-k6-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DYNG_CPU_ONLY: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original pinned dependencies
+        run: |
+          cat > /tmp/app-gio02c2e5c-requirements.txt <<'EOF'
+          dyng==0.3.0 --hash=sha256:a45fc87697dcd4aa2f74da0dd733f936104460900d8c8532695f56f00a890671
+          numpy==2.2.6 --hash=sha256:fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249
+          networkx==3.6.1 --hash=sha256:d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762
+          EOF
+          python -m pip install --require-hashes --only-binary=:all: --no-deps -r /tmp/app-gio02c2e5c-requirements.txt
+          python -c "from importlib.metadata import version; import dyng,numpy,networkx; assert (version('dyng'),version('numpy'),version('networkx'))==('0.3.0','2.2.6','3.6.1')"
+      - name: All APP-GIO tests and exact K6 identity oracle
+        run: python -m unittest discover -s research -p 'test_app_gio*.py' -v
+
+  churn-k6-case:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case:
+          - same_capacity_churn
+          - disjoint_bridge
+          - cycle_swap
+          - mixed_triangle
+          - positive_16_cells
+          - positive_25_cells
+          - positive_36_cells
+          - negative_star
+          - isolated_background
+          - large_multiplicity
+          - mixed_strata
+    env:
+      DYNG_CPU_ONLY: '1'
+      OMP_NUM_THREADS: '1'
+      CASE: ${{ matrix.case }}
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original pinned dependencies
+        run: |
+          cat > /tmp/app-gio02c2e5c-requirements.txt <<'EOF'
+          dyng==0.3.0 --hash=sha256:a45fc87697dcd4aa2f74da0dd733f936104460900d8c8532695f56f00a890671
+          numpy==2.2.6 --hash=sha256:fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249
+          networkx==3.6.1 --hash=sha256:d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762
+          EOF
+          python -m pip install --require-hashes --only-binary=:all: --no-deps -r /tmp/app-gio02c2e5c-requirements.txt
+          python -c "from importlib.metadata import version; import dyng,numpy,networkx; assert (version('dyng'),version('numpy'),version('networkx'))==('0.3.0','2.2.6','3.6.1')"
+      - name: Run unchanged five-method case on one runner
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          python -u research/app_gio02c2e5c_benchmark.py --case "$CASE" --head "$EXPECTED_HEAD" > "case-$CASE.json"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps(next(iter(d["cases"].values()))["summary"],indent=2))' "case-$CASE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-gio02c2e5c-case-${{ matrix.case }}
+          path: case-${{ matrix.case }}.json
+          if-no-files-found: error
+
+  churn-k6-aggregate:
+    name: churn-k6-oracle-and-replay
+    needs: [churn-k6-oracle, churn-k6-case]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: app-gio02c2e5c-case-*
+          path: k6-shards
+          merge-multiple: true
+      - name: Verify all exact-head shards and independent preflight hashes
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          python research/app_gio02c2e5c_aggregate.py --head "$EXPECTED_HEAD" k6-shards/case-*.json > app-gio02c2e5c-churn.json
+          python -c 'import json; d=json.load(open("app-gio02c2e5c-churn.json")); print(json.dumps(d["shards"],indent=2))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-gio02c2e5c-churn
+          path: app-gio02c2e5c-churn.json
+          if-no-files-found: error
